@@ -1,0 +1,34 @@
+# Decisions, hypotheses, and recommendations
+
+This log separates user-designated requirements from working hypotheses and recommendations. It is intentionally conservative: an exploratory recommendation is not treated as an accepted decision.
+
+## Confirmed project requirements / constraints documented in the handoff
+
+- **P0 core UX:** a year-stepped, multi-timeline view with a primary timeline and recursively forkable scenario paths. Users can apply strategies at points along a timeline and compare projected outcomes across paths.
+- **Three product pillars:** visuals-first; approachable without sacrificing analytical depth; fast what-if loop.
+- **Two overlapping target audiences:** people approximately 5–10 years from conventional retirement and people pursuing FIRE.
+- **U.S. scope assumption:** U.S. retirement and tax system unless the project owner changes this.
+- **Regulatory constraint:** avoid inadvertently becoming a regulated investment-advisory service; obtain specialist legal review. Disclaimers and product labels alone do not determine regulatory status.
+
+## Working hypotheses / recommendations (not final decisions)
+
+- One underlying household / financial model may serve conventional pre-retirees and FIRE users, with context-sensitive strategy discovery and potentially different onboarding or dashboard paths. Validate through user research.
+- A strategy-discovery layer that explains why a strategy may apply, its eligibility gates, trade-offs, sources, and reversible scenario effects may be a differentiator. This is unvalidated.
+- Use progressive disclosure: visual summary first, then assumptions, annual cash flows, tax detail, and calculation explanations.
+- Store rules and thresholds as versioned, effective-dated data rather than constants embedded in calculation code.
+- Keep scenarios separate from the base plan and compare deltas across timelines.
+- Distinguish deterministic projections, historical backtests, and Monte Carlo simulations; avoid an unexplained single success score.
+- Proposed category-level Priority 1/2/3 lists are working implementation discussions, not engineering commitments. See each category file.
+
+## Deferred decisions
+
+- Business model: open source / free, subscription, freemium, or another approach.
+- First-release scope and calculation depth by category.
+- Web, desktop, and mobile strategy.
+- Simulation approach, including whether Monte Carlo is required initially.
+- Account aggregation versus manual entry.
+- Federal-only versus federal-plus-state tax modeling.
+- Investment-assumption scope and portfolio-modeling boundary.
+- Household / couple representation, survivor cases, and multiple retirement dates.
+- Legal boundary for personalized strategy discovery.
+- How timeline UX balances guided discovery, clarity, and analytical inspection.

@@ -1,0 +1,126 @@
+# Category 1 — Accumulation and savings optimization
+
+> Working-pass research extracted from the November 14, 2026 handoff. Rule values and sources are historical snapshots and must be reverified before product use.
+
+## Category 1 — Accumulation and savings optimization (working pass complete)
+
+**Objective:** Help users maximize the resources available to fund retirement through effective savings, contribution, and account-selection decisions during their working years.
+
+**Audience fit:**
+- **Conventional pre-retirees:** maximize contributions during the final high-earning years, use catch-up provisions, and improve tax efficiency.
+- **FIRE planners:** maximize savings rates, use tax-advantaged accounts efficiently, and build enough accessible assets to support an earlier retirement.
+
+### 10.1 Strategy inventory
+
+Retain the following 12 strategies in the broad catalog. This is catalog coverage, not a commitment to implement full calculations for every strategy in the first release.
+
+| # | Strategy | What it addresses | Primary audience / fit |
+|---|---|---|---|
+| 1 | Employer match maximization | Capturing the full employer match while accounting for match formulas, eligible compensation, vesting, and true-up provisions | Both; workplace-plan participants |
+| 2 | Contribution-rate optimization | Setting and changing the savings rate, including annual increases and changes as income or work status changes | Both; especially useful for FIRE and shorter-runway planners |
+| 3 | Traditional vs. Roth workplace contributions | Comparing tax deferral now with potentially tax-free qualified Roth distributions later | Both |
+| 4 | Catch-up contributions | Using age-based additional contribution limits, including the higher age-60–63 window where available | Conventional pre-retirees; also older FIRE planners |
+| 5 | IRA contribution optimization | Evaluating deductible Traditional IRA, nondeductible Traditional IRA, direct Roth IRA, and spousal IRA contribution routes | Both; subject to compensation, income, filing-status, and workplace-plan rules |
+| 6 | Backdoor Roth IRA | Potential Roth contribution route for people over the direct Roth income limit, with attention to existing pre-tax IRA balances and pro-rata taxation | Higher-income users; advanced |
+| 7 | Mega backdoor Roth | Using after-tax contributions to a qualifying employer plan and eligible in-plan Roth conversion or in-service rollover features | Higher earners with suitable plan provisions; advanced |
+| 8 | HSA as a long-term savings vehicle | Accumulating and potentially investing HSA funds for qualified future healthcare expenses | Both; requires HSA eligibility |
+| 9 | Self-employed retirement plans | Comparing Solo 401(k), SEP IRA, and SIMPLE IRA arrangements and their contribution/administrative characteristics | Self-employed and small-business owners |
+| 10 | Defined benefit / cash balance plans | Evaluating potentially substantial tax-advantaged contributions through an actuarially designed plan | High-income self-employed people and business owners; advanced |
+| 11 | Taxable brokerage accumulation | Building flexible assets outside retirement accounts, including assets that may help bridge early retirement | Both; especially FIRE planners |
+| 12 | Investment and plan fee optimization | Understanding the long-term effect of plan administration fees, advisory fees, and investment expenses | Both |
+
+### 10.2 Strategy notes and modeling implications
+
+1. **Employer match maximization:** Model the employer's matching formula, compensation definition, contribution timing, vesting, and true-up rules. Show the potential value of capturing the match and the potential cost of leaving match dollars unclaimed. A headline match percentage alone is insufficient to determine the value to a specific user.
+
+2. **Contribution-rate optimization:** Support current savings rate, target savings rate, annual contribution increases, income-linked increases, and contribution changes as retirement approaches or work becomes part-time. A useful output is the effect on projected balances, cash flow, and potential retirement timing.
+
+3. **Traditional vs. Roth workplace contributions:** Compare current-year tax effects with modeled future after-tax outcomes. Inputs may include household income, filing status, current tax situation, state, expected retirement income, account balances, and time horizon. Avoid treating current versus future marginal tax rates as known facts; they are assumptions to expose and test. Cross-link to Category 2 (Tax optimization) and later Roth conversion planning.
+
+4. **Catch-up contributions:** Evaluate age, tax year, plan type, plan participation, and employer-plan provisions. The higher age-60–63 catch-up is not a universal limit across every plan type. The SECURE 2.0 Roth catch-up requirement for certain higher-wage participants also needs effective-dated logic and careful treatment of the applicable prior-year FICA-wage threshold.
+
+5. **IRA contribution optimization:** Distinguish contribution eligibility from deductibility. Evaluate compensation, filing status, household income, workplace-plan coverage, and the rules for spousal contributions. Direct Roth IRA contribution eligibility and Traditional IRA deductibility are separate determinations.
+
+6. **Backdoor Roth IRA:** Model the nondeductible contribution and conversion path, but explicitly capture existing Traditional, SEP, and SIMPLE IRA balances and after-tax basis. The pro-rata calculation and Form 8606 reporting are central; this is not simply a generic “contribute then convert” workflow.
+
+7. **Mega backdoor Roth:** Treat this as plan-feature-dependent. Required plan questions include whether after-tax employee contributions are permitted and whether in-plan Roth conversions or in-service distributions are allowed. Respect annual additions limits and potential taxation of earnings before conversion.
+
+8. **HSA accumulation:** Check HSA-qualified coverage and eligibility by month, coverage tier, employer contributions, age-based catch-up eligibility, and Medicare enrollment. Cross-link to Category 5 (Healthcare planning), especially for future medical spending and the Medicare transition.
+
+9. **Self-employed plans:** Compare Solo 401(k), SEP IRA, and SIMPLE IRA options, while accounting for business structure, net self-employment earnings/compensation, employees, plan eligibility, contribution calculations, deadlines, and administrative requirements. Contribution calculations should not be reduced to a simplistic percentage of gross business revenue.
+
+10. **Defined benefit / cash balance plans:** Include broad educational coverage and perhaps a preliminary suitability screen. Defer full actuarial calculations and plan-design modeling unless there is a compelling product case and appropriate specialist support.
+
+11. **Taxable brokerage accumulation:** Capture contributions, balances, cost basis, dividends/distributions, gains, and planned withdrawals where supported. This is especially important for FIRE users who need liquidity before some retirement-account access rules apply. Cross-link to Category 4 (Early retirement and bridge funding) and Category 2 (Tax optimization).
+
+12. **Fee optimization:** Let users model expense assumptions and their cumulative effects. Keep this user-controlled and educational; do not turn it into security- or fund-specific buy/sell recommendations. It may also cross-link to Category 7 (Withdrawal and portfolio strategies).
+
+### 10.3 Proposed first-release prioritization
+
+The discussion produced the following working priorities:
+
+**Priority 1 — core accumulation strategies with meaningful initial calculation/simulation support**
+- Employer match maximization.
+- Contribution-rate optimization.
+- Traditional vs. Roth workplace contributions.
+- Catch-up contributions.
+- IRA contribution optimization.
+- HSA accumulation.
+- Taxable brokerage accumulation.
+
+**Priority 2 — advanced or plan-specific strategies; include in the catalog, but allow deeper calculation support to follow**
+- Backdoor Roth IRA.
+- Mega backdoor Roth.
+- Self-employed retirement plans.
+- Defined benefit / cash balance plans.
+
+**Priority 3 — accumulation efficiency**
+- Investment and plan fee optimization.
+
+These are proposed product priorities for discussion, not finalized engineering estimates or immutable release commitments.
+
+### 10.4 Trigger and timing classification
+
+Use more than age-only triggers when surfacing strategies. A useful cross-catalog classification is:
+
+- **Continuous:** can be adjusted or evaluated across many years (e.g., contribution rate, taxable savings, fees).
+- **Age-triggered:** becomes available or changes at a relevant age (e.g., catch-up contributions).
+- **Condition-triggered:** depends on income, filing status, account type, health-plan coverage, employer plan provisions, or employment status.
+- **Event-triggered:** becomes relevant after a life or work event (e.g., changing employers, leaving employment, becoming self-employed, or enrolling in a qualifying health plan).
+
+A strategy may have multiple trigger types. These classifications support future strategy discovery along the user's year-stepped planning paths; they do not prescribe the detailed timeline UI or implementation.
+
+### 10.5 Category boundaries and cross-links
+
+- **Roth conversions** belong primarily in Category 2 (Tax optimization), not here. Traditional-versus-Roth contribution decisions remain in Category 1 because they concern the initial contribution choice.
+- **Tax-loss harvesting and tax-gain harvesting** belong primarily in Category 2.
+- **Asset allocation and rebalancing** belong primarily in Category 7, although fee effects may be cross-linked to this category.
+- **Rule of 55, 72(t), and Roth conversion ladders** belong primarily in Category 4 (Early retirement and bridge funding), with relevant tax cross-links.
+- **ACA coverage and Medicare planning** belong primarily in Category 5; HSA accumulation is listed here because it is an accumulation/account strategy.
+- **Taxable brokerage accumulation** belongs here, with a strong Category 4 bridge-funding relationship.
+- **Spending reduction** is better treated as a cross-cutting planning lever than as an account-specific accumulation strategy.
+
+### 10.6 Category 1 conclusions
+
+- Keep all 12 strategies in the broad catalog.
+- Do not equate catalog breadth with first-release calculation depth. The catalog can explain a strategy even when the app initially supports only a basic estimate or an external professional referral.
+- Use the Priority 1/2/3 grouping above as the current working implementation sequence.
+- Treat strategy entries as structured, versioned records with eligibility conditions, tax-year/effective-date validity, required inputs, potential effects, trade-offs, dependencies, calculation capability, and primary references.
+- Use tags and cross-links so users can discover a strategy from multiple objectives or life stages without creating duplicate records.
+
+**Tax-year examples verified for this handoff (United States):**
+
+| Limit / threshold | 2026 | 2027 |
+|---|---:|---:|
+| 401(k)/403(b)/governmental 457(b)/TSP employee elective deferral limit | $24,500 | $25,500 |
+| General age-50+ catch-up for most such plans | $8,000 | $8,500 |
+| Higher catch-up for eligible participants attaining age 60–63 | $11,250 | $11,750 |
+| IRA annual contribution limit | $7,500 | $7,500 |
+| HSA contribution limit — self-only coverage | $4,400 | $4,500 |
+| HSA contribution limit — family coverage | $8,750 | $9,000 |
+
+The 2027 age-50+ IRA catch-up limit is $1,100. Certain SIMPLE plan limits and catch-up amounts differ from the general 401(k)/403(b)/governmental 457(b) figures. The Roth catch-up wage threshold for 2026 is based on 2025 FICA wages and is $150,000; the threshold used for 2027 is based on 2026 FICA wages and is $155,000. These are examples, not a complete limits table. All statutory limits, income thresholds, plan rules, and effective dates must be maintained as tax-year-specific source data and reverified before use.
+
+**Sources consulted for these examples and rules:** IRS 2027 retirement-plan announcement (November 12, 2026); IRS Notice 2026-66; IRS Notice 2025-67; IRS Revenue Procedure 2025-19 (2026 HSA limits); IRS Revenue Procedure 2026-24 (2027 HSA limits); IRS Instructions for Form 8606; IRS Publications 590-A and 560. Direct URLs are listed in Section 9.
+
+---
