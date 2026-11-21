@@ -7,5 +7,6 @@ This document is an index to proposed category-level priorities, not a consolida
 - [Category 3 — Retirement timing](../research/categories/category_03_retirement_timing.md#proposed-first-release-prioritization)
 - [Category 4 — Early retirement](../research/categories/category_04_early_retirement.md#proposed-first-release-prioritization)
 - [Category 5 — Healthcare planning](../research/categories/category_05_healthcare_planning.md#proposed-first-release-prioritization)
+- [Category 6 — Social Security and guaranteed income](../research/categories/category_06_social_security_guaranteed_income.md#proposed-first-release-prioritization)
 
 Consolidation across categories should wait until all eight category working passes and the initial PRD scope discussion are complete.
