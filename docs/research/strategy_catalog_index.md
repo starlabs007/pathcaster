@@ -1,7 +1,7 @@
 # Strategy catalog index
 
 **Scope:** United States retirement and tax system unless changed by the project owner.
-**Status as of November 20, 2026:** Categories 1–6 have working passes; Categories 7–8 remain to be researched.
+**Status as of November 20, 2026:** Categories 1–7 have working passes; Category 8 remains to be researched.
 
 This file is a navigation index, not a substitute for the detailed category documents. Categories are navigation homes, not exclusive silos; cross-tag and link strategies where they affect multiple planning areas.
 
@@ -13,7 +13,7 @@ This file is a navigation index, not a substitute for the detailed category docu
 | 4 | Early retirement and bridge funding | Early access to assets and funding years before other account / healthcare milestones | Working pass complete | [Category 4](categories/category_04_early_retirement.md) |
 | 5 | Healthcare planning | Employer coverage, COBRA, ACA Marketplace, HSA / medical spending, Medicare transition | Working pass complete | [Category 5](categories/category_05_healthcare_planning.md) |
 | 6 | Social Security and guaranteed income | Social Security claiming / family benefits, employer pensions, and private lifetime-income / QLAC decisions | Working pass complete | [Category 6](categories/category_06_social_security_guaranteed_income.md) |
-| 7 | Withdrawal and portfolio strategies | Withdrawal sequencing, retirement-income methods, portfolio strategies, sequence-risk responses | Not started | To be created |
+| 7 | Withdrawal and portfolio strategies | Portfolio-funded spending, withdrawal sequencing, retirement-income methods, allocation / rebalancing assumptions, and sequence-risk responses | Working pass complete | [Category 7](categories/category_07_withdrawal_portfolio_strategies.md) |
 | 8 | Risk, protection, and legacy | Longevity, long-term care, survivor, estate, and beneficiary planning | Not started | To be created |
 
 ## Initial cross-category relationships
@@ -29,7 +29,11 @@ This file is a navigation index, not a substitute for the detailed category docu
 - Social Security retirement and family-benefit estimates: Category 6 owns eligibility / benefit amounts / claiming dates; Category 3 supplies work and covered-earnings assumptions; Category 2 owns benefit taxation.
 - Pension commencement and payment elections: Category 6 owns plan-benefit and survivor-payment comparisons; Category 3 supplies work-exit / service milestone dates; Category 2 owns tax effects.
 - Private annuities and QLACs: Category 6 owns educational contract comparisons and income start / payment streams; Category 2 owns tax treatment and RMD tax calculations; Category 7 owns portfolio-level funding / withdrawal choices.
-- Guaranteed-income cash flows: Category 6 supplies Social Security, pension, and annuity dates / amounts to Category 7; Category 7 owns the portfolio withdrawal strategy and sustainability analysis.
+- Guaranteed-income cash flows: Category 6 supplies Social Security, pension, and annuity dates / amounts to Category 7; Category 7 calculates the portfolio-funded spending gap and owns withdrawal methods / sustainability analysis.
+- Portfolio withdrawals and tax: Category 7 determines gross withdrawals by account type and compares user-selected sequences; Category 2 owns taxable distributions, gains, tax, withholding, and program-specific MAGI effects.
+- Required minimum distributions: Category 7 owns the gross distribution requirement and account-level withdrawal modeling; Category 2 owns taxable-income consequences. RMDs are not a spending recommendation.
+- Portfolio allocation and fees: Category 7 owns retirement-stage broad asset-allocation, glidepath, rebalancing, and cash-reserve scenarios; Category 1 retains accumulation-stage fee optimization, with fees also modeled as return-reducing assumptions in Category 7.
+- Portfolio-funded spending gap: Category 7 consumes work income from Category 3, healthcare cash needs from Category 5, and guaranteed-income cash flows from Category 6; it must not duplicate those categories’ calculations.
 - Survivor / estate issues: Category 6 calculates statutory Social Security survivor benefits and pension / annuity survivor options; Category 8 owns broader survivor, insurance, long-term-care, estate, and beneficiary strategy.
 
 ## Catalog design convention
