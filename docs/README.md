@@ -30,7 +30,7 @@ session_handoff.md       Compact continuity document
 | Category 4 — Early retirement and bridge funding | Working pass complete |
 | Category 5 — Healthcare planning | Working pass complete |
 | Category 6 — Social Security and guaranteed income | Working pass complete |
-| Category 7 — Withdrawal and portfolio strategies | Not started |
+| Category 7 — Withdrawal and portfolio strategies | Working pass complete |
 | Category 8 — Risk, protection, and legacy | Not started |
 
 ## Documentation conventions
