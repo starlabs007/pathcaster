@@ -22,6 +22,16 @@ Carried forward from the November 14, 2026 handoff. These remain unresolved unle
 15. What state-specific Medicaid, Medicare Savings Program, Medigap, and continuation-coverage scope is feasible without overstating eligibility?
 16. What privacy and data-minimization standard should apply to optional health-spending assumptions and any future health-related integrations?
 
+## Category 6 — Social Security and guaranteed-income questions
+
+17. Should first-release Social Security estimates use only user-entered SSA statement amounts, or should the app eventually calculate PIA and benefit amounts from a full earnings history?
+18. Which household benefit cases must be supported in the first release: current-spouse benefits, divorced-spouse benefits, survivor benefits, child/dependent benefits, and family-maximum calculations?
+19. Should complex survivor sequencing and household-first-death scenarios be included in the initial calculation engine or first introduced as educational / user-entered scenarios?
+20. How much pension detail is practical for the initial product: user-entered administrator quotes, supported plan templates, or automated plan-document ingestion?
+21. Should annuity comparisons remain educational and based on user-entered quotes, or should a later release obtain live quotes / product data from licensed providers?
+22. Should QLACs receive a dedicated first-release calculator, or remain an educational strategy until the RMD and qualified-account modeling is mature?
+23. What longevity and survivor assumptions should be offered by default, and how should the product present uncertainty without implying a prediction of an individual's lifespan?
+
 ## Process note
 
 Add new questions with an owner / target phase where useful. Do not silently delete unresolved questions; mark them resolved and link to the decision that closed them.
