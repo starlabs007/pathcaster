@@ -19,6 +19,7 @@ This log separates user-designated requirements from working hypotheses and reco
 - Keep scenarios separate from the base plan and compare deltas across timelines.
 - Distinguish deterministic projections, historical backtests, and Monte Carlo simulations; avoid an unexplained single success score.
 - Proposed category-level Priority 1/2/3 lists are working implementation discussions, not engineering commitments. See each category file.
+- **Category 7 working recommendation:** begin portfolio modeling with user-directed broad asset classes and transparent return, inflation, and fee assumptions; compare withdrawal policies and stress scenarios without selecting securities, recommending personalized allocations, or generating trades. This remains a hypothesis pending overall scope and specialist legal review.
 
 ## Deferred decisions
 
