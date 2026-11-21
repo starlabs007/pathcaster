@@ -1,6 +1,8 @@
 # Open questions
 
-Carried forward from the November 14, 2026 handoff. These remain unresolved unless explicitly closed in a later decision-log update.
+Carried forward from the November 14, 2026 handoff. These remain unresolved unless explicitly closed in a later decision-log update. New cross-category questions were added November 21, 2026; see questions 41–52.
+
+## Core product and platform questions
 
 1. What is the smallest useful first-release scope that serves both pre-retirees and FIRE users without making the product unwieldy?
 2. Which strategy categories should be calculated directly by the app versus explained and linked to an external source or professional?
@@ -55,6 +57,21 @@ Carried forward from the November 14, 2026 handoff. These remain unresolved unle
 39. Which state-specific Medicaid LTSS, spousal-impoverishment, estate-recovery, probate, community-property, and inheritance topics are worth supporting, and which should remain external referrals?
 40. Should estate / gift / inherited-asset features be limited to threshold and deadline awareness with Category 2 handoffs, or is deeper federal / state tax modeling within the product's intended scope?
 
+## Cross-category integration and PRD questions — added November 21, 2026
+
+41. **Annual calculation orchestration:** What exact calculation sequence and bounded iteration / convergence behavior should coordinate gross withdrawals, Category 2 tax, Category 5 ACA / IRMAA effects, and the resulting portfolio funding gap? What happens when it does not converge? *(Owner: product + calculation design; PRD, then TAD/TDD.)*
+42. **Timeline branch semantics:** How are assumptions inherited at a fork, how are parent changes propagated (or not propagated) to descendants, and how do strategy actions, overrides, undo, and branch comparisons work? *(Owner: product / UX; PRD.)*
+43. **Shared account model:** Which account and asset types, ownership rules, tax registrations, Roth contribution / conversion tranches, taxable basis, plan distinctions and transfer events are required for the initial release? *(Owner: product + calculation design; PRD.)*
+44. **RMD / inherited-account scope:** Which original-owner and beneficiary classes, account types, spouse cases, distribution tables and deadlines will be calculated, and which will be user-entered or deferred? *(Owners: Categories 7 / 2 / 8; PRD scope, detailed rules in TAD/TDD.)*
+45. **Temporal precision:** Which workflows need month/day precision behind the annual timeline, and which can safely use annual assumptions? *(Owner: product + calculation design; PRD.)*
+46. **Survivor launch contract:** Does the first release include statutory Category 6 survivor calculations, or only user-entered survivor amounts consumed by a Category 8 first-death scenario? Which household / filing / coverage / access changes are in scope? *(Owners: Categories 6 / 8 with 2 / 5 / 7; PRD.)*
+47. **Tax and jurisdiction scope:** Is launch federal-only for taxes and federal Marketplace / Medicare rule estimation, or does it include selected states? What is the supported state / territory matrix and effective-date governance? *(Owners: product + Category 2 / 5; PRD.)*
+48. **Output semantics:** What are the precise definitions for essential-spending coverage, desired-spending coverage, shortfall, portfolio depletion, after-tax spendable cash, and legacy target? *(Owner: product + Category 7 / 2; PRD.)*
+49. **Rule validation and QA:** What primary-source hierarchy, last-verified policy, test-case library, regression cadence and expert review are required before a dated rule can drive a user-facing result? *(Owner: product / domain QA; PRD and TAD/TDD.)*
+50. **Data privacy / retention:** What data is stored, for how long, where, and with what export / deletion controls, encryption, access controls and third-party integration policy? *(Owner: product / security / privacy; PRD and TAD/TDD.)*
+51. **Persona validation:** Which two primary personas and initial user journeys will be supported first, and what interview / usability evidence is sufficient to validate the strategy-discovery hypothesis? *(Owner: product research; before PRD approval.)*
+52. **Simulation scope:** Is deterministic projection plus selected explicit stress sequences sufficient for launch, or is historical backtesting / stochastic simulation required? What model documentation and validation would stochastic outputs need? *(Owners: product + Category 7; PRD.)*
+
 ## Process note
 
-Add new questions with an owner / target phase where useful. Do not silently delete unresolved questions; mark them resolved and link to the decision that closed them.
+Add new questions with an owner / target phase where useful. Do not silently delete unresolved questions; mark them resolved and link to the decision that closed them. A proposed answer in the synthesis or implementation priority register does not resolve a question until the project owner accepts and records it in the decision log.
