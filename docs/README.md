@@ -1,13 +1,16 @@
 # Retirement Planning App — Project Knowledge Base
 
-This repository contains the working product definition, Phase 1 domain research, planning decisions, and session continuity notes for a personal retirement-planning application serving conventional pre-retirees and FIRE planners.
+This repository contains the working product definition, U.S. retirement-domain research, cross-category planning decisions, and session continuity notes for a personal retirement-planning application serving conventional pre-retirees and FIRE planners.
 
 ## Start here
 
 1. [`session_handoff.md`](session_handoff.md) — current status and next work item.
 2. [`project/product_vision.md`](project/product_vision.md) — product vision, P0 UX, project sequence, and initial product hypotheses.
-3. [`research/strategy_catalog_index.md`](research/strategy_catalog_index.md) — eight-category taxonomy and cross-category relationships.
-4. [`planning/decisions_and_hypotheses.md`](planning/decisions_and_hypotheses.md) — confirmed requirements versus hypotheses and deferred decisions.
+3. [`research/strategy_catalog_index.md`](research/strategy_catalog_index.md) — eight-category taxonomy and detailed category navigation.
+4. [`planning/cross_category_synthesis.md`](planning/cross_category_synthesis.md) — consolidated category ownership, data dependencies, candidate release scope, and PRD-readiness assessment.
+5. [`planning/decisions_and_hypotheses.md`](planning/decisions_and_hypotheses.md) — confirmed requirements versus hypotheses and deferred decisions.
+6. [`planning/open_questions.md`](planning/open_questions.md) — unresolved product and integration questions.
+7. [`planning/implementation_priorities.md`](planning/implementation_priorities.md) — consolidated candidate priorities (provisional).
 
 ## Repository map
 
@@ -15,12 +18,12 @@ This repository contains the working product definition, Phase 1 domain research
 project/                 Product vision and persona context
 research/                Domain research and category index
   categories/            One detailed file per strategy category
-planning/                Decisions, open questions, priorities
+planning/                Synthesis, decisions, open questions, priorities
 archive/                 Original handoff preserved unchanged
 session_handoff.md       Compact continuity document
 ```
 
-## Research status
+## Research and planning status
 
 | Area | Status |
 |---|---|
@@ -32,6 +35,12 @@ session_handoff.md       Compact continuity document
 | Category 6 — Social Security and guaranteed income | Working pass complete |
 | Category 7 — Withdrawal and portfolio strategies | Working pass complete |
 | Category 8 — Risk, protection, and legacy | Working pass complete |
+| Cross-category synthesis | Working synthesis added November 21, 2026 |
+| Persona / market validation | Preliminary hypotheses; further validation needed |
+| Competitor landscape | Initial scan complete; deeper workflow and pricing validation needed |
+| PRD | Ready for discovery and product decisions; not yet approved or implementation-ready |
+
+The eight category catalogs contain **76 strategy entries**. Catalog inclusion does not imply first-release calculation support.
 
 ## Documentation conventions
 
@@ -39,7 +48,8 @@ session_handoff.md       Compact continuity document
 - **Facts vs. conclusions:** category research should distinguish verified rules, product implications, recommendations, and open questions.
 - **Time-sensitive rules:** tax limits, thresholds, and benefit rules are historical snapshots with verification dates. Recheck primary sources before product implementation or user-facing calculations.
 - **No implied approval:** a proposed priority or hypothesis is not a confirmed product decision unless recorded as such.
-- **Cross-category ownership:** use the strategy index and category boundary sections to avoid duplicated calculations or conflicting ownership.
+- **Cross-category ownership:** use the strategy index, category boundary sections, and cross-category synthesis to avoid duplicated calculations or conflicting ownership.
+- **Shared calculation contracts:** use explicit person, account, scenario, effective-period, gross/taxable/net, provenance, and rule-version context for cross-category values.
 
 ## Scope and disclaimer
 
