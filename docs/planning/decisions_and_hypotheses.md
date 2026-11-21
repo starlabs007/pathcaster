@@ -20,6 +20,7 @@ This log separates user-designated requirements from working hypotheses and reco
 - Distinguish deterministic projections, historical backtests, and Monte Carlo simulations; avoid an unexplained single success score.
 - Proposed category-level Priority 1/2/3 lists are working implementation discussions, not engineering commitments. See each category file.
 - **Category 7 working recommendation:** begin portfolio modeling with user-directed broad asset classes and transparent return, inflation, and fee assumptions; compare withdrawal policies and stress scenarios without selecting securities, recommending personalized allocations, or generating trades. This remains a hypothesis pending overall scope and specialist legal review.
+- **Category 8 working recommendation:** treat protection / legacy planning as an event-and-readiness layer: users select longevity, care, incapacity, first-death, and transfer scenarios; the app exposes cross-category effects and document / beneficiary checklists. Keep legal document drafting, insurance product recommendations, Medicaid eligibility determinations, and estate / gift tax calculations outside Category 8. This remains a hypothesis pending product scope, data-privacy design, and specialist legal / insurance review.
 
 ## Deferred decisions
 
