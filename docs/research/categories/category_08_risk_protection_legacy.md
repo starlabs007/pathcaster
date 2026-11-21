@@ -301,7 +301,6 @@ The following are selected examples checked November 20, 2026. They illustrate w
 - Medicaid, *Spousal Impoverishment*: https://www.medicaid.gov/medicaid/eligibility-policy/spousal-impoverishment
 - National Association of Insurance Commissioners, *A Shopper's Guide to Long-Term Care Insurance* (guide revised 2019; copyright 2022): https://content.naic.org/sites/default/files/publication-ltc-lp-shoppers-guide-long-term.pdf
 - National Association of Insurance Commissioners, *Life Insurance*: https://content.naic.org/consumer/life-insurance.htm
-- National Association of Insurance Commissioners, *Life Insurance*: https://content.naic.org/consumer/life-insurance.htm
 - Consumer Financial Protection Bureau, *What is a power of attorney (POA)?*: https://www.consumerfinance.gov/ask-cfpb/what-is-a-power-of-attorney-poa-en-1149/
 - Consumer Financial Protection Bureau, *Planning for diminished capacity and illness*: https://www.consumerfinance.gov/consumer-tools/educator-tools/resources-for-older-adults/financial-security-as-you-age/planning-for-diminished-capacity-and-illness/
 - Consumer Financial Protection Bureau, *Guides for Managing Someone Else's Money*: https://www.consumerfinance.gov/consumer-tools/managing-someone-elses-money/
