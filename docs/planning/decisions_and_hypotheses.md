@@ -22,6 +22,20 @@ This log separates user-designated requirements from working hypotheses and reco
 - **Category 7 working recommendation:** begin portfolio modeling with user-directed broad asset classes and transparent return, inflation, and fee assumptions; compare withdrawal policies and stress scenarios without selecting securities, recommending personalized allocations, or generating trades. This remains a hypothesis pending overall scope and specialist legal review.
 - **Category 8 working recommendation:** treat protection / legacy planning as an event-and-readiness layer: users select longevity, care, incapacity, first-death, and transfer scenarios; the app exposes cross-category effects and document / beneficiary checklists. Keep legal document drafting, insurance product recommendations, Medicaid eligibility determinations, and estate / gift tax calculations outside Category 8. This remains a hypothesis pending product scope, data-privacy design, and specialist legal / insurance review.
 
+## Cross-category working recommendations — November 21, 2026
+
+The following recommendations are recorded for PRD discovery. They are **not approved release scope or final product decisions**:
+
+- Treat the eight category boundaries as calculation ownership boundaries within one shared household projection model, not as independent planning engines.
+- Give every cross-category calculation value an explicit owner, person / account / timeline context, effective period, unit, gross / taxable / net meaning, provenance, rule version and confidence / verification status.
+- Preserve the P0 annual, recursively forkable timeline while supporting date-precise event and eligibility rules behind the annual display.
+- Coordinate Category 2 tax, Category 5 income-sensitive healthcare premiums / subsidies, and Category 7 gross withdrawals through one annual orchestration / bounded-solving process; do not let separate categories duplicate tax gross-ups.
+- Treat the current consolidated first-release vertical slice as a hypothesis to validate against user journeys, calculation quality, delivery constraints and specialist legal review.
+- Distinguish completed category domain passes from still-incomplete persona / market validation. Phase 2 PRD discovery may proceed, but the PRD should not be approved until key launch decisions and validation gates are resolved or explicitly deferred.
+
+See [cross-category synthesis and PRD-readiness review](cross_category_synthesis.md) for the detailed ownership matrix, calculation flow, candidate release scope and decision register.
+
+
 ## Deferred decisions
 
 - Business model: open source / free, subscription, freemium, or another approach.
