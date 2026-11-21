@@ -1,7 +1,7 @@
 # Strategy catalog index
 
 **Scope:** United States retirement and tax system unless changed by the project owner.
-**Status as of November 20, 2026:** Categories 1–5 have working passes; Categories 6–8 remain to be researched.
+**Status as of November 20, 2026:** Categories 1–6 have working passes; Categories 7–8 remain to be researched.
 
 This file is a navigation index, not a substitute for the detailed category documents. Categories are navigation homes, not exclusive silos; cross-tag and link strategies where they affect multiple planning areas.
 
@@ -12,7 +12,7 @@ This file is a navigation index, not a substitute for the detailed category docu
 | 3 | Retirement timing and transition | Work-exit dates, phased retirement, transition cash flow, and household sequencing | Working pass complete | [Category 3](categories/category_03_retirement_timing.md) |
 | 4 | Early retirement and bridge funding | Early access to assets and funding years before other account / healthcare milestones | Working pass complete | [Category 4](categories/category_04_early_retirement.md) |
 | 5 | Healthcare planning | Employer coverage, COBRA, ACA Marketplace, HSA / medical spending, Medicare transition | Working pass complete | [Category 5](categories/category_05_healthcare_planning.md) |
-| 6 | Social Security and guaranteed income | Claiming choices, household / survivor benefits, pensions, and annuity decisions | Not started | To be created |
+| 6 | Social Security and guaranteed income | Social Security claiming / family benefits, employer pensions, and private lifetime-income / QLAC decisions | Working pass complete | [Category 6](categories/category_06_social_security_guaranteed_income.md) |
 | 7 | Withdrawal and portfolio strategies | Withdrawal sequencing, retirement-income methods, portfolio strategies, sequence-risk responses | Not started | To be created |
 | 8 | Risk, protection, and legacy | Longevity, long-term care, survivor, estate, and beneficiary planning | Not started | To be created |
 
@@ -26,9 +26,11 @@ This file is a navigation index, not a substitute for the detailed category docu
 - COBRA: Category 5 owns continuation coverage and cost estimates; Medicare enrollment deadline logic must not treat COBRA as active-employment coverage.
 - Healthcare premiums / ACA: Category 5 owns coverage and subsidy calculations; Category 2 supplies tax / program-specific MAGI inputs and tax-return reconciliation.
 - Medicare IRMAA: Category 5 owns premium effects; Category 2 supplies the tax-return income measure and relevant tax-year scenarios.
-- Social Security and pension commencement: Category 6 owns benefit calculations; Category 3 supplies work / earnings timeline.
-- Portfolio withdrawal sequencing: Category 7 owns withdrawal approach; Category 4 supplies asset availability and bridge-gap information.
-- Survivor / estate issues: Category 8 owns the specialist analysis and consumes household / beneficiary data from other categories.
+- Social Security retirement and family-benefit estimates: Category 6 owns eligibility / benefit amounts / claiming dates; Category 3 supplies work and covered-earnings assumptions; Category 2 owns benefit taxation.
+- Pension commencement and payment elections: Category 6 owns plan-benefit and survivor-payment comparisons; Category 3 supplies work-exit / service milestone dates; Category 2 owns tax effects.
+- Private annuities and QLACs: Category 6 owns educational contract comparisons and income start / payment streams; Category 2 owns tax treatment and RMD tax calculations; Category 7 owns portfolio-level funding / withdrawal choices.
+- Guaranteed-income cash flows: Category 6 supplies Social Security, pension, and annuity dates / amounts to Category 7; Category 7 owns the portfolio withdrawal strategy and sustainability analysis.
+- Survivor / estate issues: Category 6 calculates statutory Social Security survivor benefits and pension / annuity survivor options; Category 8 owns broader survivor, insurance, long-term-care, estate, and beneficiary strategy.
 
 ## Catalog design convention
 
