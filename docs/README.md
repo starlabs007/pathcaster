@@ -28,7 +28,7 @@ session_handoff.md       Compact continuity document
 | Category 2 — Tax optimization | Working pass complete |
 | Category 3 — Retirement timing and transition | Working pass complete |
 | Category 4 — Early retirement and bridge funding | Working pass complete |
-| Category 5 — Healthcare planning | Not started |
+| Category 5 — Healthcare planning | Working pass complete |
 | Category 6 — Social Security and guaranteed income | Not started |
 | Category 7 — Withdrawal and portfolio strategies | Not started |
 | Category 8 — Risk, protection, and legacy | Not started |
