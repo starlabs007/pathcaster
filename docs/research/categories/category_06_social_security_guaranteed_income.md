@@ -82,7 +82,7 @@ Retain the following 10 strategies in the broad catalog. This is catalog coverag
 
    **Eligibility / inputs:** Capture marriage status and date, both birth dates, both workers' records / PIA or SSA estimates, each person's intended claiming month, whether the worker has filed for retirement benefits, and whether a qualifying child is in the spouse's care. A spouse generally must be at least age 62 or have a qualifying child in care. The ordinary marriage-duration rule is generally one year, subject to exceptions.
 
-   **Deemed filing:** For people who turn 62 on or after January 2, 2016, if they are eligible for both their own retirement and a spouse's benefit when benefits begin, filing for one generally counts as filing for the other. The rule applies from age 62 through and beyond FRA. This usually prevents a person from taking only a spousal benefit while allowing their own retirement benefit to grow. Survivor benefits are different and are not subject to deemed filing.
+   **Deemed filing:** For people born on or after January 2, 1954 (who turned 62 on or after January 2, 2016), if they are eligible for both their own retirement and a spouse's or divorced-spouse benefit when benefits begin, filing for one generally counts as filing for the other. The rule applies from age 62 through and beyond FRA. People born before January 2, 1954 may still be able to use a restricted application for spousal benefits after reaching FRA, if they meet the applicable rules. This is a birth-cohort exception, not a general strategy for younger retirees. Survivor benefits are different and are not subject to deemed filing; see Strategy 5.
 
    **Potential benefit / trade-offs:** Household scenarios can compare the two workers' claiming dates and the effect of a larger worker benefit on current and survivor income. A spousal benefit can be reduced when started before the spouse's FRA. Delaying the worker's retirement benefit beyond FRA increases that worker's benefit, but should not be presented as an automatic increase to the spousal benefit's 50%-of-PIA ceiling.
 
@@ -299,8 +299,9 @@ These amounts are not a substitute for an official estimate. The 2027 COLA does 
 - Social Security Administration, *Receiving Benefits While Working*: https://www.ssa.gov/benefits/retirement/planner/whileworking.html
 - Social Security Administration, *2027 Cost-of-Living Adjustment (COLA) Fact Sheet*: https://www.ssa.gov/cola/factsheets/2027.html
 - Social Security Administration, *Filing Rules for Retirement and Spouses Benefits (Deemed Filing)*: https://www.ssa.gov/benefits/retirement/planner/claiming.html
-- Social Security Administration, *Benefits for Spouses*: https://www.ssa.gov/OACT/quickcalc/spouse.html
-- Social Security Administration, *Social Security Spouse's Benefit Estimates*: https://www.ssa.gov/myaccount/spousal-benefits.html
+- Social Security Administration, *What You Could Get from Family Benefits* (including spouse eligibility and family maximum): https://www.ssa.gov/family/amount
+- Social Security Administration, *Spouse's Benefit Estimates*: https://www.ssa.gov/myaccount/spousal-benefits.html
+- Social Security Administration, *Filing Rules for Retirement and Spouses Benefits (Deemed Filing)* (including divorced-spouse coverage and the survivor-benefit exception): https://www.ssa.gov/benefits/retirement/planner/claiming.html
 - Social Security Administration, *Benefits for Divorced Spouses* (October 27, 2026): https://www.ssa.gov/blog/en/posts/2026-10-27.html
 - Social Security Administration, POMS RS 00202.005, *Divorced Spouse*: https://secure.ssa.gov/apps10/poms.nsf/lnx/0300202005
 - Social Security Administration, *Who Can Get Survivor Benefits*: https://www.ssa.gov/survivor/eligibility
@@ -313,8 +314,10 @@ These amounts are not a substitute for an official estimate. The 2027 COLA does 
 - Pension Benefit Guaranty Corporation, *Understanding Your Pension and PBGC Coverage*: https://www.pbgc.gov/workers-retirees/learn/understanding-your-pension-pbgc-coverage
 - Pension Benefit Guaranty Corporation, *Maximum Monthly Guarantee Tables* (2027 schedule updated October 19, 2026): https://www.pbgc.gov/workers-retirees/learn/guaranteed-benefits/monthly-maximum
 - Internal Revenue Service, *Publication 575 — Pension and Annuity Income*: https://www.irs.gov/publications/p575
-- U.S. Securities and Exchange Commission / Investor.gov, *Annuities*: https://www.investor.gov/introduction-investing/investing-basics/investment-products/annuities
+- U.S. Securities and Exchange Commission / Investor.gov, *Annuities* (types, insurer claims-paying ability, costs, surrender charges, tax treatment in retirement plans): https://www.investor.gov/introduction-investing/investing-basics/investment-products/annuities
 - U.S. Securities and Exchange Commission / Investor.gov, *Variable Annuities*: https://www.investor.gov/introduction-investing/investing-basics/investment-products/annuities/variable-annuities
+- U.S. Securities and Exchange Commission / Investor.gov, *Indexed Annuities* (fixed indexed versus registered index-linked annuities): https://www.investor.gov/introduction-investing/investing-basics/glossary/indexed-annuities
+- National Association of Insurance Commissioners, *Annuity Buyer's Guide* (liquidity, surrender periods, commissions, illustrations, and contract trade-offs): https://content.naic.org/sites/default/files/call_materials/lvb-formatted-naic-annuity-buyers-guide.pdf
 - Internal Revenue Service, *Instructions for Form 1098-Q — Qualifying Longevity Annuity Contract Information*: https://www.irs.gov/instructions/i1098q
 - Internal Revenue Service, Internal Revenue Bulletin 2026-48 (2027 QLAC premium limit): https://www.irs.gov/irb/2026-48_irb
 - Internal Revenue Service, *Publication 915 — Social Security and Equivalent Railroad Retirement Benefits*: https://www.irs.gov/publications/p915
