@@ -43,6 +43,18 @@ Carried forward from the November 14, 2026 handoff. These remain unresolved unle
 30. How should withdrawal sequencing coordinate with Category 2 tax planning, Category 4 access rules, Category 5 ACA / IRMAA effects, Category 6 guaranteed income, and Category 8 longevity / survivor assumptions?
 31. What investment-advice boundary applies to user-specific allocation comparisons, automated withdrawal-source suggestions, guardrail prompts, and any future holdings-level integrations?
 
+## Category 8 — risk, protection, and legacy questions
+
+32. What longevity assumptions should the app offer by default, and should each household member have independent planning horizons and scenario ages?
+33. Should long-term-care cost estimates initially be user-entered only, or should the app maintain dated location-level costs by care setting and intensity?
+34. How should unpaid family caregiving be represented, including its potential effect on another household member's work income, time, and retirement plan?
+35. Should the first-release survivor scenario model one household member's death as a user-entered event, and which changes should it support beyond Category 6's benefit cash flows?
+36. How much detail should a protection-gap worksheet include for life, disability, and liability coverage, and how can it stay educational rather than becoming insurance advice or product comparison?
+37. Should the app provide only an estate-document / advance-directive checklist, or should it include a secure document vault and review reminders? What are the privacy and retention requirements?
+38. What beneficiary / ownership information is necessary for useful coordination, and what data should never be stored (for example, account credentials, full account numbers, and beneficiary tax identifiers)?
+39. Which state-specific Medicaid LTSS, spousal-impoverishment, estate-recovery, probate, community-property, and inheritance topics are worth supporting, and which should remain external referrals?
+40. Should estate / gift / inherited-asset features be limited to threshold and deadline awareness with Category 2 handoffs, or is deeper federal / state tax modeling within the product's intended scope?
+
 ## Process note
 
 Add new questions with an owner / target phase where useful. Do not silently delete unresolved questions; mark them resolved and link to the decision that closed them.
