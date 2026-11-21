@@ -1,7 +1,7 @@
 # Strategy catalog index
 
 **Scope:** United States retirement and tax system unless changed by the project owner.
-**Status as of November 20, 2026:** Categories 1–7 have working passes; Category 8 remains to be researched.
+**Status as of November 20, 2026:** Categories 1–8 have working passes; initial category taxonomy research is complete.
 
 This file is a navigation index, not a substitute for the detailed category documents. Categories are navigation homes, not exclusive silos; cross-tag and link strategies where they affect multiple planning areas.
 
@@ -14,7 +14,7 @@ This file is a navigation index, not a substitute for the detailed category docu
 | 5 | Healthcare planning | Employer coverage, COBRA, ACA Marketplace, HSA / medical spending, Medicare transition | Working pass complete | [Category 5](categories/category_05_healthcare_planning.md) |
 | 6 | Social Security and guaranteed income | Social Security claiming / family benefits, employer pensions, and private lifetime-income / QLAC decisions | Working pass complete | [Category 6](categories/category_06_social_security_guaranteed_income.md) |
 | 7 | Withdrawal and portfolio strategies | Portfolio-funded spending, withdrawal sequencing, retirement-income methods, allocation / rebalancing assumptions, and sequence-risk responses | Working pass complete | [Category 7](categories/category_07_withdrawal_portfolio_strategies.md) |
-| 8 | Risk, protection, and legacy | Longevity, long-term care, survivor, estate, and beneficiary planning | Not started | To be created |
+| 8 | Risk, protection, and legacy | Longevity, long-term care, survivor resilience, insurance / protection, incapacity, estate, and beneficiary planning | Working pass complete | [Category 8](categories/category_08_risk_protection_legacy.md) |
 
 ## Initial cross-category relationships
 
@@ -34,7 +34,11 @@ This file is a navigation index, not a substitute for the detailed category docu
 - Required minimum distributions: Category 7 owns the gross distribution requirement and account-level withdrawal modeling; Category 2 owns taxable-income consequences. RMDs are not a spending recommendation.
 - Portfolio allocation and fees: Category 7 owns retirement-stage broad asset-allocation, glidepath, rebalancing, and cash-reserve scenarios; Category 1 retains accumulation-stage fee optimization, with fees also modeled as return-reducing assumptions in Category 7.
 - Portfolio-funded spending gap: Category 7 consumes work income from Category 3, healthcare cash needs from Category 5, and guaranteed-income cash flows from Category 6; it must not duplicate those categories’ calculations.
-- Survivor / estate issues: Category 6 calculates statutory Social Security survivor benefits and pension / annuity survivor options; Category 8 owns broader survivor, insurance, long-term-care, estate, and beneficiary strategy.
+- Survivor / estate issues: Category 6 calculates statutory Social Security survivor benefits and pension / annuity survivor options; Category 8 owns the wider survivor household scenario, care / protection gaps, incapacity, estate readiness, and beneficiary coordination.
+- First-death household scenarios: Category 8 defines the event and changed survivor assumptions; Category 6 supplies Social Security / pension / annuity survivor cash flows; Category 5 supplies healthcare coverage and premiums; Category 2 calculates tax effects; Category 7 projects portfolio withdrawals and sustainability.
+- Long-term-care needs and funding: Category 8 owns custodial-care exposure, care-setting / duration assumptions, insurance policy comparison, and public-benefit referral prompts; Category 5 owns Medicare / medical coverage details and Category 2 owns tax effects. Medicaid eligibility, estate recovery, and spousal protections require state-aware review.
+- Incapacity and financial continuity: Category 8 tracks readiness for financial POA, healthcare agent / advance directive, trustee, executor, caregiver, and trusted-contact roles; legal authority and state document validity must not be inferred by the app.
+- Beneficiaries and asset transfers: Category 8 maintains user-reviewed beneficiary / ownership inventory and legacy intent; Category 6 / plan administrators supply benefit and contract terms, Category 7 calculates supported inherited-account distribution requirements, and Category 2 owns tax basis, income, gift, and estate tax calculations.
 
 ## Catalog design convention
 
