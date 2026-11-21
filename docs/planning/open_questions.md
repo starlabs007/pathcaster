@@ -32,6 +32,17 @@ Carried forward from the November 14, 2026 handoff. These remain unresolved unle
 22. Should QLACs receive a dedicated first-release calculator, or remain an educational strategy until the RMD and qualified-account modeling is mature?
 23. What longevity and survivor assumptions should be offered by default, and how should the product present uncertainty without implying a prediction of an individual's lifespan?
 
+## Category 7 — withdrawal and portfolio strategy questions
+
+24. What withdrawal methods are essential for the first release: fixed-real, percentage-of-current-balance, RMD coordination, and/or configurable guardrails?
+25. How much RMD functionality should be implemented initially, including birth-cohort rules, account aggregation, employer-plan exceptions, and inherited-account cases?
+26. Should portfolio projections begin with user-entered broad asset-class allocations and assumptions, or should the app maintain standardized capital-market assumptions? How should these assumptions be updated and versioned?
+27. Which sustainability-analysis method belongs in the first release: deterministic scenarios only, historical rolling-period backtests, Monte Carlo simulation, or a staged combination? What definition of “success” should each report use?
+28. How should the initial portfolio-funded spending-gap calculation represent gross withdrawals, after-tax spendable cash, and incremental tax gross-ups without duplicating Category 2?
+29. Which spending-flexibility features are essential: essential/discretionary expense tiers, user-defined guardrails, cash reserves, bucket replenishment, or a smaller first-release subset?
+30. How should withdrawal sequencing coordinate with Category 2 tax planning, Category 4 access rules, Category 5 ACA / IRMAA effects, Category 6 guaranteed income, and Category 8 longevity / survivor assumptions?
+31. What investment-advice boundary applies to user-specific allocation comparisons, automated withdrawal-source suggestions, guardrail prompts, and any future holdings-level integrations?
+
 ## Process note
 
 Add new questions with an owner / target phase where useful. Do not silently delete unresolved questions; mark them resolved and link to the decision that closed them.
