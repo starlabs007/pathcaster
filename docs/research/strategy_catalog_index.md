@@ -16,6 +16,9 @@ This file is a navigation index, not a substitute for the detailed category docu
 | 7 | Withdrawal and portfolio strategies | Portfolio-funded spending, withdrawal sequencing, retirement-income methods, allocation / rebalancing assumptions, and sequence-risk responses | Working pass complete | [Category 7](categories/category_07_withdrawal_portfolio_strategies.md) |
 | 8 | Risk, protection, and legacy | Longevity, long-term care, survivor resilience, insurance / protection, incapacity, estate, and beneficiary planning | Working pass complete | [Category 8](categories/category_08_risk_protection_legacy.md) |
 
+
+**Cross-category synthesis:** The consolidated ownership matrix, annual calculation dependencies, shared data-contract minimum and PRD-readiness assessment are maintained in [the cross-category synthesis](../planning/cross_category_synthesis.md). Use that document for integrated product planning; this index remains the category navigation and relationship summary.
+
 ## Initial cross-category relationships
 
 - HSA accumulation: Category 1 primary; Category 5 healthcare cross-link for qualified spending, eligible premium use, and Medicare transition.
