@@ -48,3 +48,19 @@ See [cross-category synthesis and PRD-readiness review](cross_category_synthesis
 - Household / couple representation, survivor cases, and multiple retirement dates.
 - Legal boundary for personalized strategy discovery.
 - How timeline UX balances guided discovery, clarity, and analytical inspection.
+
+
+## PRD discovery recommendation snapshot — November 21, 2026
+
+A focused recommendation pass is recorded in [PRD discovery and decision pass](prd_discovery_decision_pass.md). Its D1–D17 items are **proposals pending project-owner review**, not accepted decisions. Recommended defaults for discussion:
+
+- Prioritize conventional pre-retirees and FIRE planners as research cohorts, with one shared household model.
+- Build around baseline readiness, retirement-path comparison, and portfolio-funded spending / stress-test journeys.
+- Support an individual or two-adult household; use recursive scenario snapshots with explicit local overrides and no silent propagation from parent edits.
+- Keep the visible projection annual while storing date-precise events where rules require them.
+- Start with manual entry, common-case federal tax estimates, user-entered SSA / pension values, bounded healthcare estimates, user-selected withdrawals and a limited original-owner RMD scope.
+- Coordinate taxes, income-sensitive healthcare premiums / credits and gross withdrawals through one shared annual projection process.
+- Use deterministic projections and explicit stress scenarios at launch; defer Monte Carlo / historical backtesting unless research establishes them as essential.
+- Keep investment, tax, insurance, legal, privacy and data-handling boundaries subject to specialist review before launch.
+
+No open question is closed by the recommendation pass. Transfer an item into confirmed requirements only after the project owner explicitly accepts it; record deferrals with rationale and a revisit condition.

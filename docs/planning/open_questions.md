@@ -75,3 +75,27 @@ Carried forward from the November 14, 2026 handoff. These remain unresolved unle
 ## Process note
 
 Add new questions with an owner / target phase where useful. Do not silently delete unresolved questions; mark them resolved and link to the decision that closed them. A proposed answer in the synthesis or implementation priority register does not resolve a question until the project owner accepts and records it in the decision log.
+
+
+## PRD discovery disposition — November 21, 2026
+
+The [PRD discovery and decision pass](prd_discovery_decision_pass.md) proposes a default treatment for the question groups below. **No question is resolved by this pass.** The owner must accept, revise or explicitly defer each PRD-gating decision; preserve the original question text and record accepted resolutions in the decision log.
+
+| Question(s) | Proposed direction | Current status |
+|---|---|---|
+| 1, 2, 6, 10, 51 | Validate conventional pre-retirees and FIRE planners; test three connected launch journeys and recursive branching | Open; owner decision and research required |
+| 3, 47 | Common-case federal estimate; no state income-tax engine initially; state may be captured for coverage inputs | Open; owner decision required |
+| 4, 50 | Manual entry first; no aggregation; privacy / retention / export / deletion requirements before real data | Open; owner / security review required |
+| 5, 26, 31 | User-directed broad asset-class assumptions; no security selection or personalized allocation | Open; counsel review required |
+| 7 | Product behavior and compensation reviewed by specialist counsel; disclaimer alone is insufficient | Open; pre-launch legal gate |
+| 9, 18, 19, 35, 46 | Individual and two-adult household; limited first-death event only with user-entered survivor amounts; no statutory survivor engine initially | Open; owner decision required |
+| 11–16 | User-entered plan costs; bounded federal PTC / Medicare estimates; defer comprehensive state assistance and plan-level data integrations | Open; accept as scope limit or defer |
+| 17, 20–22 | SSA statement / estimator inputs and administrator pension quotes; defer full SSA formula, automated plan calculations, live annuity quotes and dedicated QLAC engine | Open; accept as scope limit or defer |
+| 23, 32–34 | User-selected longevity / care assumptions; defer actuarial defaults, local care datasets and detailed caregiver modeling | Open; accept as scope limit or defer |
+| 24–30, 41, 44, 48, 52 | Selected withdrawal methods; original-owner RMD scope only; shared tax / healthcare / withdrawal orchestration; deterministic baseline and stress cases with explicit outcome definitions | Open; owner decision and calculation validation required |
+| 36–40 | Education and checklists only; defer insurance recommendations, legal determinations, Medicaid eligibility and complex estate / state rules | Open; accept as scope limit or defer |
+| 42–45, 49 | Snapshot branch semantics, date-precise event inputs, explicit account support matrix, effective-dated rule governance and reference / regression tests | Open; PRD decision with detailed implementation in TAD / TDD |
+
+### PRD approval rule
+
+Questions may be closed only by an explicit accepted decision linked from the decision log. A scoped deferral is acceptable when the PRD states what is unsupported, what user-entered or educational substitute is offered, the user-facing limitation, and the condition for reconsidering the feature.

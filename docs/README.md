@@ -8,9 +8,10 @@ This repository contains the working product definition, U.S. retirement-domain 
 2. [`project/product_vision.md`](project/product_vision.md) — product vision, P0 UX, project sequence, and initial product hypotheses.
 3. [`research/strategy_catalog_index.md`](research/strategy_catalog_index.md) — eight-category taxonomy and detailed category navigation.
 4. [`planning/cross_category_synthesis.md`](planning/cross_category_synthesis.md) — consolidated category ownership, data dependencies, candidate release scope, and PRD-readiness assessment.
-5. [`planning/decisions_and_hypotheses.md`](planning/decisions_and_hypotheses.md) — confirmed requirements versus hypotheses and deferred decisions.
-6. [`planning/open_questions.md`](planning/open_questions.md) — unresolved product and integration questions.
-7. [`planning/implementation_priorities.md`](planning/implementation_priorities.md) — consolidated candidate priorities (provisional).
+5. [`planning/prd_discovery_decision_pass.md`](planning/prd_discovery_decision_pass.md) — proposed product defaults, launch journeys, scope boundaries, and PRD approval gates (pending owner review).
+6. [`planning/decisions_and_hypotheses.md`](planning/decisions_and_hypotheses.md) — confirmed requirements versus hypotheses and deferred decisions.
+7. [`planning/open_questions.md`](planning/open_questions.md) — unresolved product and integration questions.
+8. [`planning/implementation_priorities.md`](planning/implementation_priorities.md) — consolidated candidate priorities (provisional).
 
 ## Repository map
 
@@ -38,7 +39,8 @@ session_handoff.md       Compact continuity document
 | Cross-category synthesis | Working synthesis added November 21, 2026 |
 | Persona / market validation | Preliminary hypotheses; further validation needed |
 | Competitor landscape | Initial scan complete; deeper workflow and pricing validation needed |
-| PRD | Ready for discovery and product decisions; not yet approved or implementation-ready |
+| PRD discovery / decision pass | Working recommendations drafted November 21, 2026; owner acceptance and validation pending |
+| PRD | Not yet approved or implementation-ready |
 
 The eight category catalogs contain **76 strategy entries**. Catalog inclusion does not imply first-release calculation support.
 
