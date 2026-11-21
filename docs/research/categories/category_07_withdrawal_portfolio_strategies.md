@@ -243,7 +243,7 @@ The following are selected rule and research examples checked November 20, 2026.
 
 | Topic | Verified planning implication | Category ownership / modeling note |
 |---|---|---|
-| Required minimum distribution starting age | The general applicable age is 73 for individuals who attain age 73 before January 1, 2033; the applicable age is 75 for individuals who attain age 74 after December 31, 2032 (generally birth year 1959 or later) | Category 7 calculates required distributions where supported; store birth-cohort rules and effective dates. Confirm current IRS guidance and account-specific exceptions |
+| Required minimum distribution starting age | Applicable age is 73 for birth years 1951–1958; IRS proposed regulations address the statutory overlap for people born in 1959 and specify age 73 for that cohort; age 75 applies to people born on or after January 1, 1960 | Category 7 calculates required distributions where supported. Preserve birth date and effective rule version; required beginning dates also depend on account / plan type, retirement status, and applicable exceptions |
 | RMD calculation basis | The owner's RMD is generally based on the prior December 31 account balance divided by the applicable distribution period from the IRS table; a different table can apply when the sole beneficiary is a spouse at least 10 years younger | Category 7 owns the gross distribution requirement; Category 2 owns taxable-income treatment. Do not treat an RMD as a spending recommendation |
 | Roth owner lifetime RMDs | Roth IRAs and designated Roth accounts in employer plans generally do not require lifetime RMDs for the original account owner; beneficiary distribution rules still apply | Category 7 must distinguish account type and owner / beneficiary status |
 | 2026 initial withdrawal-rate benchmark | Morningstar's 2026 retirement-income update reports a 3.9% starting rate for its base case: a new retiree seeking inflation-adjusted spending over a 30-year horizon and a 90% modeled probability of having assets remaining at the end of the period | Research benchmark only, not an IRS rule, guarantee, or FIRE default. The study's assumptions and definition of success must be displayed |
@@ -255,7 +255,8 @@ The following are selected rule and research examples checked November 20, 2026.
 **Sources consulted for Category 7 (checked November 20, 2026):**
 
 - Internal Revenue Service, *Retirement Topics — Required Minimum Distributions*: https://www.irs.gov/retirement-plans/plan-participant-employee/retirement-topics-required-minimum-distributions-rmds
-- Internal Revenue Service, *Internal Revenue Bulletin 2026-06* (SECURE 2.0 applicable RMD ages and designated Roth account changes): https://www.irs.gov/irb/2026-06_IRB
+- Internal Revenue Service, *Internal Revenue Bulletin 2024-33* (2024 final RMD regulations and proposed clarification that the 1959 birth cohort's applicable age is 73): https://www.irs.gov/irb/2024-33_IRB
+- Electronic Code of Federal Regulations, *26 CFR § 1.401(a)(9)-2 — Distributions commencing during an employee's lifetime* (applicable-age rules; the 1959 paragraph is reserved in the final regulation text): https://www.ecfr.gov/current/title-26/section-1.401(a)(9)-2
 - Internal Revenue Service, *Retirement Plan and IRA Required Minimum Distributions FAQs*: https://www.irs.gov/retirement-plans/retirement-plan-and-ira-required-minimum-distributions-faqs
 - Internal Revenue Service, *Publication 590-B — Distributions from Individual Retirement Arrangements*: https://www.irs.gov/publications/p590b
 - Internal Revenue Service, *Required Minimum Distributions — Final Regulations, T.D. 10001*: https://www.irs.gov/irb/2024-33_IRB
