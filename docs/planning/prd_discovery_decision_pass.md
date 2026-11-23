@@ -20,7 +20,7 @@ Recommended first-release direction:
 - A deterministic baseline plus a small set of explicit, inspectable stress scenarios; no launch dependency on Monte Carlo or historical backtesting.
 - Clear calculation ownership, dated sources, input provenance, uncertainty labels, and a strict no-personalized-investment-advice boundary pending specialist counsel.
 
-D1, D2, D3, D4, D5, D6 and D7 are now accepted project-owner decisions (November 23, 2026). D8–D17 remain **recommended defaults, not accepted decisions**. Persona evidence remains hypothetical and competitor research is a preliminary feature scan.
+D1, D2, D3, D4, D5, D6, D7 and D8 are now accepted project-owner decisions (November 23, 2026). D9–D17 remain **recommended defaults, not accepted decisions**. Persona evidence remains hypothetical and competitor research is a preliminary feature scan.
 
 ## 2. Decision summary
 
@@ -33,7 +33,7 @@ D1, D2, D3, D4, D5, D6 and D7 are now accepted project-owner decisions (November
 | D5 | Time precision | Annual timeline and projections; store month/day event timing and permit month-level treatment in transition years where materially necessary | **Accepted by project owner — November 23, 2026** |
 | D6 | Data and accounts | Manual entry first; preserve ownership, tax registration, account / plan distinctions, valuation date and provenance; defer aggregation and holdings-level analysis | **Accepted by project owner — November 23, 2026** |
 | D7 | Tax and jurisdiction | Common-case federal estimates with distinct AGI, taxable income and program-specific MAGI; no state income-tax calculation initially; user-entered state-tax cash-flow assumption permitted | **Accepted by project owner — November 23, 2026** |
-| D8 | Healthcare | User-entered plan costs with bounded federal Marketplace / Medicare estimates | Pending owner review |
+| D8 | Healthcare | User-entered plan premiums / cost-sharing; bounded federal Marketplace PTC and Medicare premium / IRMAA estimates with dated inputs; no plan recommendations or state-assistance eligibility claims | **Accepted by project owner — November 23, 2026** |
 | D9 | Guaranteed income | SSA statement / estimate inputs and administrator pension quotes; defer full internal SSA formula | Pending owner review |
 | D10 | Withdrawals and RMDs | User-selected methods / order; limited original-owner RMD scope; no inherited-account engine | Pending owner review |
 | D11 | Annual calculation coordination | One shared projection orchestrator for tax, healthcare income measures and gross withdrawals; visible non-convergence status | Product contract proposed; algorithm deferred |
@@ -146,6 +146,8 @@ Recommend common-case federal income-tax estimates in the initial release, with 
 Tax projections are not return preparation, filing advice or a tax opinion. Complex business-sale, trust, entity and multi-jurisdiction cases remain out of scope.
 
 ### 6.3 Healthcare (D8)
+
+**Owner disposition — November 23, 2026: ACCEPTED AS WRITTEN.** The project owner accepted user-entered plan premiums and cost-sharing as the foundation, bounded federal Marketplace premium-tax-credit estimates only when required household, coverage-year, location, premium, benchmark and income inputs are available, and Medicare eligibility / enrollment-window / dated base-premium / IRMAA estimates with the income lookback represented. The product will not recommend plans, ingest provider networks or formularies, submit enrollment, or imply comprehensive state-assistance eligibility. Missing benchmark or plan data must be disclosed as incomplete rather than inferred.
 
 Use user-entered plan premiums and cost-sharing for employer, spouse, COBRA, Marketplace and Medicare scenarios. A federal Marketplace premium-tax-credit estimate may be offered only when household, coverage-year, location, premium, benchmark-premium and Category 2 income inputs are available. Missing benchmark / plan data must be labelled incomplete, not filled with invented local values.
 
