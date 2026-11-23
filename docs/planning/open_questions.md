@@ -17,11 +17,11 @@ Carried forward from the November 14, 2026 handoff. These remain unresolved unle
 
 ## Category 5 — healthcare planning questions
 
-11. What level of Marketplace modeling is appropriate for the first release: a federal-rule-based premium-tax-credit estimate using user-entered plan premiums, or integration with verified local benchmark and plan data?
-12. Should initial coverage estimates support only the federal Marketplace, or include state-based Marketplace timing and state-specific program rules from the outset?
-13. How much plan detail should users enter for employer coverage, COBRA, and Medicare comparisons, and which plan-year data sources can be maintained reliably?
-14. Should Medicare comparison remain educational and user-entered, or should a later release ingest provider networks, formularies, and plan-level costs?
-15. What state-specific Medicaid, Medicare Savings Program, Medigap, and continuation-coverage scope is feasible without overstating eligibility?
+11. **Partially resolved by D8:** federal Marketplace PTC estimate only when required household, coverage-year, location, premium, benchmark and income inputs are available; missing benchmark / plan data must be disclosed, not inferred. Whether reliable benchmark data can be maintained remains a validation question.
+12. **Resolved for initial scope by D8:** do not claim comprehensive state-based Marketplace or state-assistance eligibility; support bounded federal estimates only. Revisit state-specific rules only after validation and source-maintenance assessment.
+13. **Partially resolved by D8:** users enter premiums and cost-sharing for employer, spouse, COBRA, Marketplace and Medicare scenarios. Exact fields, source governance and plan-year maintenance remain open.
+14. **Resolved for initial scope by D8:** Medicare estimates are limited to eligibility, key enrollment windows, dated base premiums and IRMAA; no network / formulary ingestion or plan recommendations.
+15. **Resolved for initial scope by D8:** no comprehensive state-specific Medicaid, Medicare Savings Program, Medigap or other state-assistance eligibility claims. Any later scope requires validated state rules and sources.
 16. What privacy and data-minimization standard should apply to optional health-spending assumptions and any future health-related integrations?
 
 ## Category 6 — Social Security and guaranteed-income questions
