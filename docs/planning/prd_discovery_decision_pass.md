@@ -1,7 +1,7 @@
 # PRD discovery and decision pass
 
 **Review date:** November 21, 2026  
-**Status:** D1–D12 and D14 accepted; D13 deferred to a later release; D15–D17 remain pending review  
+**Status:** D1–D12 and D14–D15 accepted; D13 deferred to a later release; D16–D17 remain pending review  
 **Scope assumption:** U.S. retirement and tax system
 
 ## 1. Executive summary
@@ -20,7 +20,7 @@ Recommended first-release direction:
 - A deterministic baseline plus a small set of explicit, inspectable stress scenarios; no launch dependency on Monte Carlo or historical backtesting.
 - Clear calculation ownership, dated sources, input provenance, uncertainty labels, and a strict no-personalized-investment-advice boundary pending specialist counsel.
 
-D1–D12 and D14 are accepted project-owner decisions (November 23, 2026). D13 is **deferred to a later release**; D15–D17 remain recommended defaults pending owner review. Persona evidence remains hypothetical and competitor research is a preliminary feature scan.
+D1–D12 and D14–D15 are accepted project-owner decisions (November 23, 2026). D13 is **deferred to a later release**; D16–D17 remain recommended defaults pending owner review. Persona evidence remains hypothetical and competitor research is a preliminary feature scan.
 
 ## 2. Decision summary
 
@@ -40,7 +40,7 @@ D1–D12 and D14 are accepted project-owner decisions (November 23, 2026). D13 i
 | D12 | Simulation and outputs | Deterministic baseline plus explicit stress sequences; define spending and shortfall measures separately | **Accepted by project owner — November 23, 2026** |
 | D13 | Survivor / care | First-death / survivor scenarios, longevity modeling and care-cost shocks | **Deferred to a later release by project owner — November 23, 2026**; excluded from initial release |
 | D14 | Platform and privacy | Responsive web, desktop-optimized; manual entry, data minimization, export / deletion and security controls | **Accepted by project owner — November 23, 2026**; security / privacy implementation gates remain |
-| D15 | Advice and strategy discovery | User-directed education and scenario comparison; no security selection, personalized allocation, legal / insurance determinations or transactions | Counsel review required |
+| D15 | Advice and strategy discovery | User-directed education and scenario comparison; contextual eligibility / trade-off explanations; no security selection, personalized allocation, legal / insurance determinations or transactions | **Accepted by project owner — November 23, 2026**; specialist counsel review remains a pre-launch gate |
 | D16 | Business model | Defer monetization decision until problem, trust and willingness-to-pay research is stronger | Proposed deferral |
 | D17 | Validation and release gates | Interview both research cohorts; test journeys, competitor workflows, calculations and boundaries | Required before approval |
 
@@ -219,13 +219,15 @@ Revisit D13 after the initial release has been validated with users and the team
 
 ### 7.2 Investment, tax, insurance and legal posture (D15)
 
-The working boundary is user-directed planning and education. Users choose broad asset-class assumptions and compare hypothetical outcomes. Do not select securities, produce personalized investment allocations, give buy / sell recommendations, manage accounts, execute trades or custody assets. Do not automatically choose account sources or strategy actions as if the app knows the user's best decision. Do not prepare tax returns, provide tax / legal opinions, recommend insurance / annuity products, submit coverage applications, draft legal documents, change beneficiaries / titles or adjudicate Medicaid eligibility.
+**Owner disposition — November 23, 2026: ACCEPTED AS WRITTEN.** The project owner accepted the user-directed education and scenario-comparison boundary, the prohibited activities below, and the contextual strategy-discovery workflow. Acceptance establishes product direction; it does not establish regulatory clearance or replace specialist counsel review.
+
+Users choose broad asset-class assumptions and compare hypothetical outcomes. Do not select securities, produce personalized investment allocations, give buy / sell recommendations, manage accounts, execute trades or custody assets. Do not automatically choose account sources or strategy actions as if the app knows the user's best decision. Do not prepare tax returns, provide tax / legal opinions, recommend insurance / annuity products, submit coverage applications, draft legal documents, change beneficiaries / titles or adjudicate Medicaid eligibility.
 
 Strategy discovery explains why a strategy may be relevant, its eligibility gates, missing facts, risks, trade-offs, timing and sources; the user chooses whether to apply it. Specialist securities / investment, tax, insurance and elder-law review of actual functionality, marketing, compensation and referrals is a pre-launch gate. Disclaimers alone do not settle regulatory status.
 
-### 7.3 Strategy-discovery hypothesis
+### 7.3 Strategy-discovery workflow
 
-Test this workflow, not just a catalogue screen: surface a potentially relevant strategy from transparent user-entered facts; explain why it surfaced and which conditions are met / unmet / unknown; show trade-offs, risks, timing and sources; let the user choose whether to explore; and make application a separate, reversible scenario action with visible projected deltas. Do not call a strategy “best,” imply guaranteed savings or auto-apply it.
+Surface a potentially relevant strategy from transparent user-entered facts; explain why it surfaced and which conditions are met / unmet / unknown; show trade-offs, risks, timing and sources; let the user choose whether to explore; and make application a separate, reversible scenario action with visible projected deltas. Do not call a strategy “best,” imply guaranteed savings or auto-apply it.
 
 ## 8. Platform, privacy and business model
 
