@@ -1,7 +1,7 @@
 # PRD discovery and decision pass
 
 **Review date:** November 21, 2026  
-**Status:** D1–D9 accepted by project owner; D10–D17 remain pending review  
+**Status:** D1–D10 accepted by project owner; D11–D17 remain pending review  
 **Scope assumption:** U.S. retirement and tax system
 
 ## 1. Executive summary
@@ -20,7 +20,7 @@ Recommended first-release direction:
 - A deterministic baseline plus a small set of explicit, inspectable stress scenarios; no launch dependency on Monte Carlo or historical backtesting.
 - Clear calculation ownership, dated sources, input provenance, uncertainty labels, and a strict no-personalized-investment-advice boundary pending specialist counsel.
 
-D1–D9 are now accepted project-owner decisions (November 23, 2026). D10–D17 remain **recommended defaults, not accepted decisions**. Persona evidence remains hypothetical and competitor research is a preliminary feature scan.
+D1–D10 are now accepted project-owner decisions (November 23, 2026). D11–D17 remain **recommended defaults, not accepted decisions**. Persona evidence remains hypothetical and competitor research is a preliminary feature scan.
 
 ## 2. Decision summary
 
@@ -35,7 +35,7 @@ D1–D9 are now accepted project-owner decisions (November 23, 2026). D10–D17 
 | D7 | Tax and jurisdiction | Common-case federal estimates with distinct AGI, taxable income and program-specific MAGI; no state income-tax calculation initially; user-entered state-tax cash-flow assumption permitted | **Accepted by project owner — November 23, 2026** |
 | D8 | Healthcare | User-entered plan premiums / cost-sharing; bounded federal Marketplace PTC and Medicare premium / IRMAA estimates with dated inputs; no plan recommendations or state-assistance eligibility claims | **Accepted by project owner — November 23, 2026** |
 | D9 | Guaranteed income | User-entered SSA statement / official-estimator amounts and administrator pension quotes with dates and key payment terms; defer full SSA formula, automated pension calculations and live annuity shopping | **Accepted by project owner — November 23, 2026** |
-| D10 | Withdrawals and RMDs | User-selected methods / order; limited original-owner RMD scope; no inherited-account engine | Pending owner review |
+| D10 | Withdrawals and RMDs | User-selected fixed-real / percentage-of-current-balance methods and transparent account-order scenarios; validated original-owner lifetime RMD cases only for supported accounts; no automatic optimization or inherited-account engine | **Accepted by project owner — November 23, 2026** |
 | D11 | Annual calculation coordination | One shared projection orchestrator for tax, healthcare income measures and gross withdrawals; visible non-convergence status | Product contract proposed; algorithm deferred |
 | D12 | Simulation and outputs | Deterministic baseline plus explicit stress sequences; define spending and shortfall measures separately | Pending owner review |
 | D13 | Survivor / care | Limited first-death scenario using user-entered survivor cash flows; user-selected longevity and care assumptions | Pending owner review |
@@ -162,6 +162,8 @@ Use user-entered SSA statement / official-estimator figures for relevant claimin
 Use administrator pension quotes as user-entered facts. Preserve start date, gross amount, survivor form / percentage, COLA assumption and source date. Do not present a generic formula as a plan's official calculation. Defer live annuity quotes, issuer ranking and product recommendations.
 
 ### 6.5 Withdrawals and RMD scope (D10)
+
+**Owner disposition — November 23, 2026: ACCEPTED AS WRITTEN.** The project owner accepted user-selected withdrawal policies rather than an app-selected “best” strategy; comparison of fixed-real and percentage-of-current-balance methods; transparent account-order scenarios without universal-optimality claims or automatic tax optimization; and calculated RMDs limited to validated original-owner lifetime cases for explicitly supported account types and effective-dated rules. Gross required distributions must remain distinct from spending need and taxable amount. Clearly labelled user-entered distributions may substitute for unsupported calculated cases. Inherited-account, non-spouse beneficiary, complex spouse and specialized plan-exception cases are not implied to be supported and require a separate supported-case matrix and regression suite.
 
 Support user-selected policies, not an app-selected “best” strategy. Compare fixed-real and percentage-of-current-balance withdrawals. Allow transparent account-order scenarios, but do not claim one order is universally optimal or automatically optimize tax outcomes.
 
