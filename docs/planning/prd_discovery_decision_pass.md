@@ -20,7 +20,7 @@ Recommended first-release direction:
 - A deterministic baseline plus a small set of explicit, inspectable stress scenarios; no launch dependency on Monte Carlo or historical backtesting.
 - Clear calculation ownership, dated sources, input provenance, uncertainty labels, and a strict no-personalized-investment-advice boundary pending specialist counsel.
 
-D1, D2, D3, D4 and D5 are now accepted project-owner decisions (November 23, 2026). D6–D17 remain **recommended defaults, not accepted decisions**. Persona evidence remains hypothetical and competitor research is a preliminary feature scan.
+D1, D2, D3, D4, D5 and D6 are now accepted project-owner decisions (November 23, 2026). D7–D17 remain **recommended defaults, not accepted decisions**. Persona evidence remains hypothetical and competitor research is a preliminary feature scan.
 
 ## 2. Decision summary
 
@@ -31,7 +31,7 @@ D1, D2, D3, D4 and D5 are now accepted project-owner decisions (November 23, 202
 | D3 | Household model | Individual and two-adult households; person-level dates and ownership; limited dependent inputs | **Accepted by project owner — November 23, 2026** |
 | D4 | Timeline semantics | Recursive branches inherit a point-in-time snapshot; no silent parent-to-child propagation; local overrides and reversible actions | **Accepted by project owner — November 23, 2026** |
 | D5 | Time precision | Annual timeline and projections; store month/day event timing and permit month-level treatment in transition years where materially necessary | **Accepted by project owner — November 23, 2026** |
-| D6 | Data and accounts | Manual entry first; distinguish cash, taxable, tax-deferred, Roth, HSA and plan types | Pending owner review |
+| D6 | Data and accounts | Manual entry first; preserve ownership, tax registration, account / plan distinctions, valuation date and provenance; defer aggregation and holdings-level analysis | **Accepted by project owner — November 23, 2026** |
 | D7 | Tax and jurisdiction | Common-case federal estimates; no state income-tax calculation initially | Pending owner review |
 | D8 | Healthcare | User-entered plan costs with bounded federal Marketplace / Medicare estimates | Pending owner review |
 | D9 | Guaranteed income | SSA statement / estimate inputs and administrator pension quotes; defer full internal SSA formula | Pending owner review |
@@ -128,6 +128,8 @@ These are scope proposals, not estimates or release commitments. A feature stays
 ## 6. Data and calculation decisions
 
 ### 6.1 Data entry and account model (D6)
+
+**Owner disposition — November 23, 2026: ACCEPTED AS WRITTEN.** The project owner accepted manual entry as the first-release data approach and the account distinctions / metadata below. Account aggregation, credential handling, transaction import and holdings-level analysis are not launch dependencies.
 
 Recommend manual entry first. Account aggregation, credential handling, transaction import and holdings-level analysis are not launch dependencies.
 
