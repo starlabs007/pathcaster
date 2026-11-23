@@ -1,7 +1,7 @@
 # PRD discovery and decision pass
 
 **Review date:** November 21, 2026  
-**Status:** D1–D3 accepted by project owner; D4–D17 remain pending review  
+**Status:** D1–D4 accepted by project owner; D5–D17 remain pending review  
 **Scope assumption:** U.S. retirement and tax system
 
 ## 1. Executive summary
@@ -20,7 +20,7 @@ Recommended first-release direction:
 - A deterministic baseline plus a small set of explicit, inspectable stress scenarios; no launch dependency on Monte Carlo or historical backtesting.
 - Clear calculation ownership, dated sources, input provenance, uncertainty labels, and a strict no-personalized-investment-advice boundary pending specialist counsel.
 
-D1, D2 and D3 are now accepted project-owner decisions (November 23, 2026). D4–D17 remain **recommended defaults, not accepted decisions**. Persona evidence remains hypothetical and competitor research is a preliminary feature scan.
+D1, D2, D3 and D4 are now accepted project-owner decisions (November 23, 2026). D5–D17 remain **recommended defaults, not accepted decisions**. Persona evidence remains hypothetical and competitor research is a preliminary feature scan.
 
 ## 2. Decision summary
 
@@ -29,7 +29,7 @@ D1, D2 and D3 are now accepted project-owner decisions (November 23, 2026). D4�
 | D1 | Target users and promise | Conventional pre-retirees and FIRE planners; one shared household model; validate both cohorts | **Accepted by project owner — November 23, 2026**; research validation remains open |
 | D2 | First-release journeys | Baseline readiness; compare retirement paths; test income sufficiency and downside scenarios | **Accepted by project owner — November 23, 2026** |
 | D3 | Household model | Individual and two-adult households; person-level dates and ownership; limited dependent inputs | **Accepted by project owner — November 23, 2026** |
-| D4 | Timeline semantics | Recursive branches inherit a point-in-time snapshot; no silent parent-to-child propagation; local overrides and reversible actions | Pending owner review |
+| D4 | Timeline semantics | Recursive branches inherit a point-in-time snapshot; no silent parent-to-child propagation; local overrides and reversible actions | **Accepted by project owner — November 23, 2026** |
 | D5 | Time precision | Annual timeline and projections with month/day events and event-year calculations where rules require them | Pending owner review |
 | D6 | Data and accounts | Manual entry first; distinguish cash, taxable, tax-deferred, Roth, HSA and plan types | Pending owner review |
 | D7 | Tax and jurisdiction | Common-case federal estimates; no state income-tax calculation initially | Pending owner review |
@@ -84,6 +84,8 @@ Support an individual and a household with two adults from the start. Each adult
 Support individually owned assets and clearly identified joint ownership where the calculation can handle it. A household-level balance must not imply both adults own or can access the asset.
 
 ### 4.2 Timeline and scenario semantics (D4)
+
+**Owner disposition — November 23, 2026: ACCEPTED AS WRITTEN.** The project owner accepted snapshot-based branching and the associated no-silent-propagation principle. A branch preserves its inherited starting context; parent edits do not unexpectedly rewrite descendants. Strategy changes are explicit, attributable and reversible. Automatic rebase / propagation is deferred for the first release unless research establishes a compelling need.
 
 Preserve the user-designated P0 model: a primary plan with recursively forkable descendants, stepped by calendar year.
 
