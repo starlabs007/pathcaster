@@ -83,7 +83,7 @@ The [PRD discovery and decision pass](prd_discovery_decision_pass.md) proposes a
 
 | Question(s) | Proposed direction | Current status |
 |---|---|---|
-| 1, 2, 6, 10, 51 | D1 target cohorts and shared-model direction accepted; validate both cohorts and test launch journeys / recursive branching | D1 direction accepted; remaining scope and research questions open |
+| 1, 2, 6, 10, 51 | D1 target cohorts / shared-model direction and D2 three-journey structure accepted; validate both cohorts, journey usability, strategy discovery and detailed scope | D1–D2 direction accepted; validation and remaining scope questions open |
 | 3, 47 | Common-case federal estimate; no state income-tax engine initially; state may be captured for coverage inputs | Open; owner decision required |
 | 4, 50 | Manual entry first; no aggregation; privacy / retention / export / deletion requirements before real data | Open; owner / security review required |
 | 5, 26, 31 | User-directed broad asset-class assumptions; no security selection or personalized allocation | Open; counsel review required |
