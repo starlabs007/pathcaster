@@ -1,7 +1,7 @@
 # PRD discovery and decision pass
 
 **Review date:** November 21, 2026  
-**Status:** D1–D4 accepted by project owner; D5–D17 remain pending review  
+**Status:** D1–D9 accepted by project owner; D10–D17 remain pending review  
 **Scope assumption:** U.S. retirement and tax system
 
 ## 1. Executive summary
@@ -20,7 +20,7 @@ Recommended first-release direction:
 - A deterministic baseline plus a small set of explicit, inspectable stress scenarios; no launch dependency on Monte Carlo or historical backtesting.
 - Clear calculation ownership, dated sources, input provenance, uncertainty labels, and a strict no-personalized-investment-advice boundary pending specialist counsel.
 
-D1, D2, D3, D4, D5, D6, D7 and D8 are now accepted project-owner decisions (November 23, 2026). D9–D17 remain **recommended defaults, not accepted decisions**. Persona evidence remains hypothetical and competitor research is a preliminary feature scan.
+D1–D9 are now accepted project-owner decisions (November 23, 2026). D10–D17 remain **recommended defaults, not accepted decisions**. Persona evidence remains hypothetical and competitor research is a preliminary feature scan.
 
 ## 2. Decision summary
 
@@ -34,7 +34,7 @@ D1, D2, D3, D4, D5, D6, D7 and D8 are now accepted project-owner decisions (Nove
 | D6 | Data and accounts | Manual entry first; preserve ownership, tax registration, account / plan distinctions, valuation date and provenance; defer aggregation and holdings-level analysis | **Accepted by project owner — November 23, 2026** |
 | D7 | Tax and jurisdiction | Common-case federal estimates with distinct AGI, taxable income and program-specific MAGI; no state income-tax calculation initially; user-entered state-tax cash-flow assumption permitted | **Accepted by project owner — November 23, 2026** |
 | D8 | Healthcare | User-entered plan premiums / cost-sharing; bounded federal Marketplace PTC and Medicare premium / IRMAA estimates with dated inputs; no plan recommendations or state-assistance eligibility claims | **Accepted by project owner — November 23, 2026** |
-| D9 | Guaranteed income | SSA statement / estimate inputs and administrator pension quotes; defer full internal SSA formula | Pending owner review |
+| D9 | Guaranteed income | User-entered SSA statement / official-estimator amounts and administrator pension quotes with dates and key payment terms; defer full SSA formula, automated pension calculations and live annuity shopping | **Accepted by project owner — November 23, 2026** |
 | D10 | Withdrawals and RMDs | User-selected methods / order; limited original-owner RMD scope; no inherited-account engine | Pending owner review |
 | D11 | Annual calculation coordination | One shared projection orchestrator for tax, healthcare income measures and gross withdrawals; visible non-convergence status | Product contract proposed; algorithm deferred |
 | D12 | Simulation and outputs | Deterministic baseline plus explicit stress sequences; define spending and shortfall measures separately | Pending owner review |
@@ -119,7 +119,7 @@ Use annual projection rows by default. Permit month-level treatment within a tra
 | **3. Timing** | Compare work-exit years; part-time / consulting income; different work-exit dates for two adults; transition-year one-time and recurring cash flows | Automated employer-plan interpretation; employment-law / severance determinations |
 | **4. Early access** | Cash / taxable bridge inputs; bounded Rule-of-55 awareness; governmental 457(b) distinction; basic Roth IRA contribution-basis tracking; rollover warnings | Comprehensive exception adjudication; complex SEPP; unusual rollover histories; generalized legal-availability determination |
 | **5. Healthcare** | Person-specific coverage timeline; user-entered employer / COBRA / Marketplace / Medicare costs; basic federal Marketplace credit estimate only with required inputs; Medicare premium / IRMAA estimate and deadline warnings | Live plan selection / enrollment; network / formulary ingestion; comprehensive state Medicaid / continuation screening; plan recommendations |
-| **6. Guaranteed income** | User-entered SSA statement / official estimator values at selected dates; common worker-claiming comparisons when inputs exist; user-entered pension quote and payment schedule | Full SSA earnings-record / PIA formula; automated pension actuarial calculation; advanced auxiliary / divorced-spouse / survivor engine; live annuity quotes |
+| **6. Guaranteed income** | User-entered SSA statement / official-estimator values at selected dates; common worker-claiming comparisons when dated inputs exist; user-entered administrator pension quotes and payment terms | Full SSA earnings-record / PIA formula; automated pension actuarial calculation; advanced auxiliary / divorced-spouse / survivor engine; live annuity quotes, issuer ranking and product recommendations |
 | **7. Withdrawal** | Spending gap; fixed-real and percentage-of-current-balance methods; user-selected account-order scenarios; account balances / gross withdrawals; supported original-owner RMD; broad user-directed return / inflation / fee / asset-class inputs; deterministic stress cases | Holdings integration; security selection; tax-lot optimizer; personalized allocation; advanced guardrails; broad Monte Carlo / backtesting commitment |
 | **8. Risk / legacy** | User-selected longevity; user-entered care-cost shock; readiness / beneficiary checklist; limited first-death scenario with user-entered survivor income and spending | Statutory survivor entitlement unless separately validated; Category 8 estate / gift tax engine; legal-document drafting; Medicaid determination; trust / insurance recommendations |
 
@@ -154,6 +154,8 @@ Use user-entered plan premiums and cost-sharing for employer, spouse, COBRA, Mar
 Model Medicare eligibility, key enrollment windows, dated base premiums and IRMAA. Keep coverage year distinct from tax year and preserve the Medicare income lookback. Do not recommend plans, ingest networks / formularies, submit enrollment or imply comprehensive state-assistance eligibility.
 
 ### 6.4 Social Security, pension and annuity income (D9)
+
+**Owner disposition — November 23, 2026: ACCEPTED AS WRITTEN.** The project owner accepted user-entered SSA statement / official-estimator amounts for relevant claiming dates and administrator-provided pension quotes as the first-release source of benefit and pension estimates. The app will preserve estimate / source dates and key assumptions, compare common worker claiming paths only when dated amounts are available, and defer a full internal Social Security formula, automated pension actuarial calculations, live annuity quotes and product recommendations. Advanced auxiliary, divorced-spouse and survivor calculations remain separate scope decisions.
 
 Use user-entered SSA statement / official-estimator figures for relevant claiming dates, recording estimate date and future-earnings assumptions. Compare common worker claiming paths only where dated amounts are available; do not implement the full SSA earnings-record / PIA formula initially.
 
