@@ -64,6 +64,9 @@ See [cross-category synthesis and PRD-readiness review](cross_category_synthesis
 
 ## Deferred decisions
 
+- **D13 — Survivor and care scope (deferred by project owner — November 23, 2026):** Defer first-death / survivor scenario projections, survivor-benefit and pension-survivor calculations, modeled longevity scenarios, and care-cost shocks to a later release. Do not partially implement these cross-category calculations in the initial release or imply that income, taxes, healthcare coverage, account access or withdrawals adjust after death / incapacity events. A lightweight educational readiness / beneficiary checklist may be considered only if it does not imply legal conclusions. Revisit after initial-release user validation and when the team can define and test the cross-category contract across Categories 8, 6, 5, 2 and 7, with representative survivor / care cases and specialist legal / elder-care review.
+
+
 - Business model: open source / free, subscription, freemium, or another approach.
 - First-release scope and calculation depth by category.
 - Web, desktop, and mobile strategy.
@@ -78,7 +81,7 @@ See [cross-category synthesis and PRD-readiness review](cross_category_synthesis
 
 ## PRD discovery recommendation snapshot — November 21, 2026
 
-A focused recommendation pass is recorded in [PRD discovery and decision pass](prd_discovery_decision_pass.md). Its D1–D17 items are **proposals pending project-owner review**, not accepted decisions. Recommended defaults for discussion:
+A focused recommendation pass is recorded in [PRD discovery and decision pass](prd_discovery_decision_pass.md). Its D1–D17 items are recommendations for owner review; D1–D12 are accepted, D13 is explicitly deferred, and D14–D17 remain pending. Recommended defaults for discussion:
 
 - Prioritize conventional pre-retirees and FIRE planners as research cohorts, with one shared household model.
 - Build around baseline readiness, retirement-path comparison, and portfolio-funded spending / stress-test journeys.
