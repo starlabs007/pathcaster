@@ -1,7 +1,7 @@
 # PRD discovery and decision pass
 
 **Review date:** November 21, 2026  
-**Status:** D1–D12 accepted; D13 deferred to a later release; D14–D17 remain pending review  
+**Status:** D1–D12 and D14 accepted; D13 deferred to a later release; D15–D17 remain pending review  
 **Scope assumption:** U.S. retirement and tax system
 
 ## 1. Executive summary
@@ -20,7 +20,7 @@ Recommended first-release direction:
 - A deterministic baseline plus a small set of explicit, inspectable stress scenarios; no launch dependency on Monte Carlo or historical backtesting.
 - Clear calculation ownership, dated sources, input provenance, uncertainty labels, and a strict no-personalized-investment-advice boundary pending specialist counsel.
 
-D1–D12 are accepted project-owner decisions (November 23, 2026). D13 is **deferred to a later release**; D14–D17 remain recommended defaults pending owner review. Persona evidence remains hypothetical and competitor research is a preliminary feature scan.
+D1–D12 and D14 are accepted project-owner decisions (November 23, 2026). D13 is **deferred to a later release**; D15–D17 remain recommended defaults pending owner review. Persona evidence remains hypothetical and competitor research is a preliminary feature scan.
 
 ## 2. Decision summary
 
@@ -39,7 +39,7 @@ D1–D12 are accepted project-owner decisions (November 23, 2026). D13 is **defe
 | D11 | Annual calculation coordination | One shared projection orchestrator for tax, healthcare income measures and gross withdrawals; visible non-convergence status | **Accepted by project owner — November 23, 2026**; algorithm deferred |
 | D12 | Simulation and outputs | Deterministic baseline plus explicit stress sequences; define spending and shortfall measures separately | **Accepted by project owner — November 23, 2026** |
 | D13 | Survivor / care | First-death / survivor scenarios, longevity modeling and care-cost shocks | **Deferred to a later release by project owner — November 23, 2026**; excluded from initial release |
-| D14 | Platform and privacy | Responsive web, desktop-optimized; manual entry, data minimization, export / deletion and security controls | Pending owner review |
+| D14 | Platform and privacy | Responsive web, desktop-optimized; manual entry, data minimization, export / deletion and security controls | **Accepted by project owner — November 23, 2026**; security / privacy implementation gates remain |
 | D15 | Advice and strategy discovery | User-directed education and scenario comparison; no security selection, personalized allocation, legal / insurance determinations or transactions | Counsel review required |
 | D16 | Business model | Defer monetization decision until problem, trust and willingness-to-pay research is stronger | Proposed deferral |
 | D17 | Validation and release gates | Interview both research cohorts; test journeys, competitor workflows, calculations and boundaries | Required before approval |
@@ -231,11 +231,11 @@ Test this workflow, not just a catalogue screen: surface a potentially relevant 
 
 ### 8.1 Platform proposal (D14)
 
-Recommend a responsive web application with a desktop-optimized planning canvas. Support viewing and basic review on smaller screens, but do not commit to native mobile / desktop applications or equivalent mobile editing yet. Validate timeline legibility, accessibility and scenario management on tablet / phone. This is not an owner-approved platform decision.
+**Owner disposition — November 23, 2026: ACCEPTED AS WRITTEN.** Use a responsive web application with a desktop-optimized planning canvas. Support viewing and basic review on smaller screens, but do not commit to native mobile / desktop applications or equivalent mobile editing for the initial release. Validate timeline legibility, accessibility and scenario management on tablet / phone.
 
 ### 8.2 Data minimization
 
-Before real household financial data is used, define and test data inventory / purpose, encryption in transit and at rest, access controls, export, deletion, retention, backups, incident response, and third-party integration / telemetry policy. Distinguish user-entered, imported, administrator-supplied, government-rule-derived and app-estimated values.
+Before real household financial data is used, define and test data inventory / purpose, encryption in transit and at rest, access controls, export, deletion, retention, backups, incident response, and third-party integration / telemetry policy. Distinguish user-entered, imported, administrator-supplied, government-rule-derived and app-estimated values. These are mandatory privacy / security release gates, not claims that the controls are already implemented or independently audited.
 
 Do not collect account credentials, full account numbers, beneficiary tax identifiers or detailed diagnoses / health records for ordinary planning. Limit health assumptions to coverage and spending inputs required by the model.
 
