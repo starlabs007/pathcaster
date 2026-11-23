@@ -1,7 +1,7 @@
 # PRD discovery and decision pass
 
 **Review date:** November 21, 2026  
-**Status:** D1–D2 accepted by project owner; D3–D17 remain pending review  
+**Status:** D1–D3 accepted by project owner; D4–D17 remain pending review  
 **Scope assumption:** U.S. retirement and tax system
 
 ## 1. Executive summary
@@ -20,7 +20,7 @@ Recommended first-release direction:
 - A deterministic baseline plus a small set of explicit, inspectable stress scenarios; no launch dependency on Monte Carlo or historical backtesting.
 - Clear calculation ownership, dated sources, input provenance, uncertainty labels, and a strict no-personalized-investment-advice boundary pending specialist counsel.
 
-D1 and D2 are now accepted project-owner decisions (November 23, 2026). D3–D17 remain **recommended defaults, not accepted decisions**. Persona evidence remains hypothetical and competitor research is a preliminary feature scan.
+D1, D2 and D3 are now accepted project-owner decisions (November 23, 2026). D4–D17 remain **recommended defaults, not accepted decisions**. Persona evidence remains hypothetical and competitor research is a preliminary feature scan.
 
 ## 2. Decision summary
 
@@ -28,7 +28,7 @@ D1 and D2 are now accepted project-owner decisions (November 23, 2026). D3–D17
 |---|---|---|---|
 | D1 | Target users and promise | Conventional pre-retirees and FIRE planners; one shared household model; validate both cohorts | **Accepted by project owner — November 23, 2026**; research validation remains open |
 | D2 | First-release journeys | Baseline readiness; compare retirement paths; test income sufficiency and downside scenarios | **Accepted by project owner — November 23, 2026** |
-| D3 | Household model | Individual and two-adult households; person-level dates and ownership; limited dependent inputs | Pending owner review |
+| D3 | Household model | Individual and two-adult households; person-level dates and ownership; limited dependent inputs | **Accepted by project owner — November 23, 2026** |
 | D4 | Timeline semantics | Recursive branches inherit a point-in-time snapshot; no silent parent-to-child propagation; local overrides and reversible actions | Pending owner review |
 | D5 | Time precision | Annual timeline and projections with month/day events and event-year calculations where rules require them | Pending owner review |
 | D6 | Data and accounts | Manual entry first; distinguish cash, taxable, tax-deferred, Roth, HSA and plan types | Pending owner review |
@@ -76,6 +76,8 @@ A capability should not be included merely because it appears in a category Prio
 ## 4. Household, timeline and temporal model
 
 ### 4.1 Household and people (D3)
+
+**Owner disposition — November 23, 2026: ACCEPTED AS WRITTEN.** The project owner accepted the household-model recommendation below without changes. This confirms individual and two-adult household support with person-level attributes and bounded dependent inputs; it does not approve a broader multi-generation or dependent-planning feature set.
 
 Support an individual and a household with two adults from the start. Each adult needs independent birth date, work / separation / phased-work dates, benefit commencement, income, coverage, account ownership and planning horizon. Allow limited dependent / tax-family inputs where required for federal tax or Marketplace estimates, but do not imply full child, dependent-benefit or multi-generation planning. Keep dependent data to the minimum needed for supported calculations.
 
