@@ -2,6 +2,10 @@
 
 This log separates user-designated requirements from working hypotheses and recommendations. It is intentionally conservative: an exploratory recommendation is not treated as an accepted decision.
 
+## Confirmed product decisions — November 23, 2026
+
+- **D1 — Target users and product promise (accepted as written):** Prioritize conventional pre-retirees, particularly people roughly 5–10 years from a possible work exit, and FIRE / early-retirement planners as the two primary research cohorts. Use one shared household / financial planning model, with the possibility of context-sensitive onboarding or strategy discovery to be validated. The product promise is to help households understand how alternative retirement decisions affect projected cash flows, healthcare coverage, taxes and portfolio outcomes while explaining assumptions and trade-offs, without claiming to predict outcomes or decide for the user. Couples with different ages or work plans remain a cross-cutting use case; analytical DIY users describe a desired depth / interaction mode; late starters and self-employed planners remain secondary test cases. **Acceptance confirms product direction, not market validation**; persona and workflow research remains required.
+
 ## Confirmed project requirements / constraints documented in the handoff
 
 - **P0 core UX:** a year-stepped, multi-timeline view with a primary timeline and recursively forkable scenario paths. Users can apply strategies at points along a timeline and compare projected outcomes across paths.
