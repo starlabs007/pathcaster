@@ -20,7 +20,7 @@ Recommended first-release direction:
 - A deterministic baseline plus a small set of explicit, inspectable stress scenarios; no launch dependency on Monte Carlo or historical backtesting.
 - Clear calculation ownership, dated sources, input provenance, uncertainty labels, and a strict no-personalized-investment-advice boundary pending specialist counsel.
 
-D1, D2, D3, D4, D5 and D6 are now accepted project-owner decisions (November 23, 2026). D7–D17 remain **recommended defaults, not accepted decisions**. Persona evidence remains hypothetical and competitor research is a preliminary feature scan.
+D1, D2, D3, D4, D5, D6 and D7 are now accepted project-owner decisions (November 23, 2026). D8–D17 remain **recommended defaults, not accepted decisions**. Persona evidence remains hypothetical and competitor research is a preliminary feature scan.
 
 ## 2. Decision summary
 
@@ -32,7 +32,7 @@ D1, D2, D3, D4, D5 and D6 are now accepted project-owner decisions (November 23,
 | D4 | Timeline semantics | Recursive branches inherit a point-in-time snapshot; no silent parent-to-child propagation; local overrides and reversible actions | **Accepted by project owner — November 23, 2026** |
 | D5 | Time precision | Annual timeline and projections; store month/day event timing and permit month-level treatment in transition years where materially necessary | **Accepted by project owner — November 23, 2026** |
 | D6 | Data and accounts | Manual entry first; preserve ownership, tax registration, account / plan distinctions, valuation date and provenance; defer aggregation and holdings-level analysis | **Accepted by project owner — November 23, 2026** |
-| D7 | Tax and jurisdiction | Common-case federal estimates; no state income-tax calculation initially | Pending owner review |
+| D7 | Tax and jurisdiction | Common-case federal estimates with distinct AGI, taxable income and program-specific MAGI; no state income-tax calculation initially; user-entered state-tax cash-flow assumption permitted | **Accepted by project owner — November 23, 2026** |
 | D8 | Healthcare | User-entered plan costs with bounded federal Marketplace / Medicare estimates | Pending owner review |
 | D9 | Guaranteed income | SSA statement / estimate inputs and administrator pension quotes; defer full internal SSA formula | Pending owner review |
 | D10 | Withdrawals and RMDs | User-selected methods / order; limited original-owner RMD scope; no inherited-account engine | Pending owner review |
@@ -138,6 +138,8 @@ Preserve owner / ownership type, account type, tax registration, plan type where
 Treat pensions and annuities as income streams / payment contracts, not interchangeable portfolio balances. Do not infer tax or access treatment for unsupported assets.
 
 ### 6.2 Tax and jurisdiction (D7)
+
+**Owner disposition — November 23, 2026: ACCEPTED AS WRITTEN.** The project owner accepted common-case federal income-tax estimates for the initial release, with effective-dated thresholds and distinct taxable income, AGI and program-specific MAGI measures. State income tax and state-specific tax rules will not be calculated initially. Users may enter a state-tax cash-flow assumption; the app must clearly disclose that state tax is not modeled rather than silently treating it as zero. Tax projections are not tax-return preparation, filing advice or a tax opinion; complex business-sale, trust, entity and multi-jurisdiction cases remain outside the supported scope.
 
 Recommend common-case federal income-tax estimates in the initial release, with effective-dated thresholds and distinct taxable income, AGI and program-specific MAGI measures. Do not calculate state income tax initially. State / ZIP may be captured for coverage costs or supported Marketplace inputs, but the product must say state tax and state-specific programs are not modeled. Allow a user-entered state-tax cash-flow assumption rather than silently treating state tax as zero.
 
