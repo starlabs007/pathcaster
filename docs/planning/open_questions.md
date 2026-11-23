@@ -4,6 +4,8 @@ Carried forward from the November 14, 2026 handoff. These remain unresolved unle
 
 ## Core product and platform questions
 
+**D14 platform decision:** responsive web with a desktop-optimized planning canvas; smaller-screen viewing and basic review; no native apps or equivalent mobile editing commitment for initial release. Privacy / security controls listed in the PRD are mandatory pre-data release gates.
+
 1. What is the smallest useful first-release scope that serves both pre-retirees and FIRE users without making the product unwieldy?
 2. Which strategy categories should be calculated directly by the app versus explained and linked to an external source or professional?
 3. **Resolved by D7:** initial release uses common-case federal estimates only; no state income-tax engine. Users may enter a state-tax cash-flow assumption, and the product must disclose the limitation. Revisit state tax only if validation justifies the added scope.
@@ -22,7 +24,7 @@ Carried forward from the November 14, 2026 handoff. These remain unresolved unle
 13. **Partially resolved by D8:** users enter premiums and cost-sharing for employer, spouse, COBRA, Marketplace and Medicare scenarios. Exact fields, source governance and plan-year maintenance remain open.
 14. **Resolved for initial scope by D8:** Medicare estimates are limited to eligibility, key enrollment windows, dated base premiums and IRMAA; no network / formulary ingestion or plan recommendations.
 15. **Resolved for initial scope by D8:** no comprehensive state-specific Medicaid, Medicare Savings Program, Medigap or other state-assistance eligibility claims. Any later scope requires validated state rules and sources.
-16. What privacy and data-minimization standard should apply to optional health-spending assumptions and any future health-related integrations?
+16. **Partially resolved by D14:** minimize data to what ordinary planning requires; do not collect account credentials, full account numbers, beneficiary tax identifiers or detailed diagnoses / health records. Define and test the full data inventory, purpose, encryption, access controls, export / deletion, retention, backups, incident response and third-party integration / telemetry policy before real household financial data is used. Exact technical controls, retention periods, vendors and threat model remain implementation / security-design questions.
 
 ## Category 6 — Social Security and guaranteed-income questions
 
