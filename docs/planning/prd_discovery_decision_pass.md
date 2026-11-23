@@ -1,7 +1,7 @@
 # PRD discovery and decision pass
 
 **Review date:** November 21, 2026  
-**Status:** D1–D10 accepted by project owner; D11–D17 remain pending review  
+**Status:** D1–D11 accepted by project owner; D12–D17 remain pending review  
 **Scope assumption:** U.S. retirement and tax system
 
 ## 1. Executive summary
@@ -20,7 +20,7 @@ Recommended first-release direction:
 - A deterministic baseline plus a small set of explicit, inspectable stress scenarios; no launch dependency on Monte Carlo or historical backtesting.
 - Clear calculation ownership, dated sources, input provenance, uncertainty labels, and a strict no-personalized-investment-advice boundary pending specialist counsel.
 
-D1–D10 are now accepted project-owner decisions (November 23, 2026). D11–D17 remain **recommended defaults, not accepted decisions**. Persona evidence remains hypothetical and competitor research is a preliminary feature scan.
+D1–D11 are now accepted project-owner decisions (November 23, 2026). D12–D17 remain **recommended defaults, not accepted decisions**. Persona evidence remains hypothetical and competitor research is a preliminary feature scan.
 
 ## 2. Decision summary
 
@@ -36,7 +36,7 @@ D1–D10 are now accepted project-owner decisions (November 23, 2026). D11–D17
 | D8 | Healthcare | User-entered plan premiums / cost-sharing; bounded federal Marketplace PTC and Medicare premium / IRMAA estimates with dated inputs; no plan recommendations or state-assistance eligibility claims | **Accepted by project owner — November 23, 2026** |
 | D9 | Guaranteed income | User-entered SSA statement / official-estimator amounts and administrator pension quotes with dates and key payment terms; defer full SSA formula, automated pension calculations and live annuity shopping | **Accepted by project owner — November 23, 2026** |
 | D10 | Withdrawals and RMDs | User-selected fixed-real / percentage-of-current-balance methods and transparent account-order scenarios; validated original-owner lifetime RMD cases only for supported accounts; no automatic optimization or inherited-account engine | **Accepted by project owner — November 23, 2026** |
-| D11 | Annual calculation coordination | One shared projection orchestrator for tax, healthcare income measures and gross withdrawals; visible non-convergence status | Product contract proposed; algorithm deferred |
+| D11 | Annual calculation coordination | One shared projection orchestrator for tax, healthcare income measures and gross withdrawals; visible non-convergence status | **Accepted by project owner — November 23, 2026**; algorithm deferred |
 | D12 | Simulation and outputs | Deterministic baseline plus explicit stress sequences; define spending and shortfall measures separately | Pending owner review |
 | D13 | Survivor / care | Limited first-death scenario using user-entered survivor cash flows; user-selected longevity and care assumptions | Pending owner review |
 | D14 | Platform and privacy | Responsive web, desktop-optimized; manual entry, data minimization, export / deletion and security controls | Pending owner review |
@@ -170,6 +170,8 @@ Support user-selected policies, not an app-selected “best” strategy. Compare
 Limit calculated RMDs to validated original-owner lifetime cases for explicitly supported account types and effective-dated rules. Keep gross required distribution separate from spending need and taxable amount. A user-entered distribution may substitute for an unsupported case if clearly labelled. Do not imply inherited-account coverage: inherited IRAs / plans, non-spouse beneficiaries, complex spouse cases and specialized plan exceptions need a separate supported-case matrix and regression suite.
 
 ### 6.6 Annual projection orchestration (D11)
+
+**Owner disposition — November 23, 2026: ACCEPTED AS WRITTEN.** The project owner accepted the shared annual projection orchestration contract and its non-convergence behavior below. Numerical solver details remain deferred to TAD / TDD and must be selected only after representative calculation tests exist.
 
 The shared projection layer—not individual category modules—must coordinate the circular dependency among gross withdrawals, federal tax, Marketplace / IRMAA income measures, healthcare premiums / subsidies and the portfolio-funded spending gap.
 
