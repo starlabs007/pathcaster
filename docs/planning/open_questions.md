@@ -6,6 +6,8 @@ Carried forward from the November 14, 2026 handoff. These remain unresolved unle
 
 **D14 platform decision:** responsive web with a desktop-optimized planning canvas; smaller-screen viewing and basic review; no native apps or equivalent mobile editing commitment for initial release. Privacy / security controls listed in the PRD are mandatory pre-data release gates.
 
+**D17 validation disposition:** competitor walkthroughs, representative calculation validation, product / usability evaluation and privacy / security controls remain accepted work. Formal target-user interviews and specialist legal reviews are deferred to a later phase; the actual interview plan and legal-review timing remain open for that phase.
+
 1. What is the smallest useful first-release scope that serves both pre-retirees and FIRE users without making the product unwieldy?
 2. Which strategy categories should be calculated directly by the app versus explained and linked to an external source or professional?
 3. **Resolved by D7:** initial release uses common-case federal estimates only; no state income-tax engine. Users may enter a state-tax cash-flow assumption, and the product must disclose the limitation. Revisit state tax only if validation justifies the added scope.
@@ -81,7 +83,7 @@ Add new questions with an owner / target phase where useful. Do not silently del
 
 ## PRD discovery disposition — November 21, 2026
 
-The [PRD discovery and decision pass](prd_discovery_decision_pass.md) records the owner-reviewed treatment of the question groups below. **D1–D12 and D14–D15 have been accepted and D13 has been deferred by the project owner on November 23, 2026** and are recorded in `decisions_and_hypotheses.md`. This confirms product direction, but does not close persona / market validation, specialist legal review or detailed implementation questions. D16 is accepted as a decision to defer monetization; the eventual model remains open. D17 remains pending owner review. Preserve the original question text and record accepted resolutions or deferrals in the decision log.
+The [PRD discovery and decision pass](prd_discovery_decision_pass.md) records the owner-reviewed treatment of the question groups below. **D1–D12 and D14–D15 have been accepted and D13 has been deferred by the project owner on November 23, 2026** and are recorded in `decisions_and_hypotheses.md`. This confirms product direction, but does not close persona / market validation, specialist legal review or detailed implementation questions. D16 is accepted as a decision to defer monetization; the eventual model remains open. D17 is accepted with modifications: target-user interviews and specialist legal reviews are deferred to a later phase; competitor walkthroughs, product / usability evaluation, representative calculation validation and privacy / security gates remain accepted. Preserve the original question text and record accepted resolutions or deferrals in the decision log.
 
 | Question(s) | Proposed direction | Current status |
 |---|---|---|
@@ -91,6 +93,7 @@ The [PRD discovery and decision pass](prd_discovery_decision_pass.md) records th
 | 5, 26, 31 | User-directed broad asset-class assumptions; no security selection or personalized allocation | Open; counsel review required |
 | 7 | D15 accepted: contextual, user-directed strategy discovery with transparent eligibility / trade-offs and separate reversible application; prohibited advice / transaction boundaries remain | Product direction accepted; specialist counsel review remains a pre-launch gate |
 | 8 | D16 accepted: defer free / open-source / subscription / freemium choice pending stronger user, usability and competitor pricing evidence; portability / trust independent of monetization | Timing decision accepted; actual business model remains open |
+| 10, 51 | D17 accepts competitor walkthroughs, product / usability evaluation, representative calculations and privacy / security gates; defers formal target-user interviews and specialist legal reviews to a later phase | Partially accepted; deferred research / legal-review activities remain open for later-phase planning |
 | 9, 18, 19, 35, 46 | D3 household structure accepted; D13 defers first-death / survivor projections and cross-category survivor calculations to a later release | Household structure accepted; survivor / first-death scope deferred by owner |
 | 11–16 | User-entered plan costs; bounded federal PTC / Medicare estimates; defer comprehensive state assistance and plan-level data integrations | Open; accept as scope limit or defer |
 | 17, 20–22 | D9 accepted: user-entered SSA statement / official-estimator values and administrator pension quotes with dates / key payment terms; defer full SSA formula, automated pension calculations, live annuity quotes / product recommendations and dedicated QLAC calculator | Initial guaranteed-income input approach accepted; advanced benefit cases and future QLAC scope remain open / deferred |
