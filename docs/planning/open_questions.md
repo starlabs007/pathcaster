@@ -94,7 +94,8 @@ The [PRD discovery and decision pass](prd_discovery_decision_pass.md) proposes a
 | 23, 32–34 | User-selected longevity / care assumptions; defer actuarial defaults, local care datasets and detailed caregiver modeling | Open; accept as scope limit or defer |
 | 24–30, 41, 44, 48, 52 | Selected withdrawal methods; original-owner RMD scope only; shared tax / healthcare / withdrawal orchestration; deterministic baseline and stress cases with explicit outcome definitions | Open; owner decision and calculation validation required |
 | 36–40 | Education and checklists only; defer insurance recommendations, legal determinations, Medicaid eligibility and complex estate / state rules | Open; accept as scope limit or defer |
-| 42–45, 49 | Snapshot branch semantics, date-precise event inputs, explicit account support matrix, effective-dated rule governance and reference / regression tests | Open; PRD decision with detailed implementation in TAD / TDD |
+| 42 | D4 accepted: snapshot-based recursive branches; no silent parent-to-descendant updates; branch-local overrides; explicit reversible scenario actions. Define intentional rebase / refresh and conflict behavior in product design. | Core semantics accepted; detailed synchronization UX remains open |
+| 43–45, 49 | Shared account model, date-precise event inputs, effective-dated rule governance and reference / regression tests | Open; PRD decision with detailed implementation in TAD / TDD |
 
 ### PRD approval rule
 
