@@ -20,7 +20,7 @@ Recommended first-release direction:
 - A deterministic baseline plus a small set of explicit, inspectable stress scenarios; no launch dependency on Monte Carlo or historical backtesting.
 - Clear calculation ownership, dated sources, input provenance, uncertainty labels, and a strict no-personalized-investment-advice boundary pending specialist counsel.
 
-D1, D2, D3 and D4 are now accepted project-owner decisions (November 23, 2026). D5–D17 remain **recommended defaults, not accepted decisions**. Persona evidence remains hypothetical and competitor research is a preliminary feature scan.
+D1, D2, D3, D4 and D5 are now accepted project-owner decisions (November 23, 2026). D6–D17 remain **recommended defaults, not accepted decisions**. Persona evidence remains hypothetical and competitor research is a preliminary feature scan.
 
 ## 2. Decision summary
 
@@ -30,7 +30,7 @@ D1, D2, D3 and D4 are now accepted project-owner decisions (November 23, 2026). 
 | D2 | First-release journeys | Baseline readiness; compare retirement paths; test income sufficiency and downside scenarios | **Accepted by project owner — November 23, 2026** |
 | D3 | Household model | Individual and two-adult households; person-level dates and ownership; limited dependent inputs | **Accepted by project owner — November 23, 2026** |
 | D4 | Timeline semantics | Recursive branches inherit a point-in-time snapshot; no silent parent-to-child propagation; local overrides and reversible actions | **Accepted by project owner — November 23, 2026** |
-| D5 | Time precision | Annual timeline and projections with month/day events and event-year calculations where rules require them | Pending owner review |
+| D5 | Time precision | Annual timeline and projections; store month/day event timing and permit month-level treatment in transition years where materially necessary | **Accepted by project owner — November 23, 2026** |
 | D6 | Data and accounts | Manual entry first; distinguish cash, taxable, tax-deferred, Roth, HSA and plan types | Pending owner review |
 | D7 | Tax and jurisdiction | Common-case federal estimates; no state income-tax calculation initially | Pending owner review |
 | D8 | Healthcare | User-entered plan costs with bounded federal Marketplace / Medicare estimates | Pending owner review |
@@ -103,6 +103,8 @@ Recommended semantics:
 Prefer snapshot inheritance and explicit local changes for the first release. Defer automatic rebase / propagation unless research shows it is essential. Specify how edits before versus after the fork behave.
 
 ### 4.3 Temporal precision (D5)
+
+**Owner disposition — November 23, 2026: ACCEPTED AS WRITTEN.** The project owner accepted an annual user-facing timeline and annual projection rows by default, with month/day precision for events that affect eligibility, premiums or benefits. Month-level treatment may be used within a transition year when needed to avoid materially misleading results; a full monthly timeline or monthly cash-flow engine is not required at launch.
 
 Keep the primary interface year-stepped. Store month/day dates or ranges for events whose timing changes eligibility, premiums or benefits: employment separation, coverage end / start, COBRA and Medicare deadlines, Social Security and pension commencement, Roth conversion clocks, RMD deadlines, and first-death / incapacity events.
 
