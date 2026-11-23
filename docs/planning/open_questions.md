@@ -26,12 +26,12 @@ Carried forward from the November 14, 2026 handoff. These remain unresolved unle
 
 ## Category 6 — Social Security and guaranteed-income questions
 
-17. Should first-release Social Security estimates use only user-entered SSA statement amounts, or should the app eventually calculate PIA and benefit amounts from a full earnings history?
+17. **Resolved for initial scope by D9:** use user-entered SSA statement / official-estimator amounts for relevant claiming dates, preserving estimate date and future-earnings assumptions; defer the full earnings-record / PIA formula. Future reconsideration depends on validated demand, authoritative earnings inputs and calculation QA.
 18. Which household benefit cases must be supported in the first release: current-spouse benefits, divorced-spouse benefits, survivor benefits, child/dependent benefits, and family-maximum calculations?
 19. Should complex survivor sequencing and household-first-death scenarios be included in the initial calculation engine or first introduced as educational / user-entered scenarios?
-20. How much pension detail is practical for the initial product: user-entered administrator quotes, supported plan templates, or automated plan-document ingestion?
-21. Should annuity comparisons remain educational and based on user-entered quotes, or should a later release obtain live quotes / product data from licensed providers?
-22. Should QLACs receive a dedicated first-release calculator, or remain an educational strategy until the RMD and qualified-account modeling is mature?
+20. **Resolved for initial scope by D9:** use administrator-provided pension quotes as user-entered facts, preserving start date, gross amount, survivor form / percentage, COLA assumption and source date. Defer plan templates, automated plan calculations and plan-document ingestion unless separately validated.
+21. **Resolved for initial scope by D9:** no live annuity quotes, issuer ranking or product recommendations. Any later quote integration requires separate product, licensing, data-quality and legal review.
+22. **Deferred by D9:** no dedicated QLAC calculator is included in the accepted guaranteed-income scope. Retain as an educational / future-scope question pending mature qualified-account and RMD modeling.
 23. What longevity and survivor assumptions should be offered by default, and how should the product present uncertainty without implying a prediction of an individual's lifespan?
 
 ## Category 7 — withdrawal and portfolio strategy questions
@@ -90,7 +90,7 @@ The [PRD discovery and decision pass](prd_discovery_decision_pass.md) proposes a
 | 7 | Product behavior and compensation reviewed by specialist counsel; disclaimer alone is insufficient | Open; pre-launch legal gate |
 | 9, 18, 19, 35, 46 | D3 household structure accepted: individual / two adults, person-level dates and ownership, limited dependent inputs. Survivor benefit, first-death event and statutory calculation scope remain separate decisions. | Household structure accepted; survivor / first-death scope open |
 | 11–16 | User-entered plan costs; bounded federal PTC / Medicare estimates; defer comprehensive state assistance and plan-level data integrations | Open; accept as scope limit or defer |
-| 17, 20–22 | SSA statement / estimator inputs and administrator pension quotes; defer full SSA formula, automated plan calculations, live annuity quotes and dedicated QLAC engine | Open; accept as scope limit or defer |
+| 17, 20–22 | D9 accepted: user-entered SSA statement / official-estimator values and administrator pension quotes with dates / key payment terms; defer full SSA formula, automated pension calculations, live annuity quotes / product recommendations and dedicated QLAC calculator | Initial guaranteed-income input approach accepted; advanced benefit cases and future QLAC scope remain open / deferred |
 | 23, 32–34 | User-selected longevity / care assumptions; defer actuarial defaults, local care datasets and detailed caregiver modeling | Open; accept as scope limit or defer |
 | 24–30, 41, 44, 48, 52 | Selected withdrawal methods; original-owner RMD scope only; shared tax / healthcare / withdrawal orchestration; deterministic baseline and stress cases with explicit outcome definitions | Open; owner decision and calculation validation required |
 | 36–40 | Education and checklists only; defer insurance recommendations, legal determinations, Medicaid eligibility and complex estate / state rules | Open; accept as scope limit or defer |
