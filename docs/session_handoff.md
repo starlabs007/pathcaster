@@ -1,7 +1,7 @@
 # Session handoff
 
 **Project:** Retirement Planning App  
-**Last updated:** November 21, 2026  
+**Last updated:** November 23, 2026  
 **Current phase:** Phase 2 — PRD discovery and product decisions (not yet PRD approval)  
 **Working scope:** United States retirement and tax system
 
@@ -10,7 +10,7 @@
 - Categories 1–8 have completed working passes. The broad catalog contains 76 strategy entries. Detailed research remains in `docs/research/categories/`.
 - A cross-category synthesis and PRD-readiness review has been added at `docs/planning/cross_category_synthesis.md`. It consolidates category ownership, calculation dependencies, the proposed annual projection flow, shared data-contract requirements, a candidate first-release slice, market-research status and PRD decision gates.
 - The consolidated priority register is `docs/planning/implementation_priorities.md`. All category priorities remain provisional, not approved release scope or engineering estimates.
-- A PRD discovery / decision pass is drafted at `docs/planning/prd_discovery_decision_pass.md`; recommendations remain pending project-owner acceptance, and this pass does not close any open question.
+- A PRD discovery / decision pass is maintained at `docs/planning/prd_discovery_decision_pass.md`. **D1 (target users and product promise) was accepted as written by the project owner on November 23, 2026** and recorded in the decision log. D2–D17 remain pending owner review.
 - Open questions 1–40 remain unresolved unless separately recorded; cross-category PRD questions 41–52 were added in `docs/planning/open_questions.md`.
 - Domain category research is sufficiently complete to begin Phase 2 PRD discovery. Phase 1 should not be declared fully closed yet: persona / market validation and deeper competitor workflow research remain incomplete.
 - The candidate first-release scope in the synthesis is a working baseline, not a user-approved decision. The PRD must resolve scope and launch journeys before implementation planning.
@@ -44,4 +44,4 @@
 
 ## Next step
 
-Review `docs/planning/prd_discovery_decision_pass.md` with the project owner. Accept, revise or reject its proposed defaults for launch journeys, household scope, recursive branch semantics, account model, federal tax / healthcare / withdrawal coordination, RMD and survivor limits, simulation outputs, platform and advice boundary. Only record explicitly accepted items in `decisions_and_hypotheses.md`; keep unresolved items in `open_questions.md`. Then validate the two primary research cohorts, competitor workflows, representative calculations, and specialist legal / privacy boundaries before PRD approval. Do not begin detailed implementation planning or treat provisional category priorities as committed scope.
+Continue the owner-review sequence with **D2 — First-release journeys** in `docs/planning/prd_discovery_decision_pass.md`. Record only explicitly accepted decisions in `docs/planning/decisions_and_hypotheses.md`; keep unresolved scope and evidence questions in `docs/planning/open_questions.md`. D1's two target cohorts and shared-model direction are accepted, but persona / workflow validation, competitor walkthroughs, representative calculation validation, and specialist legal / privacy review remain necessary before PRD approval. Do not begin detailed implementation planning or treat provisional category priorities as committed scope.
