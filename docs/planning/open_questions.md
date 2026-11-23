@@ -12,7 +12,7 @@ Carried forward from the November 14, 2026 handoff. These remain unresolved unle
 4. Should the model start with manual data entry and scenario inputs, or include account aggregation?
 5. What is the intended stance on investment assumptions: user-entered return / allocation assumptions only, or generalized portfolio modeling?
 6. How should the P0 year-stepped, multi-timeline view balance guided discovery, visual clarity, and deeper analytical inspection?
-7. Which legal boundary can support the desired level of personalized strategy discovery without becoming an investment-advisory service?
+7. **Resolved as product direction by D15:** keep strategy discovery user-directed and educational: surface relevance with transparent eligibility, missing facts, risks, trade-offs, timing and sources; the user chooses whether to explore and apply a separate reversible scenario action. Prohibit security selection, personalized allocation, transactions, tax / legal opinions, insurance recommendations and legal determinations. Specialist securities / investment, tax, insurance and elder-law review remains a pre-launch gate; product acceptance is not regulatory clearance.
 8. Is the preferred business model free/open source, a direct subscription, freemium, or something else?
 9. How should couple / household planning, survivor cases, and multiple retirement dates be represented?
 10. What evidence should be gathered through interviews or usability tests before committing to the feature set?
@@ -81,7 +81,7 @@ Add new questions with an owner / target phase where useful. Do not silently del
 
 ## PRD discovery disposition — November 21, 2026
 
-The [PRD discovery and decision pass](prd_discovery_decision_pass.md) proposes a default treatment for the question groups below. **D1–D12 have been accepted and D13 has been deferred by the project owner on November 23, 2026** and is recorded in `decisions_and_hypotheses.md`. This confirms the target-cohort and shared-model direction, but does not close the associated persona / market validation work. Other recommendations remain pending owner review; D13 is a documented later-release deferral. Preserve the original question text and record accepted resolutions or deferrals in the decision log.
+The [PRD discovery and decision pass](prd_discovery_decision_pass.md) records the owner-reviewed treatment of the question groups below. **D1–D12 and D14–D15 have been accepted and D13 has been deferred by the project owner on November 23, 2026** and are recorded in `decisions_and_hypotheses.md`. This confirms product direction, but does not close persona / market validation, specialist legal review or detailed implementation questions. D16–D17 remain pending owner review. Preserve the original question text and record accepted resolutions or deferrals in the decision log.
 
 | Question(s) | Proposed direction | Current status |
 |---|---|---|
@@ -89,7 +89,7 @@ The [PRD discovery and decision pass](prd_discovery_decision_pass.md) proposes a
 | 3, 47 | Common-case federal estimate; no state income-tax engine initially; state may be captured for coverage inputs | Open; owner decision required |
 | 4, 50 | Manual entry first; no aggregation; privacy / retention / export / deletion requirements before real data | Open; owner / security review required |
 | 5, 26, 31 | User-directed broad asset-class assumptions; no security selection or personalized allocation | Open; counsel review required |
-| 7 | Product behavior and compensation reviewed by specialist counsel; disclaimer alone is insufficient | Open; pre-launch legal gate |
+| 7 | D15 accepted: contextual, user-directed strategy discovery with transparent eligibility / trade-offs and separate reversible application; prohibited advice / transaction boundaries remain | Product direction accepted; specialist counsel review remains a pre-launch gate |
 | 9, 18, 19, 35, 46 | D3 household structure accepted; D13 defers first-death / survivor projections and cross-category survivor calculations to a later release | Household structure accepted; survivor / first-death scope deferred by owner |
 | 11–16 | User-entered plan costs; bounded federal PTC / Medicare estimates; defer comprehensive state assistance and plan-level data integrations | Open; accept as scope limit or defer |
 | 17, 20–22 | D9 accepted: user-entered SSA statement / official-estimator values and administrator pension quotes with dates / key payment terms; defer full SSA formula, automated pension calculations, live annuity quotes / product recommendations and dedicated QLAC calculator | Initial guaranteed-income input approach accepted; advanced benefit cases and future QLAC scope remain open / deferred |
