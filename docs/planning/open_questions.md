@@ -6,7 +6,7 @@ Carried forward from the November 14, 2026 handoff. These remain unresolved unle
 
 1. What is the smallest useful first-release scope that serves both pre-retirees and FIRE users without making the product unwieldy?
 2. Which strategy categories should be calculated directly by the app versus explained and linked to an external source or professional?
-3. How much tax modeling is essential at launch: federal only, federal plus state, or state-specific in a later release?
+3. **Resolved by D7:** initial release uses common-case federal estimates only; no state income-tax engine. Users may enter a state-tax cash-flow assumption, and the product must disclose the limitation. Revisit state tax only if validation justifies the added scope.
 4. Should the model start with manual data entry and scenario inputs, or include account aggregation?
 5. What is the intended stance on investment assumptions: user-entered return / allocation assumptions only, or generalized portfolio modeling?
 6. How should the P0 year-stepped, multi-timeline view balance guided discovery, visual clarity, and deeper analytical inspection?
