@@ -1,7 +1,7 @@
 # PRD discovery and decision pass
 
 **Review date:** November 21, 2026  
-**Status:** Working recommendations for project-owner review; no decisions accepted by this document  
+**Status:** D1 accepted by project owner; D2–D17 remain pending review  
 **Scope assumption:** U.S. retirement and tax system
 
 ## 1. Executive summary
@@ -20,13 +20,13 @@ Recommended first-release direction:
 - A deterministic baseline plus a small set of explicit, inspectable stress scenarios; no launch dependency on Monte Carlo or historical backtesting.
 - Clear calculation ownership, dated sources, input provenance, uncertainty labels, and a strict no-personalized-investment-advice boundary pending specialist counsel.
 
-These are **recommended defaults, not accepted decisions**. Persona evidence remains hypothetical and competitor research is a preliminary feature scan. The project owner should accept, revise, or explicitly defer the recommendations before they enter the confirmed-decision section of the decision log.
+D1 is now an accepted project-owner decision (November 23, 2026). D2–D17 remain **recommended defaults, not accepted decisions**. Persona evidence remains hypothetical and competitor research is a preliminary feature scan.
 
 ## 2. Decision summary
 
 | ID | Decision area | Recommended default | Disposition |
 |---|---|---|---|
-| D1 | Target users and promise | Conventional pre-retirees and FIRE planners; one shared household model; validate both cohorts | Pending owner review / research |
+| D1 | Target users and promise | Conventional pre-retirees and FIRE planners; one shared household model; validate both cohorts | **Accepted by project owner — November 23, 2026**; research validation remains open |
 | D2 | First-release journeys | Baseline readiness; compare retirement paths; test income sufficiency and downside scenarios | Pending owner review |
 | D3 | Household model | Individual and two-adult households; person-level dates and ownership; limited dependent inputs | Pending owner review |
 | D4 | Timeline semantics | Recursive branches inherit a point-in-time snapshot; no silent parent-to-child propagation; local overrides and reversible actions | Pending owner review |
@@ -47,6 +47,8 @@ These are **recommended defaults, not accepted decisions**. Persona evidence rem
 ## 3. Target users, promise and launch journeys
 
 ### 3.1 Target users and promise (D1)
+
+**Owner disposition — November 23, 2026: ACCEPTED AS WRITTEN.** The project owner accepted the target-user and product-promise recommendation below without changes. This establishes the two cohorts and shared-model direction as a confirmed product decision; it does not establish that the segmentation or demand has been validated through research.
 
 Use two primary research cohorts:
 
