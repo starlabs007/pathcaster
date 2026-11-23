@@ -88,7 +88,7 @@ The [PRD discovery and decision pass](prd_discovery_decision_pass.md) proposes a
 | 4, 50 | Manual entry first; no aggregation; privacy / retention / export / deletion requirements before real data | Open; owner / security review required |
 | 5, 26, 31 | User-directed broad asset-class assumptions; no security selection or personalized allocation | Open; counsel review required |
 | 7 | Product behavior and compensation reviewed by specialist counsel; disclaimer alone is insufficient | Open; pre-launch legal gate |
-| 9, 18, 19, 35, 46 | Individual and two-adult household; limited first-death event only with user-entered survivor amounts; no statutory survivor engine initially | Open; owner decision required |
+| 9, 18, 19, 35, 46 | D3 household structure accepted: individual / two adults, person-level dates and ownership, limited dependent inputs. Survivor benefit, first-death event and statutory calculation scope remain separate decisions. | Household structure accepted; survivor / first-death scope open |
 | 11–16 | User-entered plan costs; bounded federal PTC / Medicare estimates; defer comprehensive state assistance and plan-level data integrations | Open; accept as scope limit or defer |
 | 17, 20–22 | SSA statement / estimator inputs and administrator pension quotes; defer full SSA formula, automated plan calculations, live annuity quotes and dedicated QLAC engine | Open; accept as scope limit or defer |
 | 23, 32–34 | User-selected longevity / care assumptions; defer actuarial defaults, local care datasets and detailed caregiver modeling | Open; accept as scope limit or defer |
