@@ -79,11 +79,11 @@ Add new questions with an owner / target phase where useful. Do not silently del
 
 ## PRD discovery disposition — November 21, 2026
 
-The [PRD discovery and decision pass](prd_discovery_decision_pass.md) proposes a default treatment for the question groups below. **No question is resolved by this pass.** The owner must accept, revise or explicitly defer each PRD-gating decision; preserve the original question text and record accepted resolutions in the decision log.
+The [PRD discovery and decision pass](prd_discovery_decision_pass.md) proposes a default treatment for the question groups below. **D1 has been accepted by the project owner on November 23, 2026** and is recorded in `decisions_and_hypotheses.md`. This confirms the target-cohort and shared-model direction, but does not close the associated persona / market validation work. All other recommendations remain pending owner review; preserve the original question text and record accepted resolutions in the decision log.
 
 | Question(s) | Proposed direction | Current status |
 |---|---|---|
-| 1, 2, 6, 10, 51 | Validate conventional pre-retirees and FIRE planners; test three connected launch journeys and recursive branching | Open; owner decision and research required |
+| 1, 2, 6, 10, 51 | D1 target cohorts and shared-model direction accepted; validate both cohorts and test launch journeys / recursive branching | D1 direction accepted; remaining scope and research questions open |
 | 3, 47 | Common-case federal estimate; no state income-tax engine initially; state may be captured for coverage inputs | Open; owner decision required |
 | 4, 50 | Manual entry first; no aggregation; privacy / retention / export / deletion requirements before real data | Open; owner / security review required |
 | 5, 26, 31 | User-directed broad asset-class assumptions; no security selection or personalized allocation | Open; counsel review required |
