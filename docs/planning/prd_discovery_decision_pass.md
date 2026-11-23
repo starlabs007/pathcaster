@@ -1,7 +1,7 @@
 # PRD discovery and decision pass
 
 **Review date:** November 21, 2026  
-**Status:** D1–D11 accepted by project owner; D12–D17 remain pending review  
+**Status:** D1–D12 accepted by project owner; D13–D17 remain pending review  
 **Scope assumption:** U.S. retirement and tax system
 
 ## 1. Executive summary
@@ -20,7 +20,7 @@ Recommended first-release direction:
 - A deterministic baseline plus a small set of explicit, inspectable stress scenarios; no launch dependency on Monte Carlo or historical backtesting.
 - Clear calculation ownership, dated sources, input provenance, uncertainty labels, and a strict no-personalized-investment-advice boundary pending specialist counsel.
 
-D1–D11 are now accepted project-owner decisions (November 23, 2026). D12–D17 remain **recommended defaults, not accepted decisions**. Persona evidence remains hypothetical and competitor research is a preliminary feature scan.
+D1–D12 are now accepted project-owner decisions (November 23, 2026). D13–D17 remain **recommended defaults, not accepted decisions**. Persona evidence remains hypothetical and competitor research is a preliminary feature scan.
 
 ## 2. Decision summary
 
@@ -37,7 +37,7 @@ D1–D11 are now accepted project-owner decisions (November 23, 2026). D12–D17
 | D9 | Guaranteed income | User-entered SSA statement / official-estimator amounts and administrator pension quotes with dates and key payment terms; defer full SSA formula, automated pension calculations and live annuity shopping | **Accepted by project owner — November 23, 2026** |
 | D10 | Withdrawals and RMDs | User-selected fixed-real / percentage-of-current-balance methods and transparent account-order scenarios; validated original-owner lifetime RMD cases only for supported accounts; no automatic optimization or inherited-account engine | **Accepted by project owner — November 23, 2026** |
 | D11 | Annual calculation coordination | One shared projection orchestrator for tax, healthcare income measures and gross withdrawals; visible non-convergence status | **Accepted by project owner — November 23, 2026**; algorithm deferred |
-| D12 | Simulation and outputs | Deterministic baseline plus explicit stress sequences; define spending and shortfall measures separately | Pending owner review |
+| D12 | Simulation and outputs | Deterministic baseline plus explicit stress sequences; define spending and shortfall measures separately | **Accepted by project owner — November 23, 2026** |
 | D13 | Survivor / care | Limited first-death scenario using user-entered survivor cash flows; user-selected longevity and care assumptions | Pending owner review |
 | D14 | Platform and privacy | Responsive web, desktop-optimized; manual entry, data minimization, export / deletion and security controls | Pending owner review |
 | D15 | Advice and strategy discovery | User-directed education and scenario comparison; no security selection, personalized allocation, legal / insurance determinations or transactions | Counsel review required |
@@ -191,6 +191,8 @@ Numerical tolerance, iteration cap, solver choice, rounding and payment ordering
 **Non-convergence:** never label an unstable calculation as exact or silently use an arbitrary last iteration. Flag the year, explain what did not stabilize, and show a labelled provisional range / conservative shortfall treatment or ask the user to simplify assumptions. A non-converged result must not trigger an unqualified “plan succeeds” conclusion.
 
 ### 6.7 Simulation and outcome semantics (D12)
+
+**Owner disposition — November 23, 2026: ACCEPTED AS WRITTEN.** The project owner accepted the deterministic annual projection and inspectable stress-case approach, the separate outcome definitions, and the exclusion of opaque success scores. Monte Carlo, stochastic success probabilities and rolling historical backtests are not launch dependencies; any future probability output requires explicit model and success-definition disclosures.
 
 Launch with a deterministic annual projection and a small named library of inspectable stress cases, such as an adverse early-retirement return sequence and an inflation shock. Show which years and assumptions changed. Do not make Monte Carlo, stochastic success probabilities or rolling historical backtests a launch dependency.
 
