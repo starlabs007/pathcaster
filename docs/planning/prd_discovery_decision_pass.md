@@ -1,7 +1,7 @@
 # PRD discovery and decision pass
 
 **Review date:** November 21, 2026  
-**Status:** D1–D12 and D14–D16 accepted; D13 deferred to a later release; D17 remains pending review  
+**Status:** D1–D12 and D14–D17 accepted in part; D13 deferred to a later release; D17 interviews and specialist legal review deferred  
 **Scope assumption:** U.S. retirement and tax system
 
 ## 1. Executive summary
@@ -20,7 +20,7 @@ Recommended first-release direction:
 - A deterministic baseline plus a small set of explicit, inspectable stress scenarios; no launch dependency on Monte Carlo or historical backtesting.
 - Clear calculation ownership, dated sources, input provenance, uncertainty labels, and a strict no-personalized-investment-advice boundary pending specialist counsel.
 
-D1–D12 and D14–D16 are accepted project-owner decisions (November 23, 2026). D13 is **deferred to a later release**; D17 remains a recommended validation / release-gate plan pending owner review. Persona evidence remains hypothetical and competitor research is a preliminary feature scan.
+D1–D12 and D14–D17 are accepted project-owner decisions (November 23, 2026), with the D17 user-interview and specialist legal-review activities explicitly deferred. D13 is **deferred to a later release**. Competitor workflow research, representative calculation validation, and privacy / security release gates remain in scope; D17's deferred activities are not launch prerequisites under this decision. Persona evidence remains hypothetical and competitor research is a preliminary feature scan.
 
 ## 2. Decision summary
 
@@ -42,7 +42,7 @@ D1–D12 and D14–D16 are accepted project-owner decisions (November 23, 2026).
 | D14 | Platform and privacy | Responsive web, desktop-optimized; manual entry, data minimization, export / deletion and security controls | **Accepted by project owner — November 23, 2026**; security / privacy implementation gates remain |
 | D15 | Advice and strategy discovery | User-directed education and scenario comparison; contextual eligibility / trade-off explanations; no security selection, personalized allocation, legal / insurance determinations or transactions | **Accepted by project owner — November 23, 2026**; specialist counsel review remains a pre-launch gate |
 | D16 | Business model | Defer monetization decision until problem, trust and willingness-to-pay research is stronger; keep portability and trust independent of monetization | **Accepted by project owner — November 23, 2026**; no model selected |
-| D17 | Validation and release gates | Interview both research cohorts; test journeys, competitor workflows, calculations and boundaries | Required before approval |
+| D17 | Validation and release gates | Test journeys, competitor workflows, representative calculations and privacy / security controls; interview cohorts and obtain specialist legal review later | **Accepted with modifications by project owner — November 23, 2026**; user interviews and specialist legal reviews deferred |
 
 ## 3. Target users, promise and launch journeys
 
@@ -245,30 +245,26 @@ Do not collect account credentials, full account numbers, beneficiary tax identi
 
 **Owner disposition — November 23, 2026: ACCEPTED AS WRITTEN.** Defer choosing among free / open-source, subscription, freemium or another model until user interviews, usability work and competitor pricing / packaging walkthroughs provide stronger evidence about the problem, trust, perceived value and willingness to pay. Keep data portability and user trust independent of monetization. This accepts the deferral, not any particular business model or a commitment to conduct a specific pricing experiment before further product discovery.
 
-## 9. Validation and PRD approval gates (D17)
+## 9. Validation and release gates (D17)
 
-Do not approve the PRD until the project owner has accepted or explicitly deferred scope decisions and the following evidence is available.
+**Owner disposition — November 23, 2026: ACCEPTED WITH MODIFICATIONS.** The project owner accepts the remaining validation and release-gate recommendations below. Interviews with target users and specialist legal reviews are explicitly deferred to a later phase; they are not current PRD-approval or initial-release gates under this decision. This deferral does not waive mandatory privacy / security controls before real customer data is used, nor does it authorize regulated advice or activities outside the accepted D15 product boundary.
 
-**Persona and workflow validation**
+**Deferred to a later phase**
 
-- Interview conventional pre-retirees and FIRE planners about concrete recent retirement decisions; include couples with different ages / work plans.
-- Include a late-starter or self-employed case as a scope stress test, not automatically a primary persona.
-- Test baseline creation and recursive fork / compare tasks against familiar scenario approaches.
+- Interview conventional pre-retirees and FIRE planners about concrete recent retirement decisions; include couples with different ages / work plans. Include late-starter or self-employed cases as later scope stress tests.
+- Complete specialist legal review of investment / tax / insurance / elder-law boundaries, functionality, marketing, compensation and referrals. Revisit before expanding functionality, making claims, establishing compensation / referral arrangements, or engaging in activities that require legal clearance.
+
+**Accepted validation and release work**
+
+- Test baseline creation and recursive fork / compare tasks against familiar scenario approaches through product / usability evaluation that does not require formal target-user interviews.
 - Conduct consistent competitor walkthroughs for onboarding, data burden, scenario handling, transparency, strategy discovery, accessibility and pricing; recheck pricing when it informs a business decision.
-
-**Calculation and domain validation**
-
-- Build reference cases for an individual, a two-adult household, staggered retirement, early retirement / pre-Medicare coverage, taxable and tax-advantaged assets, withdrawal-driven tax / premium interaction, RMD, and limited first death if retained.
-- Validate formulas and boundaries against dated primary sources and qualified domain reviewers as appropriate.
+- Build reference cases for an individual, a two-adult household, staggered retirement, early retirement / pre-Medicare coverage, taxable and tax-advantaged assets, withdrawal-driven tax / premium interaction, and supported RMD cases. Do not include first-death / survivor cases while D13 remains deferred.
+- Validate formulas and calculation boundaries against dated primary sources and documented test fixtures; use qualified domain reviewers where available without treating specialist legal review as an immediate gate.
 - Regression-test effective-date transitions and annual tax / benefit / premium updates.
 - Keep unsupported cases visible; do not substitute generic values for missing plan, state or account facts.
-
-**Product, privacy and legal gates**
-
-- Accept launch journeys, scope limits, branch semantics, and household / account support matrix.
+- Accept launch journeys, scope limits, branch semantics and household / account support matrix.
 - Approve annual tax / healthcare / withdrawal orchestration and non-convergence behavior.
 - Approve definitions of coverage, shortfall, depletion and ending assets.
-- Complete specialist legal review of investment / tax / insurance / elder-law boundaries.
 - Complete privacy, security, export / deletion and retention requirements before real customer data is used.
 
 **Proposed product measures (targets to be set after research):** baseline completion rate and time; scenario creation / comparison / reversal; understanding of assumptions and limitations; correct interpretation of coverage / shortfall / depletion; data-entry abandonment and unsupported-input frequency; trust and decision usefulness.
@@ -298,7 +294,7 @@ This pass proposes directions; it does **not** resolve the existing questions. T
 2. Scope lock: agree launch journeys, household / account boundary, supported calculations, exclusions and user-entered substitutes.
 3. UX definition: specify baseline creation, fork / inherit / override / undo / compare, and progressive disclosure.
 4. Calculation contract: specify stage order, ownership, tax / ACA / IRMAA feedback, output semantics and non-convergence handling.
-5. Validation: conduct persona interviews, competitor walkthroughs, representative calculations, and specialist legal / privacy review.
+5. Validation: conduct competitor walkthroughs, representative calculations and privacy / security review; defer target-user interviews and specialist legal reviews to a later phase as recorded in D17.
 6. PRD drafting: convert accepted decisions into requirements, user stories, measurable acceptance criteria and explicit non-goals. Defer engineering estimates until the PRD is stable.
 
 ## 12. Source documents reviewed
