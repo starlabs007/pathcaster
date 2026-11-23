@@ -1,7 +1,7 @@
 # PRD discovery and decision pass
 
 **Review date:** November 21, 2026  
-**Status:** D1–D12 and D14–D15 accepted; D13 deferred to a later release; D16–D17 remain pending review  
+**Status:** D1–D12 and D14–D16 accepted; D13 deferred to a later release; D17 remains pending review  
 **Scope assumption:** U.S. retirement and tax system
 
 ## 1. Executive summary
@@ -20,7 +20,7 @@ Recommended first-release direction:
 - A deterministic baseline plus a small set of explicit, inspectable stress scenarios; no launch dependency on Monte Carlo or historical backtesting.
 - Clear calculation ownership, dated sources, input provenance, uncertainty labels, and a strict no-personalized-investment-advice boundary pending specialist counsel.
 
-D1–D12 and D14–D15 are accepted project-owner decisions (November 23, 2026). D13 is **deferred to a later release**; D16–D17 remain recommended defaults pending owner review. Persona evidence remains hypothetical and competitor research is a preliminary feature scan.
+D1–D12 and D14–D16 are accepted project-owner decisions (November 23, 2026). D13 is **deferred to a later release**; D17 remains a recommended validation / release-gate plan pending owner review. Persona evidence remains hypothetical and competitor research is a preliminary feature scan.
 
 ## 2. Decision summary
 
@@ -41,7 +41,7 @@ D1–D12 and D14–D15 are accepted project-owner decisions (November 23, 2026).
 | D13 | Survivor / care | First-death / survivor scenarios, longevity modeling and care-cost shocks | **Deferred to a later release by project owner — November 23, 2026**; excluded from initial release |
 | D14 | Platform and privacy | Responsive web, desktop-optimized; manual entry, data minimization, export / deletion and security controls | **Accepted by project owner — November 23, 2026**; security / privacy implementation gates remain |
 | D15 | Advice and strategy discovery | User-directed education and scenario comparison; contextual eligibility / trade-off explanations; no security selection, personalized allocation, legal / insurance determinations or transactions | **Accepted by project owner — November 23, 2026**; specialist counsel review remains a pre-launch gate |
-| D16 | Business model | Defer monetization decision until problem, trust and willingness-to-pay research is stronger | Proposed deferral |
+| D16 | Business model | Defer monetization decision until problem, trust and willingness-to-pay research is stronger; keep portability and trust independent of monetization | **Accepted by project owner — November 23, 2026**; no model selected |
 | D17 | Validation and release gates | Interview both research cohorts; test journeys, competitor workflows, calculations and boundaries | Required before approval |
 
 ## 3. Target users, promise and launch journeys
@@ -243,7 +243,7 @@ Do not collect account credentials, full account numbers, beneficiary tax identi
 
 ### 8.3 Business model (D16)
 
-Defer free / open-source / subscription / freemium choice until interviews, usability work and competitor pricing / packaging walkthroughs test value and willingness to pay. Keep data portability and user trust independent of monetization.
+**Owner disposition — November 23, 2026: ACCEPTED AS WRITTEN.** Defer choosing among free / open-source, subscription, freemium or another model until user interviews, usability work and competitor pricing / packaging walkthroughs provide stronger evidence about the problem, trust, perceived value and willingness to pay. Keep data portability and user trust independent of monetization. This accepts the deferral, not any particular business model or a commitment to conduct a specific pricing experiment before further product discovery.
 
 ## 9. Validation and PRD approval gates (D17)
 
