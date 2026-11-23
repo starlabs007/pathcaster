@@ -1,7 +1,7 @@
 # PRD discovery and decision pass
 
 **Review date:** November 21, 2026  
-**Status:** D1–D12 accepted by project owner; D13–D17 remain pending review  
+**Status:** D1–D12 accepted; D13 deferred to a later release; D14–D17 remain pending review  
 **Scope assumption:** U.S. retirement and tax system
 
 ## 1. Executive summary
@@ -20,7 +20,7 @@ Recommended first-release direction:
 - A deterministic baseline plus a small set of explicit, inspectable stress scenarios; no launch dependency on Monte Carlo or historical backtesting.
 - Clear calculation ownership, dated sources, input provenance, uncertainty labels, and a strict no-personalized-investment-advice boundary pending specialist counsel.
 
-D1–D12 are now accepted project-owner decisions (November 23, 2026). D13–D17 remain **recommended defaults, not accepted decisions**. Persona evidence remains hypothetical and competitor research is a preliminary feature scan.
+D1–D12 are accepted project-owner decisions (November 23, 2026). D13 is **deferred to a later release**; D14–D17 remain recommended defaults pending owner review. Persona evidence remains hypothetical and competitor research is a preliminary feature scan.
 
 ## 2. Decision summary
 
@@ -38,7 +38,7 @@ D1–D12 are now accepted project-owner decisions (November 23, 2026). D13–D17
 | D10 | Withdrawals and RMDs | User-selected fixed-real / percentage-of-current-balance methods and transparent account-order scenarios; validated original-owner lifetime RMD cases only for supported accounts; no automatic optimization or inherited-account engine | **Accepted by project owner — November 23, 2026** |
 | D11 | Annual calculation coordination | One shared projection orchestrator for tax, healthcare income measures and gross withdrawals; visible non-convergence status | **Accepted by project owner — November 23, 2026**; algorithm deferred |
 | D12 | Simulation and outputs | Deterministic baseline plus explicit stress sequences; define spending and shortfall measures separately | **Accepted by project owner — November 23, 2026** |
-| D13 | Survivor / care | Limited first-death scenario using user-entered survivor cash flows; user-selected longevity and care assumptions | Pending owner review |
+| D13 | Survivor / care | First-death / survivor scenarios, longevity modeling and care-cost shocks | **Deferred to a later release by project owner — November 23, 2026**; excluded from initial release |
 | D14 | Platform and privacy | Responsive web, desktop-optimized; manual entry, data minimization, export / deletion and security controls | Pending owner review |
 | D15 | Advice and strategy discovery | User-directed education and scenario comparison; no security selection, personalized allocation, legal / insurance determinations or transactions | Counsel review required |
 | D16 | Business model | Defer monetization decision until problem, trust and willingness-to-pay research is stronger | Proposed deferral |
@@ -121,7 +121,7 @@ Use annual projection rows by default. Permit month-level treatment within a tra
 | **5. Healthcare** | Person-specific coverage timeline; user-entered employer / COBRA / Marketplace / Medicare costs; basic federal Marketplace credit estimate only with required inputs; Medicare premium / IRMAA estimate and deadline warnings | Live plan selection / enrollment; network / formulary ingestion; comprehensive state Medicaid / continuation screening; plan recommendations |
 | **6. Guaranteed income** | User-entered SSA statement / official-estimator values at selected dates; common worker-claiming comparisons when dated inputs exist; user-entered administrator pension quotes and payment terms | Full SSA earnings-record / PIA formula; automated pension actuarial calculation; advanced auxiliary / divorced-spouse / survivor engine; live annuity quotes, issuer ranking and product recommendations |
 | **7. Withdrawal** | Spending gap; fixed-real and percentage-of-current-balance methods; user-selected account-order scenarios; account balances / gross withdrawals; supported original-owner RMD; broad user-directed return / inflation / fee / asset-class inputs; deterministic stress cases | Holdings integration; security selection; tax-lot optimizer; personalized allocation; advanced guardrails; broad Monte Carlo / backtesting commitment |
-| **8. Risk / legacy** | User-selected longevity; user-entered care-cost shock; readiness / beneficiary checklist; limited first-death scenario with user-entered survivor income and spending | Statutory survivor entitlement unless separately validated; Category 8 estate / gift tax engine; legal-document drafting; Medicaid determination; trust / insurance recommendations |
+| **8. Risk / legacy** | Readiness / beneficiary checklist only, if validated as a lightweight educational feature | First-death / survivor scenarios, longevity modeling and care-cost shocks deferred to a later release; statutory survivor entitlement; estate / gift tax engine; legal-document drafting; Medicaid determination; trust / insurance recommendations |
 
 These are scope proposals, not estimates or release commitments. A feature stays out if required inputs, rule coverage, tests or cross-category handoffs cannot be validated. Clearly distinguish app-calculated values from user- or administrator-supplied estimates.
 
@@ -209,11 +209,13 @@ Do not collapse outcomes into an opaque success score. Any future probability mu
 
 ## 7. Survivor, care and advice boundaries
 
-### 7.1 First-death and survivor scope (D13)
+### 7.1 First-death, survivor and care scope (D13)
 
-A limited first-death scenario may be included only with an explicit data contract: user-selected event date and person; user-entered survivor benefit / pension amounts from official or administrator sources; user-entered survivor spending and unsupported coverage adjustments. Category 8 owns the event; Category 6 the supplied benefit amount; Category 5 coverage effects; Category 2 tax effects; Category 7 withdrawals and balances.
+**Owner disposition — November 23, 2026: DEFERRED TO A LATER RELEASE.** The initial release will not include first-death / survivor scenario projections, survivor-benefit or pension-survivor calculations, modeled longevity scenarios, or care-cost shocks. These capabilities are deferred as a coordinated scope area rather than partially implemented across categories.
 
-The app does not calculate statutory survivor entitlement initially. Defer complex survivor sequencing, divorced-spouse / auxiliary benefits, automatic account retitling, inherited-account distribution schedules, probate and legal conclusions. If cross-category updates cannot be validated, defer first-death projections and retain an educational checklist only.
+For the initial release, do not imply that the projection adjusts household income, taxes, healthcare coverage, account access or withdrawals after a death or incapacity event. Do not calculate survivor entitlement or model long-term-care funding. A lightweight educational readiness / beneficiary checklist may be considered only if it does not imply legal conclusions or substitute for the deferred calculations.
+
+Revisit D13 after the initial release has been validated with users and the team can define and test the cross-category data contract spanning Category 8 events, Category 6 survivor income, Category 5 coverage, Category 2 tax, and Category 7 assets / withdrawals. Any later-release scope requires representative survivor and care cases, effective-dated rule validation where applicable, and specialist legal / elder-care review.
 
 ### 7.2 Investment, tax, insurance and legal posture (D15)
 
@@ -280,17 +282,17 @@ This pass proposes directions; it does **not** resolve the existing questions. T
 | 4, 50 | Manual entry first; no aggregation; define privacy / retention / export / deletion before real data | Must resolve |
 | 5, 26, 31 | User-directed broad asset-class assumptions; no security selection or personalized allocation | Must resolve with counsel review |
 | 7 | Specialist counsel reviews product behavior, marketing, compensation and referrals | Pre-launch legal gate |
-| 9, 18, 19, 35, 46 | Individual / two-adult household; limited first death using user-entered survivor amounts; no statutory survivor engine initially | Must resolve |
+| 9, 18, 19, 35, 46 | D3 household structure accepted; D13 defers first-death / survivor projections and related cross-category calculations to a later release | Household structure accepted; survivor / first-death scope deferred; advanced survivor benefit calculations remain out of initial scope |
 | 11–16 | User-entered plan costs; bounded federal PTC / Medicare estimates; defer state assistance and plan-level integration | Accept as limitation or defer |
 | 17, 20–22 | SSA statement inputs and pension quotes; defer full SSA formula, automated pension calculations, live annuity quotes and QLAC engine | Accept as limitation or defer |
-| 23, 32–34 | User-selected longevity / care assumptions; defer actuarial defaults, local care datasets and detailed caregiver modeling | Accept as limitation or defer |
+| 23, 32–34 | D13 defers modeled longevity scenarios and care-cost shocks to a later release; no actuarial defaults, local care datasets or detailed caregiver modeling in initial release | Deferred by project owner; revisit after initial-release validation and cross-category calculation design |
 | 24–30, 41, 44, 48, 52 | Selected withdrawal methods; original-owner RMD only; shared bounded orchestration; deterministic baseline / stress; explicit outcomes | Must resolve or explicitly defer |
 | 36–40 | Education and checklists; defer insurance recommendations, legal / Medicaid determinations and complex estate / state rules | Accept as limitation or defer |
 | 42–45, 49 | Snapshot branch semantics, date-precise events, explicit account matrix, effective-dated rules and reference / regression tests | Resolve at PRD level; detailed implementation in TAD / TDD |
 
 ## 11. Recommended decision sequence
 
-1. Owner review: accept, revise or reject D1–D17. No proposal becomes a confirmed requirement until explicitly accepted.
+1. Owner review: accept, revise, reject or explicitly defer D1–D17. No proposal becomes a confirmed requirement until explicitly accepted; deferrals must state exclusions and revisit conditions.
 2. Scope lock: agree launch journeys, household / account boundary, supported calculations, exclusions and user-entered substitutes.
 3. UX definition: specify baseline creation, fork / inherit / override / undo / compare, and progressive disclosure.
 4. Calculation contract: specify stage order, ownership, tax / ACA / IRMAA feedback, output semantics and non-convergence handling.
