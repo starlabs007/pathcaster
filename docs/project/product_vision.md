@@ -36,7 +36,7 @@ Business model: the choice between open source / free and monetized models is de
 - A scenario timeline can itself be forked, repeatedly, creating a tree of related planning paths rather than a flat list of unrelated scenarios.
 - The app projects outcomes for all timelines so the user can compare the consequences of different choices and assumptions.
 
-This is more than a conventional single-plan calculator with a few side-by-side comparisons. The primary plan and its descendants form a navigable family of paths, each with a point of divergence and its own subsequent assumptions/strategy changes. Preserve this as a foundational P0 requirement for later UX, PRD, scenario-model, and architecture work. Core branch semantics are now set by **D4** and temporal precision by **D5**; detailed UX and implementation remain for PRD / TAD / TDD work.
+This is more than a conventional single-plan calculator with a few side-by-side comparisons. The primary plan and its descendants form a navigable family of paths, each with a point of divergence and its own subsequent assumptions/strategy changes. Preserve this as a foundational P0 requirement for later UX, PRD, scenario-model, and architecture work. Core branch semantics are now set by **D4** and temporal precision by **D5**; detailed UX belongs to Phase 4 (UI/UX design), and technical modeling and implementation design belong to Phase 3 (TAD/TDD).
 
 ## 2. Agreed project sequence
 
@@ -61,10 +61,20 @@ This is more than a conventional single-plan calculator with a few side-by-side 
 - Establish the product's advice/education boundary and business-model constraints. *(Advice boundary set by D15; business-model choice deferred by D16.)*
 - Produce a PRD after the decisions are sufficiently resolved.
 
-### Phase 3 — TAD/TDD
+### Phase 3 — Tech stack and architecture (TAD/TDD)
 
-- Define technical architecture and detailed design once the PRD is stable.
+- Decide the tech stack once the PRD is stable.
+- Define the technical architecture and detailed design (TAD/TDD), including the data model, before UI/UX design starts.
 - Address calculation engine, tax/rules data, scenario engine, persistence, visualization, data security, update cadence, testing, and deployment.
+
+### Phase 4 — UI/UX design in Claude Design
+
+- Design the user experience from the PRD and the Phase 3 data model.
+- Cover the P0 multi-timeline view, baseline creation, fork / compare / undo, and progressive disclosure.
+
+### Phase 5 — Handoff to Claude Code
+
+- Hand off the PRD, TAD/TDD, and UI/UX designs to Claude Code for implementation.
 
 A Markdown handoff should be produced at the end of each working session and kept current with decisions, open questions, and source links.
 
@@ -119,7 +129,7 @@ These were the November 14 hypotheses. Their status against D1–D17 is noted on
 - Model each strategy as structured data: eligibility conditions, effective date / tax year, potential upside, risks and limitations, required inputs, dependencies, and source references. *(Working convention; see the catalog design convention in the strategy index.)*
 - Use progressive disclosure: simple visual summary first, then assumptions, year-by-year cash flows, tax details, and calculation explanations. *(Open hypothesis.)*
 - Keep planning scenarios separate from the base plan; make comparisons reversible and show deltas (retirement date, taxes, cash flow, balances, healthcare costs, failure / shortfall measures). *(Adopted by D4; outcome measures defined by D12.)*
-- Treat the user-designated P0 experience as a multi-timeline, branchable path model: a primary timeline plus recursively forked scenario timelines, with year-level steps and projected outcomes for each path. Strategy application can create or modify a branch; contextual suggestions by year are a candidate companion capability. Detailed UX and technical modeling are deferred to PRD/TAD/TDD work. *(Core semantics set by D4 and D5.)*
+- Treat the user-designated P0 experience as a multi-timeline, branchable path model: a primary timeline plus recursively forked scenario timelines, with year-level steps and projected outcomes for each path. Strategy application can create or modify a branch; contextual suggestions by year are a candidate companion capability. Detailed UX is deferred to Phase 4 (UI/UX design) and technical modeling to Phase 3 (TAD/TDD). *(Core semantics set by D4 and D5.)*
 - Explain uncertainty and distinguish deterministic projections, historical backtests, and Monte Carlo simulations. *(Launch approach set by D12.)*
 - Avoid presenting a single "success score" without explaining what success means, what assumptions were used, and what the model does not include. *(Adopted by D12.)*
 - Design the product to support both conventional and early-retirement timelines without assuming everyone retires at 65 or starts withdrawals at 59½. *(Supported by D1 and D3.)*
