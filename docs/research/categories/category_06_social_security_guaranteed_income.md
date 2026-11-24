@@ -185,7 +185,7 @@ Use age, service, calendar, income, and household-event triggers. A fixed age al
 
 A strategy may have multiple triggers. For example, a person retiring at 63 may stop work immediately, claim Social Security at 67, start a pension at 65, become Medicare-eligible at 65, and elect a joint-survivor pension. The app must represent these as independent dates and decisions.
 
-## Key inputs and cross-category data
+## Key inputs and calculation scope
 
 **Person / household information**
 - Date of birth, exact age in months, sex only where a source or actuarial estimate legitimately requires it, marriage / divorce dates, current marital status, and spouse / former-spouse relationship.

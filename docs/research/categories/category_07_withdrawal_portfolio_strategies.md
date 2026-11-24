@@ -167,7 +167,7 @@ Retain the following 10 strategies in the broad catalog. This is catalog coverag
 
 These trigger types support strategy discovery along the year-stepped, forkable planning timelines. They do not prescribe detailed timeline UX or imply that every market movement should generate an alert.
 
-## Key inputs and app calculation boundaries
+## Key inputs and calculation scope
 
 **Household and spending inputs:**
 - Household members, dates of birth, filing status, retirement dates, and the selected planning horizon for each person.
@@ -191,12 +191,6 @@ These trigger types support strategy discovery along the year-stepped, forkable 
 - Transparent comparison of user-selected withdrawal orders, with Category 2 calculating tax and MAGI effects.
 - Deterministic stress testing and, in a later priority, historical / stochastic outcome distributions.
 - Portfolio allocation, cash reserve, and rebalancing scenario comparisons based on user-entered or clearly disclosed assumptions.
-
-**Defer or refer:**
-- Security selection, fund / ETF recommendations, personalized target allocations, investment manager selection, trading, and custody.
-- Tax-return preparation, individualized tax advice, complex inherited-account determinations, legal interpretation of plan documents, and detailed distribution eligibility where Category 4 or a qualified professional must confirm the facts.
-- Guaranteed return, guaranteed withdrawal rate, guaranteed lifetime income, or a claim that an investment mix eliminates market / longevity risk.
-- Any optimization that purports to identify the single best investment strategy for an individual without specialist legal and regulatory review.
 
 ## Proposed first-release prioritization
 
@@ -238,6 +232,12 @@ These priorities should be revisited after the project's overall first-release s
 - **Avoid false precision:** round outputs appropriately and explain that portfolio return / inflation forecasts are uncertain. A 90% simulation result is conditional on its model assumptions and is not a 90% guarantee for a specific person.
 
 The project already identifies specialist legal review as necessary for the investment-advice boundary. Category 7 makes that review especially important because withdrawal, asset-allocation, and rebalancing features can move from general education and scenario modeling toward personalized investment recommendations depending on the user experience, marketing, and how the calculations are presented. A disclaimer alone does not determine the regulatory status. *(Timing of the review: see D19.)*
+
+**Defer or refer:**
+- Security selection, fund / ETF recommendations, personalized target allocations, investment manager selection, trading, and custody.
+- Tax-return preparation, individualized tax advice, complex inherited-account determinations, legal interpretation of plan documents, and detailed distribution eligibility where Category 4 or a qualified professional must confirm the facts.
+- Guaranteed return, guaranteed withdrawal rate, guaranteed lifetime income, or a claim that an investment mix eliminates market / longevity risk.
+- Any optimization that purports to identify the single best investment strategy for an individual without specialist legal and regulatory review.
 
 ## Rule concepts (United States)
 

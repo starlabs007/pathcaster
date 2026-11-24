@@ -26,3 +26,21 @@ Cross-category ownership and handoffs are maintained in one place: the [ownershi
 ## Catalog design convention
 
 Each strategy should be represented as a structured, versioned record with applicable eligibility conditions, effective date / tax year, required inputs, potential effects, risks and limitations, dependencies, calculation capability, and primary references. Use cross-tags rather than duplicate strategy records. Distinguish catalog coverage from first-release calculation depth.
+
+## Category file template
+
+Each category file uses these sections, with these names and in this order. Add a section only where the category has content for it. Do not add empty sections.
+
+| # | Section | Required | Content |
+|---|---|---|---|
+| — | Header block | Yes | Status, Objective and Audience fit |
+| 1 | Category boundary — what belongs here and what does not | Yes | Scope, and what other categories own |
+| 2 | Strategy inventory | Yes | Numbered strategy table |
+| 3 | Strategy notes and modeling implications | Yes | One note for each strategy |
+| 4 | Trigger and timing classification | Yes | Trigger types that apply to the strategies |
+| 5 | Key inputs and calculation scope | Optional | Required inputs, and what the app calculates or explains |
+| 6 | Proposed first-release prioritization | Yes | Priority 1 / 2 / 3 lists (working, not committed scope) |
+| 7 | Modeling boundaries and safety controls | Optional | Safety rules for calculations, and a **Defer or refer** list |
+| 8 | Rule concepts (United States) | Optional | How the rules work, without values |
+| 9 | Parameters (United States) | Yes | `ID \| Parameter \| Value \| Year \| Source \| Change risk` |
+| 10 | Category *n* conclusions | Yes | Summary of the category |
