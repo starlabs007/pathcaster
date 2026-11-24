@@ -61,7 +61,7 @@ Retain the following 8 strategies in the broad catalog. This is catalog coverage
 
 2. **Rule of 55 and qualifying separation-from-service access**
 
-   **What it is / best fit:** A 10% additional-tax exception may apply to distributions from a qualified employer retirement plan after separation from service when the separation occurs in or after the calendar year the employee reaches age 55. Certain qualified public-safety employees and private-sector firefighters may qualify under an earlier threshold: the year they reach age 50 or complete 25 years of service under the plan, whichever is earlier. This can be useful for a person retiring from an employer in their mid-50s.
+   **What it is / best fit:** A 10% additional-tax exception may apply to distributions from a qualified employer retirement plan after separation from service when the separation meets the calendar-year age test (C4-P03). Certain qualified public-safety employees and private-sector firefighters may qualify under an earlier threshold (C4-P04). This can be useful for a person retiring from an employer in their mid-50s.
 
    **Eligibility gates:** The account must be an eligible employer plan, such as a qualifying 401(k) or 403(b); an IRA is not eligible for the age-55 separation exception. The separation date must meet the relevant calendar-year test. The distribution must be from the relevant employer plan, and the plan's own terms must permit the requested distribution. The app must not assume that every plan allows immediate lump-sum or flexible installment access.
 
@@ -85,13 +85,13 @@ Retain the following 8 strategies in the broad catalog. This is catalog coverage
 
 4. **Substantially equal periodic payments (72(t) / SEPP)**
 
-   **What it is / best fit:** Section 72(t) provides an exception to the 10% additional tax for a properly structured series of substantially equal periodic payments based on the individual's life expectancy or joint life expectancy. It may allow an early retiree to draw from an IRA before age 59½. If payments come from an employer plan, the participant generally must separate from service before payments begin.
+   **What it is / best fit:** Section 72(t) provides an exception to the additional tax (C4-P01) for a properly structured series of substantially equal periodic payments based on the individual's life expectancy or joint life expectancy. It may allow an early retiree to draw from an IRA before age 59½. If payments come from an employer plan, the participant generally must separate from service before payments begin.
 
    **Eligibility gates / methods:** Use the applicable rules for the start date and account type. IRS Notice 2022-6 describes three accepted calculation methods: required minimum distribution (RMD), fixed amortization, and fixed annuitization. The inputs include the account balance and valuation date, age / life-expectancy table, designated beneficiary where relevant, interest rate where applicable, selected method, first payment date, and plan / custodian distribution mechanics. Separate SEPPs must be maintained as separate arrangements for their respective accounts.
 
    **Potential benefit:** SEPP can unlock tax-deferred assets for a person who is too young for the age-55 exception and lacks enough taxable or Roth basis assets to cover the entire bridge.
 
-   **Trade-offs / common mistakes:** It is a high-consequence commitment, not an ordinary flexible withdrawal plan. Once established, the account generally cannot receive additions or distributions outside the SEPP. Payments must continue without a disqualifying modification until the later of five years after the first payment or the date the taxpayer reaches age 59½. An impermissible modification can trigger the 10% additional tax that would have applied to prior distributions plus interest. The annual amount may be poorly matched to changing spending needs, and the account can be depleted earlier than desired. Distributions generally remain taxable income. IRS guidance describes the three methods and the later-of-five-years-or-age-59½ rule. Sources: https://www.irs.gov/retirement-plans/substantially-equal-periodic-payments and https://www.irs.gov/publications/p575.
+   **Trade-offs / common mistakes:** It is a high-consequence commitment, not an ordinary flexible withdrawal plan. Once established, the account generally cannot receive additions or distributions outside the SEPP. Payments must continue without a disqualifying modification until the minimum duration ends (C4-P05). An impermissible modification can trigger the 10% additional tax that would have applied to prior distributions plus interest. The annual amount may be poorly matched to changing spending needs, and the account can be depleted earlier than desired. Distributions generally remain taxable income. IRS guidance describes the three methods and the minimum-duration rule. Sources: https://www.irs.gov/retirement-plans/substantially-equal-periodic-payments and https://www.irs.gov/publications/p575.
 
    **App scope:** Include in the broad catalog and consider a guided estimator in a later release. The app must label the result as an estimate, expose the selected method and assumptions, and provide a prominent checklist for tax-professional / plan-administrator review before execution. Do not let a user casually change the annual amount or add other withdrawals to the same SEPP account in a scenario without showing that the modeled change may invalidate the exception. A complete tax opinion or execution workflow is out of scope.
 
@@ -109,9 +109,9 @@ Retain the following 8 strategies in the broad catalog. This is catalog coverage
 
 6. **Roth conversion ladder for early access**
 
-   **What it is / best fit:** A user converts selected amounts from pre-tax retirement accounts to a Roth IRA over successive years. Each conversion has a separate five-tax-year period relevant to the 10% additional tax on a later distribution of the taxable portion. The period begins on the first day of the tax year in which that conversion occurs. After the applicable five-year period has run, the amount attributable to that taxable conversion can generally be withdrawn without the 10% additional tax even if the person is still under age 59½, assuming no other disqualifying facts.
+   **What it is / best fit:** A user converts selected amounts from pre-tax retirement accounts to a Roth IRA over successive years. Each conversion has a separate early-distribution period (C4-P06) relevant to the additional tax on a later distribution of the taxable portion. After the applicable five-year period has run, the amount attributable to that taxable conversion can generally be withdrawn without the 10% additional tax even if the person is still under age 59½, assuming no other disqualifying facts.
 
-   **Eligibility gates / inputs:** Track each conversion separately: tax year, gross amount, taxable / nontaxable portion, destination Roth IRA, and associated distribution history. Also track ordinary Roth IRA ordering rules and the separate five-year period used to determine whether a Roth distribution is a qualified distribution. A conversion ladder generally requires an initial funding source for the first five years, such as taxable assets, regular Roth contribution basis, eligible governmental 457(b) assets, or another applicable access route.
+   **Eligibility gates / inputs:** Track each conversion separately: tax year, gross amount, taxable / nontaxable portion, destination Roth IRA, and associated distribution history. Also track ordinary Roth IRA ordering rules and the separate period used to determine whether a Roth distribution is a qualified distribution (C4-P07). A conversion ladder generally requires an initial funding source for the first five years, such as taxable assets, regular Roth contribution basis, eligible governmental 457(b) assets, or another applicable access route.
 
    **Potential benefit:** It can provide a predictable, staged route to access tax-deferred assets in a long early-retirement horizon without locking one account into a SEPP schedule.
 
@@ -145,9 +145,9 @@ Retain the following 8 strategies in the broad catalog. This is catalog coverage
 
 ## Trigger and timing classification
 
-- **Age-triggered:** age 55 in the applicable separation year for the general Rule-of-55 exception; earlier age / service combinations for certain public-safety employees and private-sector firefighters; age 59½ for the ordinary end of the 10% additional-tax period on most qualified-plan / IRA distributions.
+- **Age-triggered:** the separation-year age for the general Rule-of-55 exception (C4-P03); earlier age / service combinations for certain public-safety employees and private-sector firefighters (C4-P04); the ordinary end of the additional-tax period (C4-P02) on most qualified-plan / IRA distributions.
 - **Employment-event-triggered:** separation from service, severance, retirement, or another plan-defined distributable event for Rule of 55, governmental 457(b), and employer-plan SEPP access.
-- **Conversion-date-triggered:** each Roth conversion starts its own five-tax-year early-distribution period on January 1 of the conversion tax year; the separate qualified-distribution five-year clock begins with the first tax year for which a contribution was made to a Roth IRA for the owner.
+- **Conversion-date-triggered:** each Roth conversion starts its own early-distribution period (C4-P06); the separate qualified-distribution clock (C4-P07) runs from the owner's first Roth IRA contribution year.
 - **Account / plan-triggered:** governmental versus tax-exempt 457(b), IRA versus employer plan, rollover-origin amounts, plan distribution terms, and account source history.
 - **Expense / life-event-triggered:** qualifying medical expenses, unemployment-related IRA health-insurance premiums, disability, terminal illness, higher education, first home, birth / adoption, domestic abuse, disaster, and emergency expenses.
 - **Continuous / annual:** bridge sufficiency, available taxable assets, spending needs, realized gains, and the amount of accessible assets remaining before the next milestone.
@@ -217,21 +217,44 @@ These are proposed product priorities, not final engineering estimates. Category
 
 The app should label facts by provenance: user-entered, employer / plan-confirmed, government-rule data, or app estimate. A “potentially eligible” result is not the same as a confirmed plan distribution right or a tax professional's determination.
 
-## Rule and source examples (United States)
+## Rule concepts (United States)
 
 | Topic | Verified planning implication | Category ownership |
 |---|---|---|
-| General early-distribution tax | The 10% additional tax generally applies to the taxable portion of many qualified-plan / IRA distributions before age 59½, unless an exception applies; regular income tax may still apply | Category 4 identifies access / penalty treatment; Category 2 estimates income tax |
-| Rule of 55 | A qualified-plan distribution after separation may qualify when separation occurs in or after the year the participant reaches age 55; the exception does not apply to IRAs | Category 4 |
-| Public-safety / firefighter separation rules | Certain qualified public-safety employees and private-sector firefighters can use an earlier age-50 or 25-years-of-service threshold, whichever is earlier, subject to statutory definitions and separation timing | Category 4 |
-| Governmental 457(b) | Distributions from an eligible state / local governmental 457 plan generally are not subject to the 10% additional tax; amounts attributable to transfers / rollovers from qualified plans are treated differently | Category 4 |
+| General early-distribution tax | The additional tax (C4-P01) generally applies to the taxable portion of many qualified-plan / IRA distributions before the age in C4-P02, unless an exception applies; regular income tax may still apply | Category 4 identifies access / penalty treatment; Category 2 estimates income tax |
+| Rule of 55 | A qualified-plan distribution after separation may qualify when separation meets the age test (C4-P03); the exception does not apply to IRAs | Category 4 |
+| Public-safety / firefighter separation rules | Certain qualified public-safety employees and private-sector firefighters can use an earlier age or years-of-service threshold (C4-P04), subject to statutory definitions and separation timing | Category 4 |
+| Governmental 457(b) | Distributions from an eligible state / local governmental 457 plan generally are not subject to the additional tax (C4-P01); amounts attributable to transfers / rollovers from qualified plans are treated differently | Category 4 |
 | Non-governmental 457(b) | Tax-exempt employer 457(b) plans differ materially from governmental plans in eligibility, taxation, rollover options, and plan funding; do not apply governmental-plan access assumptions to them | Category 4 |
-| SEPP / 72(t) | IRS guidance recognizes RMD, fixed-amortization, and fixed-annuitization methods; the required series generally cannot be modified before the later of five years or age 59½ without potential recapture | Category 4 |
-| Roth IRA ordering | Regular contributions come out first, then conversion / rollover contributions (taxable portion first, first-in first-out), then earnings; each conversion has its own five-year early-distribution period | Category 4 tracks access; Category 2 models conversion tax |
+| SEPP / 72(t) | IRS guidance recognizes RMD, fixed-amortization, and fixed-annuitization methods; the required series generally cannot be modified before the minimum duration ends (C4-P05) without potential recapture | Category 4 |
+| Roth IRA ordering | Regular contributions come out first, then conversion / rollover contributions (taxable portion first, first-in first-out), then earnings; each conversion has its own early-distribution period (C4-P06) | Category 4 tracks access; Category 2 models conversion tax |
 | ACA premium tax credits | Marketplace savings use household MAGI, so taxable distributions and Roth conversions can affect coverage economics; Category 5 owns the subsidy calculation | Category 5 calculates; Category 2 supplies MAGI; Category 4 supplies modeled distribution / conversion events |
 | Taxable-account bridge | Sale proceeds require adjusted-basis and holding-period information to estimate taxable gain; gross proceeds should not be treated as fully taxable income | Category 2 calculates; Category 4 uses the net bridge resource |
 
 Sources establish these as federal planning rules; plan-specific provisions, detailed statutory definitions, tax-year amendments, and state taxation still require verification before product output. The IRS currently published sources used here include 2025 editions of Publications 575, 590-B, and 550 and the 2025 Instructions for Form 5329; verify the applicable edition and current law again before launch and for each tax year.
+
+## Parameters (United States)
+
+Values as checked November 14, 2026. They are snapshots: reverify each value against its source before product use. Parameter IDs are permanent; other documents refer to them.
+
+**Change risk:** *Annual* = indexed or reset each year. *Sunset YYYY* = ends by law after that year. *Pending* = legislation or a proposed rule may change it. *Stable* = set by law, not indexed.
+
+| ID | Parameter | Value | Year | Source | Change risk |
+|---|---|---|---|---|---|
+| C4-P01 | Additional tax on early distributions | 10% of the taxable portion, unless an exception applies; regular income tax may still apply | 2026 | [IRS Topic 558](https://www.irs.gov/taxtopics/tc558); [IRS Topic 557](https://www.irs.gov/taxtopics/tc557) | Stable |
+| C4-P02 | Age at which the additional tax generally stops applying | 59½ | 2026 | [IRS Topic 558](https://www.irs.gov/taxtopics/tc558); [IRS Topic 557](https://www.irs.gov/taxtopics/tc557) | Stable |
+| C4-P03 | Separation-from-service exception (Rule of 55) age | Separation in or after the calendar year the employee reaches 55; qualified employer plans only, not IRAs | 2026 | [IRS Topic 558](https://www.irs.gov/taxtopics/tc558); [IRS Pub 575](https://www.irs.gov/publications/p575) | Stable |
+| C4-P04 | Public-safety / firefighter separation threshold | Year of reaching age 50 or completing 25 years of service under the plan, whichever is earlier | 2026 | [IRS Pub 575](https://www.irs.gov/publications/p575); [IRS Form 5329 instructions](https://www.irs.gov/instructions/i5329) | Stable |
+| C4-P05 | SEPP / 72(t) minimum duration | Later of 5 years after the first payment or reaching age 59½ | 2026 | [IRS SEPP FAQs](https://www.irs.gov/retirement-plans/substantially-equal-periodic-payments); [IRS Pub 575](https://www.irs.gov/publications/p575) | Stable |
+| C4-P06 | Roth conversion early-distribution period | 5 tax years per conversion, starting January 1 of the conversion tax year | 2026 | [IRS Pub 590-B](https://www.irs.gov/publications/p590b) | Stable |
+| C4-P07 | Roth IRA qualified-distribution period | 5 tax years, starting with the first tax year for which any Roth IRA contribution was made for the owner | 2026 | [IRS Pub 590-B](https://www.irs.gov/publications/p590b) | Stable |
+
+### Concept notes for these parameters
+
+- Rule names that contain numbers ("Rule of 55", "72(t)", "the 10% additional tax", "before age 59½") stay in the prose as names. The values are C4-P01 to C4-P03.
+- The conversion period (C4-P06) and the qualified-distribution period (C4-P07) are separate clocks. Track them separately.
+- A disqualifying SEPP modification before C4-P05 ends can trigger recapture of the additional tax on earlier distributions, plus interest.
+- Distributions from an eligible governmental 457(b) plan generally are not subject to C4-P01. Amounts rolled in from qualified plans are treated differently.
 
 **Sources consulted for Category 4 (checked November 14, 2026):**
 

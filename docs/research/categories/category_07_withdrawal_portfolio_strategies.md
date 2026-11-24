@@ -239,20 +239,43 @@ These priorities should be revisited after the project's overall first-release s
 
 The project already identifies specialist legal review as necessary for the investment-advice boundary. Category 7 makes that review especially important because withdrawal, asset-allocation, and rebalancing features can move from general education and scenario modeling toward personalized investment recommendations depending on the user experience, marketing, and how the calculations are presented. A disclaimer alone does not determine the regulatory status.
 
-## Rule and source examples (United States)
+## Rule concepts (United States)
 
-The following are selected rule and research examples checked November 20, 2026. They demonstrate why withdrawal strategies must be assumption-driven and why statutory distribution rules should be separated from portfolio sustainability analysis. They are not a complete calculation specification.
+The following rule and research concepts demonstrate why withdrawal strategies must be assumption-driven and why statutory distribution rules should be separated from portfolio sustainability analysis. They are not a complete calculation specification. Values are in the Parameters table below.
 
 | Topic | Verified planning implication | Category ownership / modeling note |
 |---|---|---|
-| Required minimum distribution starting age | Applicable age is 73 for birth years 1951–1958; IRS proposed regulations address the statutory overlap for people born in 1959 and specify age 73 for that cohort; age 75 applies to people born on or after January 1, 1960 | Category 7 calculates required distributions where supported. Preserve birth date and effective rule version; required beginning dates also depend on account / plan type, retirement status, and applicable exceptions |
-| RMD calculation basis | The owner's RMD is generally based on the prior December 31 account balance divided by the applicable distribution period from the IRS table; a different table can apply when the sole beneficiary is a spouse at least 10 years younger | Category 7 owns the gross distribution requirement; Category 2 owns taxable-income treatment. Do not treat an RMD as a spending recommendation |
+| Required minimum distribution starting age | The applicable age depends on birth year (C7-P01); IRS proposed regulations address the statutory overlap for the 1959 birth cohort | Category 7 calculates required distributions where supported. Preserve birth date and effective rule version; required beginning dates also depend on account / plan type, retirement status, and applicable exceptions |
+| RMD calculation basis | The owner's RMD is generally based on the prior December 31 account balance divided by the applicable distribution period from the IRS table; a different table can apply for a much younger sole spouse beneficiary (C7-P02) | Category 7 owns the gross distribution requirement; Category 2 owns taxable-income treatment. Do not treat an RMD as a spending recommendation |
 | Roth owner lifetime RMDs | Roth IRAs and designated Roth accounts in employer plans generally do not require lifetime RMDs for the original account owner; beneficiary distribution rules still apply | Category 7 must distinguish account type and owner / beneficiary status |
-| 2026 initial withdrawal-rate benchmark | Morningstar's 2026 retirement-income update reports a 3.9% starting rate for its base case: a new retiree seeking inflation-adjusted spending over a 30-year horizon and a 90% modeled probability of having assets remaining at the end of the period | Research benchmark only, not an IRS rule, guarantee, or FIRE default. The study's assumptions and definition of success must be displayed |
-| Flexible withdrawal-rate research | Morningstar's 2025 annual study, used in its 2026 update, reports that selected flexible methods can support materially higher starting withdrawals (up to about 5.7% in its tested configurations) when spending can change with portfolio conditions | Do not compare a flexible starting percentage with a fixed-real percentage as though both provide the same year-by-year spending stability |
-| Dynamic spending example | Vanguard's 2026 research illustrates one hypothetical dynamic-spending policy with annual increases capped at 5% and decreases capped at 2.5% | This is a study illustration, not a recommended or default guardrail. The app should expose user-controlled rules |
-| Cash spending fund example | Vanguard's 2026 retirement-income research describes roughly 12 months of planned portfolio withdrawals as a balanced spending-fund example and illustrates the potential wealth drag from holding a larger cash reserve | Educational reference only; reserve size, cash yield, and opportunity cost depend on household circumstances and market conditions |
+| Initial withdrawal-rate benchmark | Morningstar's annual retirement-income update reports a base-case starting rate (C7-P03) for a stated horizon and modeled probability of having assets remaining | Research benchmark only, not an IRS rule, guarantee, or FIRE default. The study's assumptions and definition of success must be displayed |
+| Flexible withdrawal-rate research | Morningstar's 2025 annual study, used in its 2026 update, reports that selected flexible methods can support materially higher starting withdrawals (C7-P04) when spending can change with portfolio conditions | Do not compare a flexible starting percentage with a fixed-real percentage as though both provide the same year-by-year spending stability |
+| Dynamic spending example | Vanguard's 2026 research illustrates one hypothetical dynamic-spending policy with capped annual increases and decreases (C7-P05) | This is a study illustration, not a recommended or default guardrail. The app should expose user-controlled rules |
+| Cash spending fund example | Vanguard's 2026 retirement-income research describes a balanced spending-fund example (C7-P06) and illustrates the potential wealth drag from holding a larger cash reserve | Educational reference only; reserve size, cash yield, and opportunity cost depend on household circumstances and market conditions |
 | Asset allocation and rebalancing | SEC investor education explains diversification across and within asset classes and rebalancing toward a target allocation, while noting that rebalancing may create transaction fees or tax consequences | Category 7 supports broad, user-entered allocation and rebalancing scenarios; Category 2 calculates tax effects |
+
+## Parameters (United States)
+
+Values as checked November 20, 2026. They are snapshots: reverify each value against its source before product use. Parameter IDs are permanent; other documents refer to them.
+
+**Change risk:** *Annual* = indexed or reset each year. *Sunset YYYY* = ends by law after that year. *Pending* = legislation or a proposed rule may change it. *Stable* = set by law, not indexed.
+
+| ID | Parameter | Value | Year | Source | Change risk |
+|---|---|---|---|---|---|
+| C7-P01 | RMD applicable age | 73 for birth years 1951–1959 (1959 per IRS proposed regulations); 75 for people born on or after January 1, 1960 | 2026 | [IRS RMD topics](https://www.irs.gov/retirement-plans/plan-participant-employee/retirement-topics-required-minimum-distributions-rmds); [IRS IRB 2024-33](https://www.irs.gov/irb/2024-33_IRB) | Pending |
+| C7-P02 | Spouse-beneficiary table condition | A different distribution table can apply when the sole beneficiary is a spouse more than 10 years younger | 2026 | [IRS Pub 590-B](https://www.irs.gov/publications/p590b) | Stable |
+| C7-P03 | Research benchmark: base-case starting withdrawal rate | 3.9% (Morningstar; inflation-adjusted spending, 30-year horizon, 90% modeled probability of assets remaining) | 2026 | [Morningstar safe withdrawal rate 2026](https://www.morningstar.com/retirement/whats-safe-retirement-withdrawal-rate-2026); [Morningstar state of retirement income 2026](https://www.morningstar.com/business/insights/research/the-state-of-retirement-income) | Annual |
+| C7-P04 | Research benchmark: flexible-method starting withdrawal rates | Up to about 5.7% in Morningstar's tested configurations (2025 study used in its 2026 update) | 2026 | [Morningstar boosting starting withdrawal rates](https://www.morningstar.com/retirement/best-strategies-boosting-starting-withdrawal-rates-retirement); [Morningstar state of retirement income 2026](https://www.morningstar.com/business/insights/research/the-state-of-retirement-income) | Annual |
+| C7-P05 | Research illustration: dynamic-spending caps | Annual increases capped at 5% and decreases capped at 2.5% (Vanguard hypothetical policy) | 2026 | [Vanguard principles for retirement income 2026](https://corporate.vanguard.com/content/dam/corp/research/pdf/vanguard_principles_retirement_income.pdf) | Annual |
+| C7-P06 | Research illustration: cash spending fund | About 12 months of planned portfolio withdrawals (Vanguard example) | 2026 | [Vanguard principles for retirement income 2026](https://corporate.vanguard.com/content/dam/corp/research/pdf/vanguard_principles_retirement_income.pdf) | Annual |
+
+### Concept notes for these parameters
+
+- *Annual* for C7-P03 to C7-P06 means the research is republished each year, not that the law changes.
+- C7-P03 to C7-P06 are research benchmarks and illustrations. They are not IRS rules, guarantees, recommended defaults or FIRE defaults. Show each study's assumptions and its definition of success.
+- Do not compare a flexible starting rate (C7-P04) with a fixed-real rate (C7-P03) as though both give the same year-by-year spending stability.
+- "The 4% rule" stays in the prose as the name of a historical rule of thumb.
+- The applicable age (C7-P01) depends on birth date and the rule version in effect. Required beginning dates also depend on account / plan type, retirement status and exceptions.
 
 **Sources consulted for Category 7 (checked November 20, 2026):**
 

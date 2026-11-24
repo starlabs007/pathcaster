@@ -105,7 +105,7 @@ The app's strategy layer should distinguish the rule trigger from the user's age
 
 These are examples, not a complete eligibility specification. The app will need to account for birth date, tax year, filing status, plan rules, account type, employment/separation status, household income, state, and other facts.
 
-**Sources for these examples (checked November 14, 2026):** the 2026 / 2027 catch-up amounts come from IRS Notices 2025-67 and 2026-66, listed in [Category 1](../research/categories/category_01_accumulation.md#rule-and-source-examples-united-states).
+**Sources for these examples (checked November 14, 2026):** the 2026 / 2027 catch-up amounts come from IRS Notices 2025-67 and 2026-66, listed in [Category 1](../research/categories/category_01_accumulation.md#parameters-united-states).
 
 - IRS, significant ages for retirement plan participants: https://www.irs.gov/retirement-plans/retirement-topics-significant-ages-for-retirement-plan-participants
 - IRS, required minimum distribution FAQs: https://www.irs.gov/retirement-plans/retirement-plan-and-ira-required-minimum-distributions-faqs
