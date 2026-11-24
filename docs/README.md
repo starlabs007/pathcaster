@@ -8,7 +8,7 @@ This repository contains the working product definition, U.S. retirement-domain 
 2. [`project/product_vision.md`](project/product_vision.md) — product vision, P0 UX, project sequence, and initial product hypotheses.
 3. [`research/strategy_catalog_index.md`](research/strategy_catalog_index.md) — eight-category taxonomy and detailed category navigation.
 4. [`planning/cross_category_synthesis.md`](planning/cross_category_synthesis.md) — cross-category integration reference: category ownership, data dependencies, candidate release scope and release sequence.
-5. [`planning/decisions_and_hypotheses.md`](planning/decisions_and_hypotheses.md) — canonical text of accepted and deferred decisions (D1–D17), plus remaining hypotheses.
+5. [`planning/decisions_and_hypotheses.md`](planning/decisions_and_hypotheses.md) — canonical text of all accepted and deferred decisions, plus remaining hypotheses.
 6. [`planning/open_questions.md`](planning/open_questions.md) — unresolved product and integration questions.
 7. [`project/personas_and_market_observations.md`](project/personas_and_market_observations.md), [`research/competitor_landscape.md`](research/competitor_landscape.md) and [`research/regulatory_considerations.md`](research/regulatory_considerations.md) — validation and boundary context.
 

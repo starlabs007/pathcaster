@@ -52,7 +52,7 @@ This is more than a conventional single-plan calculator with a few side-by-side 
 
 ### Phase 2 — App refinement and PRD
 
-**Status (November 23, 2026):** in progress. The Phase 2 product decisions are recorded as D1–D17; the PRD itself is not yet drafted.
+**Status (November 23, 2026):** in progress. The Phase 2 product decisions are recorded in the [decision log](../planning/decisions_and_hypotheses.md); the PRD itself is not yet drafted.
 
 - Refine the product owner's existing product ideas.
 - Define personas, user journeys, scope, features, and non-functional requirements. *(Cohorts set by D1 and journeys by D2; detailed scope and requirements still open.)*
