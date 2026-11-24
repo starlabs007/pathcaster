@@ -1,9 +1,11 @@
 # Implementation priorities — consolidated working baseline
 
+> **Archived November 24, 2026** (findings #15 and #26). §2 (sequencing) and §4 (interpretation rules) now live in [cross-category synthesis §5.4 and §5.5](../planning/cross_category_synthesis.md#54-cross-category-release-sequencing). §1 is replaced by [synthesis §5.2](../planning/cross_category_synthesis.md#52-candidate-first-release-capability-boundary). The release gates in §3 are closed by decisions D1–D19. This file is history only. Do not update it.
+
 **Last consolidated:** November 21, 2026  
 **Status:** Provisional product recommendations; not approved release commitments, engineering estimates, or sprint sequencing.
 
-This register consolidates the eight category-level priority discussions. Use [cross-category synthesis](cross_category_synthesis.md) as the source for shared dependencies, calculation ownership, candidate vertical slice, and PRD readiness. Detailed capability definitions remain in the category documents.
+This register consolidates the eight category-level priority discussions. Use [cross-category synthesis](../planning/cross_category_synthesis.md) as the source for shared dependencies, calculation ownership, candidate vertical slice, and PRD readiness. Detailed capability definitions remain in the category documents.
 
 ## 1. Category priority references
 
@@ -51,4 +53,4 @@ The candidate initial release should not be treated as implementation-ready unti
 - A shared value has one calculation owner. Other categories consume it through a documented handoff rather than re-implementing the formula.
 - Revisit this register after PRD decisions and validation. Add estimates and engineering sequencing only during the appropriate planning phase.
 
-See [cross-category synthesis and PRD-readiness review](cross_category_synthesis.md) for the rationale and detailed integration rules.
+See [cross-category synthesis and PRD-readiness review](../planning/cross_category_synthesis.md) for the rationale and detailed integration rules.
