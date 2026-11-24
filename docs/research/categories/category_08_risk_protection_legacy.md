@@ -182,12 +182,14 @@ Retain the following 10 strategies in the broad catalog. This is catalog coverag
 
 ## Trigger and timing classification
 
-- **Continuous / periodic review:** longevity horizon, policy coverage, beneficiary forms, ownership, estate documents, emergency contacts, and fiduciary roles should be reviewed periodically and after material changes.
-- **Age- and life-stage-triggered:** approaching retirement, loss of earned income, dependents becoming independent, Medicare age, or a change in a person's ability to manage finances can change protection needs.
-- **Care-need-triggered:** a change in ability to perform daily activities, cognitive capacity, caregiver availability, or care setting can create a new care and funding scenario. The app should not diagnose a condition or determine insurance claim eligibility.
-- **Household-event-triggered:** marriage, divorce, birth / adoption, death, remarriage, disability, relocation, inheritance, business sale, or a major asset purchase can change beneficiaries, property rights, coverage, and estate documents.
-- **Market / asset-triggered:** a significant change in asset value, debt, home equity, policy cash value, or business value may change a protection or legacy gap.
-- **Legal / contract-triggered:** a change in federal or state law, insurance contract terms, retirement-plan documents, or beneficiary rules may require a review. Rules must be effective-dated and associated with a jurisdiction.
+Base trigger types are defined once in the [strategy catalog index](../strategy_catalog_index.md#trigger-types). Each label below shows its base type in brackets.
+
+- **Continuous / periodic review:** [Continuous] longevity horizon, policy coverage, beneficiary forms, ownership, estate documents, emergency contacts, and fiduciary roles should be reviewed periodically and after material changes.
+- **Age- and life-stage-triggered:** [Age] approaching retirement, loss of earned income, dependents becoming independent, Medicare age, or a change in a person's ability to manage finances can change protection needs.
+- **Care-need-triggered:** [Event] a change in ability to perform daily activities, cognitive capacity, caregiver availability, or care setting can create a new care and funding scenario. The app should not diagnose a condition or determine insurance claim eligibility.
+- **Household-event-triggered:** [Event] marriage, divorce, birth / adoption, death, remarriage, disability, relocation, inheritance, business sale, or a major asset purchase can change beneficiaries, property rights, coverage, and estate documents.
+- **Market / asset-triggered:** [Condition / threshold] a significant change in asset value, debt, home equity, policy cash value, or business value may change a protection or legacy gap.
+- **Legal / contract-triggered:** [Condition / threshold] a change in federal or state law, insurance contract terms, retirement-plan documents, or beneficiary rules may require a review. Rules must be effective-dated and associated with a jurisdiction.
 
 These triggers support contextual strategy discovery on the year-stepped planning timelines. They do not imply that every event can be predicted or that an automated recommendation is appropriate.
 

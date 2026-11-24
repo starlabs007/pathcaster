@@ -70,12 +70,14 @@ Retain the following 7 strategies in the broad catalog. This is catalog coverage
 
 ## Trigger and timing classification
 
-- **Continuous / scenario-driven:** retirement-date selection, part-time work, consulting income, spending changes, housing costs, debt, and household work sequencing.
-- **Age-triggered:** age-related retirement-plan or public-benefit milestones; detailed rules belong to Categories 4, 5, and 6.
-- **Service-triggered:** vesting cliffs, service anniversaries, pension service-credit milestones, benefit eligibility, and employer award schedules.
-- **Calendar / plan-year-triggered:** annual bonus dates, equity vesting dates, plan-year contribution / true-up provisions, vacation accrual or payout dates, and benefit election windows.
-- **Event-triggered:** layoff, voluntary buyout, business sale / closure, caregiving change, disability, spouse retirement, relocation, or return to employment.
-- **Household-triggered:** one spouse's retirement or job change changes the other's income, insurance options, tax picture, or timing choices.
+Base trigger types are defined once in the [strategy catalog index](../strategy_catalog_index.md#trigger-types). Each label below shows its base type in brackets.
+
+- **Continuous / scenario-driven:** [Continuous] retirement-date selection, part-time work, consulting income, spending changes, housing costs, debt, and household work sequencing.
+- **Age-triggered:** [Age] age-related retirement-plan or public-benefit milestones; detailed rules belong to Categories 4, 5, and 6.
+- **Service-triggered:** [Condition / threshold] vesting cliffs, service anniversaries, pension service-credit milestones, benefit eligibility, and employer award schedules.
+- **Calendar / plan-year-triggered:** [Date / window] annual bonus dates, equity vesting dates, plan-year contribution / true-up provisions, vacation accrual or payout dates, and benefit election windows.
+- **Event-triggered:** [Event] layoff, voluntary buyout, business sale / closure, caregiving change, disability, spouse retirement, relocation, or return to employment.
+- **Household-triggered:** [Event] one spouse's retirement or job change changes the other's income, insurance options, tax picture, or timing choices.
 
 A strategy may have several trigger types. For example, a retirement date can be continuous as a scenario input but also constrained by a pension service milestone or an employer's annual equity vesting date.
 

@@ -145,12 +145,14 @@ Retain the following 8 strategies in the broad catalog. This is catalog coverage
 
 ## Trigger and timing classification
 
-- **Age-triggered:** the separation-year age for the general Rule-of-55 exception (C4-P03); earlier age / service combinations for certain public-safety employees and private-sector firefighters (C4-P04); the ordinary end of the additional-tax period (C4-P02) on most qualified-plan / IRA distributions.
-- **Employment-event-triggered:** separation from service, severance, retirement, or another plan-defined distributable event for Rule of 55, governmental 457(b), and employer-plan SEPP access.
-- **Conversion-date-triggered:** each Roth conversion starts its own early-distribution period (C4-P06); the separate qualified-distribution clock (C4-P07) runs from the owner's first Roth IRA contribution year.
-- **Account / plan-triggered:** governmental versus tax-exempt 457(b), IRA versus employer plan, rollover-origin amounts, plan distribution terms, and account source history.
-- **Expense / life-event-triggered:** qualifying medical expenses, unemployment-related IRA health-insurance premiums, disability, terminal illness, higher education, first home, birth / adoption, domestic abuse, disaster, and emergency expenses.
-- **Continuous / annual:** bridge sufficiency, available taxable assets, spending needs, realized gains, and the amount of accessible assets remaining before the next milestone.
+Base trigger types are defined once in the [strategy catalog index](../strategy_catalog_index.md#trigger-types). Each label below shows its base type in brackets.
+
+- **Age-triggered:** [Age] the separation-year age for the general Rule-of-55 exception (C4-P03); earlier age / service combinations for certain public-safety employees and private-sector firefighters (C4-P04); the ordinary end of the additional-tax period (C4-P02) on most qualified-plan / IRA distributions.
+- **Employment-event-triggered:** [Event] separation from service, severance, retirement, or another plan-defined distributable event for Rule of 55, governmental 457(b), and employer-plan SEPP access.
+- **Conversion-date-triggered:** [Date / window] each Roth conversion starts its own early-distribution period (C4-P06); the separate qualified-distribution clock (C4-P07) runs from the owner's first Roth IRA contribution year.
+- **Account / plan-triggered:** [Condition / threshold] governmental versus tax-exempt 457(b), IRA versus employer plan, rollover-origin amounts, plan distribution terms, and account source history.
+- **Expense / life-event-triggered:** [Event] qualifying medical expenses, unemployment-related IRA health-insurance premiums, disability, terminal illness, higher education, first home, birth / adoption, domestic abuse, disaster, and emergency expenses.
+- **Continuous / annual:** [Continuous] bridge sufficiency, available taxable assets, spending needs, realized gains, and the amount of accessible assets remaining before the next milestone.
 
 A given user may have several access routes at once. The strategy engine should show which account / tranche is available, the reason, the earliest date, the tax treatment, and the conditions that could invalidate the result. Do not treat age 59½ as the only relevant access milestone.
 

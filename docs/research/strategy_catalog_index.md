@@ -27,6 +27,18 @@ Cross-category ownership and handoffs are maintained in one place: the [ownershi
 
 Each strategy should be represented as a structured, versioned record with applicable eligibility conditions, effective date / tax year, required inputs, potential effects, risks and limitations, dependencies, calculation capability, and primary references. Use cross-tags rather than duplicate strategy records. Distinguish catalog coverage from first-release calculation depth.
 
+## Trigger types
+
+Each category's "Trigger and timing classification" section uses its own detailed labels. Each label maps to one or more of these base types. A strategy may have more than one trigger type. The types support strategy discovery along the user's year-stepped planning paths; they do not prescribe the detailed timeline UI or implementation.
+
+| Base type | Meaning | Examples |
+|---|---|---|
+| Continuous | Can be adjusted or evaluated across many years, or is a scenario input | Contribution rate, withdrawal rate, planning horizon |
+| Age | Becomes available or changes at an age or for a birth cohort | Catch-up contributions, Medicare eligibility, RMD start |
+| Condition / threshold | Depends on income, tax, filing status, account, plan, service, market or legal facts, or on crossing a threshold | IRMAA and ACA income thresholds, plan vesting rules, portfolio decline |
+| Event | Becomes relevant after a work, life, household, coverage or care event | Leaving employment, marriage or death, loss of coverage, care need |
+| Date / window | Tied to a calendar date, plan year, tax year or a time-limited window | Medicare enrollment periods, Roth conversion five-year clocks, plan-year deadlines |
+
 ## Category file template
 
 Each category file uses these sections, with these names and in this order. Add a section only where the category has content for it. Do not add empty sections.
@@ -37,7 +49,7 @@ Each category file uses these sections, with these names and in this order. Add 
 | 1 | Category boundary — what belongs here and what does not | Yes | Scope, and what other categories own |
 | 2 | Strategy inventory | Yes | Numbered strategy table |
 | 3 | Strategy notes and modeling implications | Yes | One note for each strategy |
-| 4 | Trigger and timing classification | Yes | Trigger types that apply to the strategies |
+| 4 | Trigger and timing classification | Yes | Category trigger labels, each with its base type (see [Trigger types](#trigger-types)) |
 | 5 | Key inputs and calculation scope | Optional | Required inputs, and what the app calculates or explains |
 | 6 | Proposed first-release prioritization | Yes | Priority 1 / 2 / 3 lists (working, not committed scope) |
 | 7 | Modeling boundaries and safety controls | Optional | Safety rules for calculations, and a **Defer or refer** list |

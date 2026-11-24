@@ -69,14 +69,14 @@ Retain the following 12 strategies in the broad catalog. This is catalog coverag
 
 ## Trigger and timing classification
 
-Use more than age-only triggers when surfacing strategies. A useful cross-catalog classification is:
+Use more than age-only triggers when surfacing strategies. Base trigger types are defined once in the [strategy catalog index](../strategy_catalog_index.md#trigger-types). Each label below shows its base type in brackets. Category 1 uses:
 
-- **Continuous:** can be adjusted or evaluated across many years (e.g., contribution rate, taxable savings, fees).
-- **Age-triggered:** becomes available or changes at a relevant age (e.g., catch-up contributions).
-- **Condition-triggered:** depends on income, filing status, account type, health-plan coverage, employer plan provisions, or employment status.
-- **Event-triggered:** becomes relevant after a life or work event (e.g., changing employers, leaving employment, becoming self-employed, or enrolling in a qualifying health plan).
+- **Continuous:** [Continuous] can be adjusted or evaluated across many years (e.g., contribution rate, taxable savings, fees).
+- **Age-triggered:** [Age] becomes available or changes at a relevant age (e.g., catch-up contributions).
+- **Condition-triggered:** [Condition / threshold] depends on income, filing status, account type, health-plan coverage, employer plan provisions, or employment status.
+- **Event-triggered:** [Event] becomes relevant after a life or work event (e.g., changing employers, leaving employment, becoming self-employed, or enrolling in a qualifying health plan).
 
-A strategy may have multiple trigger types. These classifications support future strategy discovery along the user's year-stepped planning paths; they do not prescribe the detailed timeline UI or implementation.
+A strategy may have multiple trigger types.
 
 ## Proposed first-release prioritization
 

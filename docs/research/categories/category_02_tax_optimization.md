@@ -73,11 +73,13 @@ Retain the following 10 strategies in the broad catalog. This is catalog coverag
 
 ## Trigger and timing classification
 
-- **Continuous / annual:** bracket management, tax-efficient asset location, harvesting review, deduction planning, and tax-payment estimates.
-- **Low-income-window / event-triggered:** Roth conversions and planned gain realization after work stops, during phased retirement, or after a major income reduction.
-- **Age-triggered:** senior deduction eligibility (C2-P04); QCD eligibility (C2-P13); RMD-related planning at the applicable RMD age (owned by Category 7).
-- **Threshold-triggered:** NIIT, capital-gain rate bands, taxable Social Security, senior-deduction phaseout, IRMAA, and ACA subsidy effects.
-- **Life-event / transaction-triggered:** business sale, inheritance, relocation, spouse death, sale of highly appreciated property, job loss, or pension commencement.
+Base trigger types are defined once in the [strategy catalog index](../strategy_catalog_index.md#trigger-types). Each label below shows its base type in brackets.
+
+- **Continuous / annual:** [Continuous] bracket management, tax-efficient asset location, harvesting review, deduction planning, and tax-payment estimates.
+- **Low-income-window / event-triggered:** [Event] Roth conversions and planned gain realization after work stops, during phased retirement, or after a major income reduction.
+- **Age-triggered:** [Age] senior deduction eligibility (C2-P04); QCD eligibility (C2-P13); RMD-related planning at the applicable RMD age (owned by Category 7).
+- **Threshold-triggered:** [Condition / threshold] NIIT, capital-gain rate bands, taxable Social Security, senior-deduction phaseout, IRMAA, and ACA subsidy effects.
+- **Life-event / transaction-triggered:** [Event] business sale, inheritance, relocation, spouse death, sale of highly appreciated property, job loss, or pension commencement.
 
 The same action may be continuous and threshold-triggered. For example, a Roth conversion is available in multiple years, but its preferred size can change sharply when the user's income, filing status, healthcare coverage, or age changes.
 

@@ -174,14 +174,16 @@ Retain the following 10 strategies in the broad catalog. This is catalog coverag
 
 ## Trigger and timing classification
 
+Base trigger types are defined once in the [strategy catalog index](../strategy_catalog_index.md#trigger-types). Each label below shows its base type in brackets.
+
 Use age, service, calendar, income, and household-event triggers. A fixed age alone is not enough.
 
-- **Age / birth-cohort-triggered:** Social Security earliest retirement eligibility (C6-P01); FRA by birth year (C6-P02); delayed retirement credits (C6-P03); survivor eligibility ages (C6-P13); Medicare eligibility at 65 (Category 5); pension plan normal / early retirement ages; QLAC latest start date (C6-P19).
-- **Earnings / work-event-triggered:** adding a covered earnings year, leaving work, phased employment, self-employment income, claiming Social Security while continuing work, or reaching the annual retirement earnings test limit.
-- **Service / plan-year-triggered:** pension vesting, credited-service milestones, early-retirement windows, benefit accrual changes, actuarial commencement factors, QJSA election windows, and plan termination / PBGC events.
-- **Marriage / divorce / survivor-event-triggered:** marriage, divorce, a former spouse reaching eligibility age, death of a spouse or former spouse, remarriage, a qualifying child entering or leaving care, and household changes affecting the family maximum.
-- **Income / tax-year-triggered:** annual Social Security COLA (C6-P04), taxable maximum (C6-P05), earnings-test limits (C6-P06, C6-P07), family maximum bend points (C6-P09), pension tax reporting, and QLAC premium limit (C6-P18). Tax calculations remain in Category 2.
-- **Longevity / scenario-triggered:** alternative survival ages, first-death timing, joint-life versus single-life payment duration, survivor income gap, and the start of a deferred lifetime annuity.
+- **Age / birth-cohort-triggered:** [Age] Social Security earliest retirement eligibility (C6-P01); FRA by birth year (C6-P02); delayed retirement credits (C6-P03); survivor eligibility ages (C6-P13); Medicare eligibility at 65 (Category 5); pension plan normal / early retirement ages; QLAC latest start date (C6-P19).
+- **Earnings / work-event-triggered:** [Event] adding a covered earnings year, leaving work, phased employment, self-employment income, claiming Social Security while continuing work, or reaching the annual retirement earnings test limit.
+- **Service / plan-year-triggered:** [Condition / threshold; Date / window] pension vesting, credited-service milestones, early-retirement windows, benefit accrual changes, actuarial commencement factors, QJSA election windows, and plan termination / PBGC events.
+- **Marriage / divorce / survivor-event-triggered:** [Event] marriage, divorce, a former spouse reaching eligibility age, death of a spouse or former spouse, remarriage, a qualifying child entering or leaving care, and household changes affecting the family maximum.
+- **Income / tax-year-triggered:** [Condition / threshold] annual Social Security COLA (C6-P04), taxable maximum (C6-P05), earnings-test limits (C6-P06, C6-P07), family maximum bend points (C6-P09), pension tax reporting, and QLAC premium limit (C6-P18). Tax calculations remain in Category 2.
+- **Longevity / scenario-triggered:** [Continuous] alternative survival ages, first-death timing, joint-life versus single-life payment duration, survivor income gap, and the start of a deferred lifetime annuity.
 
 A strategy may have multiple triggers. For example, a person retiring at 63 may stop work immediately, claim Social Security at 67, start a pension at 65, become Medicare-eligible at 65, and elect a joint-survivor pension. The app must represent these as independent dates and decisions.
 
