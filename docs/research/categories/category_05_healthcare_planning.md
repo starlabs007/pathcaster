@@ -316,8 +316,8 @@ Values as checked November 20, 2026. They are snapshots: reverify each value aga
 | C5-P12 | COBRA initial premium due date | Within 45 days after election | 2026 | [DOL COBRA FAQs](https://www.dol.gov/agencies/ebsa/about-ebsa/our-activities/resource-center/faqs/cobra-continuation-health-coverage-workers) | Stable |
 | C5-P13 | COBRA maximum premium | 102% of the plan's total cost; higher during a disability extension | 2026 | [DOL COBRA worker's guide](https://www.dol.gov/agencies/ebsa/about-ebsa/our-activities/resource-center/publications/workers-guide-health-benefits-cobra) | Stable |
 | C5-P14 | Marketplace Special Enrollment Period for loss of job-based coverage | 60 days before or after the loss | 2026 | [HealthCare.gov SEP](https://www.healthcare.gov/coverage-outside-open-enrollment/special-enrollment-period/) | Stable |
-| C5-P15 | Federal Marketplace Open Enrollment for 2027 coverage | November 1, 2026 – January 15, 2027; by December 15 for January 1 coverage; later enrollment generally starts February 1 | 2027 | HealthCare.gov (page not recorded) | Annual |
-| C5-P16 | Employer-coverage affordability percentage | 9.96% (2026); 10.22% (2027) | 2026, 2027 | HealthCare.gov (page not recorded) | Annual |
+| C5-P15 | Federal Marketplace Open Enrollment for 2027 coverage | November 1, 2026 – January 15, 2027; by December 15 for January 1 coverage; later enrollment generally starts February 1 | 2027 | [HealthCare.gov dates and deadlines](https://www.healthcare.gov/quick-guide/dates-and-deadlines/) | Annual |
+| C5-P16 | Employer-coverage affordability percentage | 9.96% (2026); 10.22% (2027) | 2026, 2027 | [HealthCare.gov affordable coverage](https://www.healthcare.gov/glossary/affordable-coverage/) | Annual |
 | C5-P17 | Marketplace applicable contribution percentage table | Full 2027 table not yet recorded; the range reaches 10.22% at the top of the eligible income range | 2027 | [IRS Rev. Proc. 2026-26](https://www.irs.gov/irb/2026-31_irb) | Annual |
 | C5-P18 | Premium tax credit income ceiling | 400% of the federal poverty level, for tax years after 2025, subject to statutory exceptions | 2026 onward | [IRS PTC Q&A](https://www.irs.gov/affordable-care-act/individuals-and-families/questions-and-answers-on-the-premium-tax-credit) | Pending |
 | C5-P19 | Repayment cap on excess advance premium tax credit | None for tax years after 2025 (the temporary cap expired) | 2026 onward | [IRS PTC Q&A](https://www.irs.gov/affordable-care-act/individuals-and-families/questions-and-answers-on-the-premium-tax-credit) | Pending |
@@ -337,6 +337,8 @@ Values as checked November 20, 2026. They are snapshots: reverify each value aga
 
 - U.S. Department of Labor, Employee Benefits Security Administration, *FAQs on COBRA Continuation Health Coverage for Workers*: https://www.dol.gov/agencies/ebsa/about-ebsa/our-activities/resource-center/faqs/cobra-continuation-health-coverage-workers
 - U.S. Department of Labor, *A Worker’s Guide to Health Benefits Under COBRA* (including maximum premium): https://www.dol.gov/agencies/ebsa/about-ebsa/our-activities/resource-center/publications/workers-guide-health-benefits-cobra
+- HealthCare.gov, *Dates and Deadlines* (Open Enrollment; checked November 24, 2026): https://www.healthcare.gov/quick-guide/dates-and-deadlines/
+- HealthCare.gov, *Affordable Coverage* (employer affordability percentage; checked November 24, 2026): https://www.healthcare.gov/glossary/affordable-coverage/
 - HealthCare.gov, *Health Coverage for Retirees*: https://www.healthcare.gov/retirees/
 - HealthCare.gov, *Special Enrollment Period*: https://www.healthcare.gov/coverage-outside-open-enrollment/special-enrollment-period/
 - HealthCare.gov, *Modified Adjusted Gross Income (MAGI)*: https://www.healthcare.gov/glossary/modified-adjusted-gross-income-magi/
