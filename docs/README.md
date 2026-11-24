@@ -12,6 +12,7 @@ This repository contains the working product definition, U.S. retirement-domain 
 6. [`planning/decisions_and_hypotheses.md`](planning/decisions_and_hypotheses.md) — canonical text of accepted and deferred decisions (D1–D17), plus remaining hypotheses.
 7. [`planning/open_questions.md`](planning/open_questions.md) — unresolved product and integration questions.
 8. [`planning/implementation_priorities.md`](planning/implementation_priorities.md) — consolidated candidate priorities (provisional).
+9. [`project/personas_and_market_observations.md`](project/personas_and_market_observations.md), [`research/competitor_landscape.md`](research/competitor_landscape.md) and [`research/regulatory_considerations.md`](research/regulatory_considerations.md) — validation and boundary context.
 
 ## Repository map
 

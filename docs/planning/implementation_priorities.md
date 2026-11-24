@@ -28,6 +28,8 @@ A product release should deliver coherent end-to-end user journeys, not simply a
 4. **Resilience extension:** Category 8 longevity, care and first-death scenarios once survivor data contracts and the required Category 6 / 5 / 2 / 7 handoffs are defined.
 5. **Advanced analysis:** richer guardrails, historical backtesting / Monte Carlo, advanced survivor and benefit calculations, state-specific rules, and external data integrations.
 
+This sequence is a dependency recommendation, not an engineering estimate or a promise to release in separate versions. Under D13, step 4 is deferred to a later release.
+
 ## 3. Cross-category release gates
 
 The candidate initial release should not be treated as implementation-ready until the PRD resolves:

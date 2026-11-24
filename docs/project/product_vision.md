@@ -1,6 +1,6 @@
 # Product vision and foundational requirements
 
-> Extracted from the November 14, 2026 handoff. Content is preserved from the source; see `archive/source_handoff_through_category_4.md` for the complete original.
+> Extracted from the November 14, 2026 handoff. Section 3.3 has since been replaced by a pointer to the strategy index; see `archive/source_handoff_through_category_4.md` for the complete original.
 
 # Retirement Planning App — Session 01 Handoff
 
@@ -98,58 +98,9 @@ These are examples, not a complete eligibility specification. The app will need 
 
 In addition, the app should allow the user to introduce other scenarios, such as sequence of returns risk at specific age(s) for example.
 
-### 3.3 Initial strategy taxonomy to research
+### 3.3 Strategy taxonomy
 
-The working catalog structure developed during the Category 1 discussion has eight top-level categories. Categories 1–4 have been worked through at a first-pass level; Categories 5–8 are the remaining research steps. Categories are navigation homes, not exclusive silos: strategies should be cross-tagged and linked where they affect multiple planning areas.
-
-1. **Accumulation and savings optimization** — contributions, account selection, savings rate, and building assets.
-2. **Tax optimization** — tax-aware contributions and conversions, tax-bracket management, and tax-efficient realization of income/gains.
-3. **Retirement timing and transition** — retirement-date choices, phased retirement, pensions, and work-to-retirement transition.
-4. **Early retirement and bridge funding** — accessing assets and funding the years before standard retirement-account or Medicare milestones.
-5. **Healthcare planning** — employer coverage, ACA Marketplace, HSA/medical funding, and Medicare transition.
-6. **Social Security and guaranteed income** — claiming choices, household/survivor benefits, pensions, and annuity decisions.
-7. **Withdrawal and portfolio strategies** — withdrawal sequencing, portfolio-level retirement-income approaches, and sequence-risk responses.
-8. **Risk, protection, and legacy** — longevity, long-term care, survivor, estate, and beneficiary planning.
-
-This eight-category structure is a working taxonomy for the catalog, not a claim that every strategy belongs in only one category. For example, HSA accumulation has a primary home in Category 1 but a strong relationship to Category 5; taxable brokerage accumulation belongs in Category 1 but also supports Category 4 bridge funding.
-
-**Accumulation and savings optimization**
-
-- Employer match and contribution prioritization.
-- Traditional versus Roth contribution decisions and tax diversification.
-- Catch-up contributions, including the age 60–63 higher catch-up window.
-- HSA use as a long-term health-care funding vehicle.
-- Backdoor Roth and mega-backdoor Roth strategies, where plan and tax circumstances allow.
-- Self-employed plans: Solo 401(k), SEP IRA, SIMPLE IRA, and defined-benefit/cash-balance plans.
-- Taxable brokerage savings as a flexible bridge or supplement to tax-advantaged accounts.
-- Savings-rate, spending, fee, asset-allocation, and rebalancing decisions.
-- Tax-loss harvesting and tax-gain harvesting, where relevant.
-
-**Retirement transition and bridge planning**
-
-- Testing alternative retirement dates and phased retirement / part-time work.
-- Rule of 55, 72(t)/substantially equal periodic payments, and Roth conversion ladder mechanics for eligible early retirees.
-- Funding pre-Medicare health insurance and estimating ACA Marketplace premiums / premium tax credits.
-- Social Security claiming age and household / survivor implications.
-- Pension lump-sum versus annuity and survivor-benefit choices.
-- Debt payoff, housing changes, and relocation scenarios.
-
-**Tax and withdrawal planning**
-
-- Roth conversions during lower-income windows.
-- Managing tax brackets, capital gains, taxable Social Security, and Medicare IRMAA thresholds.
-- Withdrawal sequencing across taxable, tax-deferred, and Roth accounts.
-- Required minimum distributions and QCDs.
-- Tax-aware income planning across the full household timeline.
-
-**Retirement income and longevity-risk planning**
-
-- 4% rule as a heuristic / benchmark, not a guarantee.
-- Fixed real withdrawals versus percentage withdrawals and dynamic guardrails.
-- Bucket strategies and cash reserves.
-- Sequence-of-returns stress testing and asset-allocation glide paths / bond tents.
-- Annuities and other guaranteed-income choices, with careful treatment of costs, inflation protection, liquidity, and insurer risk.
-- Long-term care, longevity, survivor, estate, and beneficiary planning.
+The eight-category working taxonomy and its detailed research are maintained in [`research/strategy_catalog_index.md`](../research/strategy_catalog_index.md). The original pre-research strategy brainstorm from this section is preserved in `archive/source_handoff_through_category_4.md`; its items are covered by the category research files.
 
 ## 7. Initial product implications / hypotheses
 

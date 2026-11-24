@@ -235,7 +235,7 @@ Surface a potentially relevant strategy from transparent user-entered facts; exp
 
 **Owner disposition — November 23, 2026: ACCEPTED AS WRITTEN.** Use a responsive web application with a desktop-optimized planning canvas. Support viewing and basic review on smaller screens, but do not commit to native mobile / desktop applications or equivalent mobile editing for the initial release. Validate timeline legibility, accessibility and scenario management on tablet / phone.
 
-### 8.2 Data minimization
+### 8.2 Data minimization and privacy gates (D14)
 
 Before real household financial data is used, define and test data inventory / purpose, encryption in transit and at rest, access controls, export, deletion, retention, backups, incident response, and third-party integration / telemetry policy. Distinguish user-entered, imported, administrator-supplied, government-rule-derived and app-estimated values. These are mandatory privacy / security release gates, not claims that the controls are already implemented or independently audited.
 
@@ -271,22 +271,7 @@ Do not collect account credentials, full account numbers, beneficiary tax identi
 
 ## 10. Open-question crosswalk
 
-This pass proposes directions; it does **not** resolve the existing questions. The question register remains authoritative until the project owner accepts a recommendation and the decision log records it.
-
-| Existing question(s) | Proposed treatment | PRD treatment |
-|---|---|---|
-| 1, 2, 6, 10, 51 | Validate two cohorts, three journeys, recursive scenario semantics and strategy-discovery value | Must resolve or explicitly defer before PRD approval |
-| 3, 47 | Common-case federal estimate; no state income-tax engine initially; capture location for supported coverage inputs | Must resolve |
-| 4, 50 | Manual entry first; no aggregation; define privacy / retention / export / deletion before real data | Must resolve |
-| 5, 26, 31 | User-directed broad asset-class assumptions; no security selection or personalized allocation | Must resolve with counsel review |
-| 7 | Specialist counsel reviews product behavior, marketing, compensation and referrals | Pre-launch legal gate |
-| 9, 18, 19, 35, 46 | D3 household structure accepted; D13 defers first-death / survivor projections and related cross-category calculations to a later release | Household structure accepted; survivor / first-death scope deferred; advanced survivor benefit calculations remain out of initial scope |
-| 11–16 | User-entered plan costs; bounded federal PTC / Medicare estimates; defer state assistance and plan-level integration | Accept as limitation or defer |
-| 17, 20–22 | SSA statement inputs and pension quotes; defer full SSA formula, automated pension calculations, live annuity quotes and QLAC engine | Accept as limitation or defer |
-| 23, 32–34 | D13 defers modeled longevity scenarios and care-cost shocks to a later release; no actuarial defaults, local care datasets or detailed caregiver modeling in initial release | Deferred by project owner; revisit after initial-release validation and cross-category calculation design |
-| 24–30, 41, 44, 48, 52 | Selected withdrawal methods; original-owner RMD only; shared bounded orchestration; deterministic baseline / stress; explicit outcomes | Must resolve or explicitly defer |
-| 36–40 | Education and checklists; defer insurance recommendations, legal / Medicaid determinations and complex estate / state rules | Accept as limitation or defer |
-| 42–45, 49 | Snapshot branch semantics, date-precise events, explicit account matrix, effective-dated rules and reference / regression tests | Resolve at PRD level; detailed implementation in TAD / TDD |
+The crosswalk from D1–D17 to the open questions is maintained in the disposition table at the end of [`open_questions.md`](open_questions.md). The question register remains authoritative for what is still open.
 
 ## 11. Recommended decision sequence
 

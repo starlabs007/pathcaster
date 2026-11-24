@@ -73,7 +73,7 @@ The following table is the proposed single source of truth for calculation owner
 
 ### 3.1 Proposed annual projection flow
 
-The PRD should describe a coordinated projection service that invokes category-owned calculations in an explicit order. A practical first-pass sequence is:
+**Status:** D11 is the accepted annual projection contract; its canonical stage order and non-convergence rules are in [`decisions_and_hypotheses.md`](decisions_and_hypotheses.md). The list below is kept because it maps each stage to its category owners. Under D13, the Category 8 care-cost shock (step 3) and survivor / household events (step 8) are deferred to a later release.
 
 1. **Resolve scenario state and dates.** Load the household and person state for the selected timeline and year; apply inherited assumptions, branch overrides, scheduled events, and effective-dated rules.
 2. **Resolve work and other income.** Apply Category 3 employment / transition events and Category 6 selected guaranteed-income streams. Include any Category 1 contribution / accumulation effects while the person is working.
@@ -84,9 +84,9 @@ The PRD should describe a coordinated projection service that invokes category-o
 7. **Update balances and outcome measures.** Post contributions, market returns / fees, HSA / healthcare spending, withdrawals, mandatory distributions and other cash flows. Calculate ending balances, spending shortfalls and other outcome measures.
 8. **Apply household events and prepare the next year.** Update survivor / ownership / household assumptions for the next period using Category 8 event definitions and Category 6 survivor payment streams. Ensure a death or incapacity event is not treated as the same event.
 
-This is a logical ownership and dependency sequence, not a finalized technical architecture. The PRD / TAD should decide whether implementation uses staged calculations, a service orchestrator, or a bounded iterative solver.
+This is a logical ownership and dependency sequence, not a finalized technical architecture. Solver choice and numerical parameters are deferred to TAD / TDD by D11.
 
-### 3.2 The tax / healthcare / withdrawal feedback loop is a PRD-critical issue
+### 3.2 The tax / healthcare / withdrawal feedback loop
 
 The category documents correctly assign the underlying calculations, but the combined projection can be circular:
 
@@ -96,15 +96,7 @@ The category documents correctly assign the underlying calculations, but the com
 - Changed taxes or healthcare premiums alter the household's net spending need.
 - The net spending need may require a different gross portfolio withdrawal.
 
-The PRD must therefore define a single annual orchestration rule for this combined calculation. Recommended contract:
-
-- Category 7 supplies candidate gross withdrawals by account type and selected withdrawal policy.
-- Category 2 evaluates the tax consequences for the candidate income / distribution set and returns separate taxable income, AGI, program-specific income measures, estimated liability and tax payments.
-- Category 5 evaluates healthcare premium / subsidy effects using the explicitly requested income measure and coverage-year rules.
-- A shared projection orchestrator repeats the relevant calculations or uses a bounded solver when the changed tax / premium amounts change the funding gap.
-- The system records the final converged (or non-converged) assumption set, shows material sensitivity, and never silently presents an unstable estimate as exact.
-
-The product specification must define the convergence approach, iteration limits / tolerance, rounding, fallback behavior, and user-facing disclosure. The category engines should not independently invent their own gross-up loops.
+D11 resolves this with one shared annual projection layer, bounded iteration and explicit non-convergence handling; see the decision log. Category engines must not invent their own gross-up loops.
 
 **Timing matters:** ACA premium tax credits are associated with the coverage year and reconciled through tax filing; Medicare IRMAA generally uses an earlier tax-return year, with defined reconsideration situations. The model must not treat every healthcare premium as using current-year MAGI.
 
@@ -154,7 +146,11 @@ Do not make the PRD assume all entities need a single exhaustive schema for laun
 | RMD / inherited accounts | C7 + C2 + C8 | C7 owns supported gross distribution schedules; C2 owns taxability; C8 provides beneficiary context. Define supported beneficiary classes and account types before implementation. |
 | Portfolio withdrawal / tax gross-up | C7 + C2, coordinated with C5 | Candidate gross withdrawals require coordinated tax and healthcare effects; use the shared annual solver / orchestration rule. |
 | First death / survivor | C8 + C6, C5, C2, C4, C7 | C8 owns the event; each calculation owner updates its own outputs; household state, ownership and filing assumptions change coherently. |
-| Longevity / care | C8 + C5 + C7 | C8 owns custodial care assumptions; C5 owns ordinary medical coverage; C7 projects portfolio funding under selected horizon / cost shocks. |
+| Longevity / care | C8 + C5 + C7 | C8 owns custodial care assumptions; C5 owns ordinary medical coverage; C7 projects portfolio funding under selected horizon / cost shocks. Medicaid eligibility, estate recovery and spousal protections require state-aware review. |
+| Employer coverage / COBRA | C5 + C3, C4 | C3 supplies work-exit / employment facts; C5 owns coverage dates, COBRA continuation and costs; C4 consumes pre-Medicare bridge costs. Medicare enrollment-deadline logic must not treat COBRA as active-employment coverage. |
+| Private annuities / QLACs | C6 + C2, C7 | C6 owns educational contract comparisons and income start / payment streams; C2 owns tax treatment and RMD tax effects; C7 owns portfolio-level funding / withdrawal choices. |
+| Incapacity / financial continuity | C8 | C8 tracks readiness for financial POA, healthcare agent / advance directive, trustee, executor, caregiver and trusted-contact roles. Legal authority and state document validity must not be inferred by the app. |
+| Beneficiaries / asset transfers | C8 + C6, C7, C2 | C8 maintains the user-reviewed beneficiary / ownership inventory and legacy intent; C6 / plan administrators supply benefit and contract terms; C7 calculates supported inherited-account distribution requirements; C2 owns tax basis, income, gift and estate tax calculations. |
 | Fees / returns | C1 + C7 | Clearly separate accumulation fees and return assumptions from retirement-stage net returns to avoid double counting. |
 
 ### 4.1 Temporal precision: annual timeline, date-precise rules
@@ -193,20 +189,7 @@ These are foundational requirements or enabling capabilities, not a final engine
 
 ### 5.2 Candidate first-release vertical slice
 
-The following is a proposed coherent baseline for PRD discussion. It deliberately narrows the category catalog:
-
-| Category | Candidate initial capability | Explicitly defer or limit |
-|---|---|---|
-| **1. Accumulation** | Manual account / balance / contribution inputs; simple future contribution and employer-match assumptions; basic savings-rate and Traditional-vs-Roth contribution comparisons | Complex plan-specific backdoor / mega-backdoor calculations and defined-benefit plan design |
-| **2. Tax** | Federal multi-year estimate for common income / deduction cases; taxable distribution and benefit treatment; a common-case Roth conversion comparison; basic gain realization; distinct AGI and program-specific MAGI outputs | Full state-by-state optimization, complex business-sale tax, tax return preparation, advanced entity / trust and specialist tax cases |
-| **3. Timing** | Retirement-year comparisons, phased / part-time income, different work-exit dates for two adults, and transition-year one-time cash flows | Automated plan-document interpretation and detailed employment / severance legal analysis |
-| **4. Early access** | Taxable / cash bridge, supported Rule-of-55 awareness, governmental 457(b) classification, basic Roth IRA contribution-basis tracking, and rollover-impact warnings | Full exception adjudication, complex SEPP implementation, and unusual rollover histories |
-| **5. Healthcare** | Person-specific coverage timeline; user-entered employer / COBRA / Marketplace / Medicare cost inputs; basic pre-Medicare cost model; appropriately bounded ACA / IRMAA estimates; key enrollment warnings | Live plan selection / enrollment, provider-network / formulary ingestion, complete state Medicaid and continuation-coverage screening |
-| **6. Guaranteed income** | User-entered SSA estimates at selected start dates; basic worker claiming comparison; work / earnings assumptions; user-entered pension payment quotes and gross income schedules | Full SSA earnings-record formula, advanced auxiliary / survivor sequencing, automated pension calculations and live annuity quoting |
-| **7. Withdrawal** | Spending-gap calculation; fixed-real and percentage-of-current-balance policy comparisons; supported basic RMDs; account-type balances / gross withdrawals; tax handoff; user-directed broad allocation / return / inflation / fee assumptions; deterministic sequence / inflation stress cases | Holdings integration, security-level decisions, full tax-lot sourcing, advanced dynamic guardrails, broad Monte Carlo / backtesting commitment |
-| **8. Risk / legacy** | User-selected longevity horizon; simple user-entered care-cost shock; basic readiness / beneficiary checklist; first-death scenario only to the extent supported by explicit user-entered survivor cash flows | Automated legal / insurance / Medicaid determinations, estate tax calculation within Category 8, legal document vault / drafting, detailed survivor entitlement automation |
-
-This is a proposed scope baseline, not an approved release decision. The PRD should test it against primary user journeys, development capacity, calculation validation, and counsel's advice.
+Superseded. The current candidate capability boundary by category is maintained in [PRD discovery and decision pass §5](prd_discovery_decision_pass.md#5-candidate-first-release-capability-boundary), which reflects D6–D10 and the D13 deferral of survivor, longevity and care scope. It remains a scope proposal, not an approved release decision.
 
 ### 5.3 Dependency-driven scope decisions
 
@@ -218,15 +201,7 @@ Three scope dependencies need explicit resolution before the candidate becomes a
 
 ### 5.4 Cross-category release sequencing
 
-A recommended sequencing for discussion:
-
-- **Foundation:** household / account / timeline model, deterministic annual cash flow, branching and comparison, provenance / rule framework.
-- **Core retirement path:** Category 3 retirement timing + Category 6 user-entered guaranteed income + Category 5 coverage costs + Category 2 common federal tax + Category 7 spending gap / withdrawals.
-- **Access and savings levers:** Category 1 contribution scenarios and Category 4 supported early-access screens integrated with the same account model.
-- **Resilience extension:** Category 8 longevity, care and first-death scenarios after the supported cross-category survivor data contract is defined.
-- **Advanced analysis:** historical backtests / Monte Carlo, advanced guardrails, complex survivor / benefit calculations, richer state rules and integrations.
-
-This sequence is a dependency recommendation, not an engineering estimate or a promise to release in separate versions.
+Maintained in [`implementation_priorities.md` §2](implementation_priorities.md#2-cross-category-sequencing-recommendation).
 
 ---
 

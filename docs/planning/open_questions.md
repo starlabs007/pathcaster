@@ -4,10 +4,6 @@ Carried forward from the November 14, 2026 handoff. These remain unresolved unle
 
 ## Core product and platform questions
 
-**D14 platform decision:** responsive web with a desktop-optimized planning canvas; smaller-screen viewing and basic review; no native apps or equivalent mobile editing commitment for initial release. Privacy / security controls listed in the PRD are mandatory pre-data release gates.
-
-**D17 validation disposition:** competitor walkthroughs, representative calculation validation, product / usability evaluation and privacy / security controls remain accepted work. Formal target-user interviews and specialist legal reviews are deferred to a later phase; the actual interview plan and legal-review timing remain open for that phase.
-
 1. What is the smallest useful first-release scope that serves both pre-retirees and FIRE users without making the product unwieldy?
 2. Which strategy categories should be calculated directly by the app versus explained and linked to an external source or professional?
 3. **Resolved by D7:** initial release uses common-case federal estimates only; no state income-tax engine. Users may enter a state-tax cash-flow assumption, and the product must disclose the limitation. Revisit state tax only if validation justifies the added scope.
