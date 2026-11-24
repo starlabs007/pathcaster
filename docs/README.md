@@ -44,14 +44,17 @@ session_handoff.md       Compact continuity document
 
 The eight category catalogs contain **76 strategy entries**. Catalog inclusion does not imply first-release calculation support.
 
-## Documentation conventions
+## Documentation and research rules
 
-- **Source preservation:** detailed research is extracted from the original handoff; the original is retained in `archive/`.
 - **Facts vs. conclusions:** category research should distinguish verified rules, product implications, recommendations, and open questions.
 - **Time-sensitive rules:** tax limits, thresholds, and benefit rules are historical snapshots with verification dates. Recheck primary sources before product implementation or user-facing calculations.
 - **No implied approval:** a proposed priority or hypothesis is not a confirmed product decision unless recorded as such.
 - **Cross-category ownership:** use the strategy index, category boundary sections, and cross-category synthesis to avoid duplicated calculations or conflicting ownership.
 - **Shared calculation contracts:** use explicit person, account, scenario, effective-period, gross/taxable/net, provenance, and rule-version context for cross-category values.
+- **Cite a source for every factual claim:** Prefer primary sources (IRS, SSA, Medicare.gov, CMS, peer-reviewed research) over blogs.
+- Keep CONCEPTS (how a strategy works, its trade-offs) separate from PARAMETERS (dollar limits, tax brackets, ages, percentages). Give every parameter its value, the year it applies to, and its source.
+- Say when the experts disagree (e.g., safe withdrawal rates) instead of choosing one answer.
+- Mark anything likely to change soon (pending legislation, annual adjustments).
 
 ## Scope and disclaimer
 
