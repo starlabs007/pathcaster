@@ -324,7 +324,6 @@ These parameters are not a substitute for an official estimate, and not a comple
 - Social Security Administration, *Delayed Retirement Credits*: https://www.ssa.gov/benefits/retirement/planner/delayret.html
 - Social Security Administration, *Receiving Benefits While Working*: https://www.ssa.gov/benefits/retirement/planner/whileworking.html
 - Social Security Administration, *2027 Cost-of-Living Adjustment (COLA) Fact Sheet*: https://www.ssa.gov/cola/factsheets/2027.html
-- Social Security Administration, *Filing Rules for Retirement and Spouses Benefits (Deemed Filing)*: https://www.ssa.gov/benefits/retirement/planner/claiming.html
 - Social Security Administration, *What You Could Get from Family Benefits* (including spouse eligibility and family maximum): https://www.ssa.gov/family/amount
 - Social Security Administration, *Spouse's Benefit Estimates*: https://www.ssa.gov/myaccount/spousal-benefits.html
 - Social Security Administration, *Filing Rules for Retirement and Spouses Benefits (Deemed Filing)* (including divorced-spouse coverage and the survivor-benefit exception): https://www.ssa.gov/benefits/retirement/planner/claiming.html
