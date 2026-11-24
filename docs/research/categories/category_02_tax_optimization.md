@@ -153,7 +153,7 @@ Values as checked November 14, 2026. They are snapshots: reverify each value aga
 | C2-P16 | Wash-sale window | 30 days before or after the loss sale | 2026 | [IRS Pub 550](https://www.irs.gov/publications/p550) | Stable |
 | C2-P17 | Maximum taxable share of Social Security benefits | 85% | 2026 | [IRS Pub 915](https://www.irs.gov/publications/p915) | Stable |
 | C2-P18 | Roth conversion recharacterization cutoff | Conversions on or after January 1, 2018 cannot be recharacterized | 2018 onward | [IRS IRA FAQs](https://www.irs.gov/retirement-plans/retirement-plans-faqs-regarding-iras) | Stable |
-| C2-P19 | IRMAA starting MAGI thresholds (Category 5 owns; see note) | Above $109,000 individual / $218,000 joint | 2026 premiums | [CMS 2026 fact sheet](https://www.cms.gov/newsroom/fact-sheets/2026-medicare-parts-b-premiums-deductibles) | Annual |
+| C2-P19 | IRMAA starting MAGI thresholds | Moved to [C5-P09](category_05_healthcare_planning.md#parameters-united-states) | — | — | — |
 | C2-P20 | IRMAA income lookback | Tax return from 2 years before the premium year (2024 data for 2026 premiums) | 2026 | [SSA POMS HI 01101.010](https://secure.ssa.gov/POMS.NSF/LNX/0601101010) | Stable |
 | C2-P21 | Estimated-tax minimum expected balance due | $1,000 | 2026 | [IRS Pub 505](https://www.irs.gov/publications/p505) | Stable |
 | C2-P22 | Estimated-tax safe harbors | Smaller of 90% of current-year tax or 100% of prior-year tax; 110% of prior-year tax for higher-income taxpayers | 2026 | [IRS Pub 505](https://www.irs.gov/publications/p505) | Stable |
@@ -162,7 +162,7 @@ Values as checked November 14, 2026. They are snapshots: reverify each value aga
 
 - The enhanced senior deduction (C2-P04, C2-P05) is separate from the ordinary additional standard deduction for age / blindness. It does **not** make Social Security benefits categorically tax-free.
 - The charitable floor (C2-P07) applies together with the other charitable-contribution limitations.
-- IRMAA (C2-P19, C2-P20): SSA allows exceptions and a process for certain life-changing events. Category 5 owns the healthcare-premium estimate and the full IRMAA schedule; Category 2 supplies modeled income / MAGI. C2-P19 stays here until the Category 5 parameters pass moves it (finding #17).
+- IRMAA (C2-P20): SSA allows exceptions and a process for certain life-changing events. Category 5 owns the healthcare-premium estimate and the IRMAA thresholds and schedule (C5-P09, C5-P10); Category 2 supplies modeled income / MAGI. C2-P19 is a stub: the ID is permanent.
 - NIIT (C2-P10, C2-P11): the tax applies to the lesser of net investment income or the amount by which MAGI exceeds the threshold.
 - Capital-gain rate bands, ordinary-income brackets, deduction limits, QCD limits and other thresholds must be stored as effective-dated tax-year data. Do not hard-code current values in calculation logic.
 

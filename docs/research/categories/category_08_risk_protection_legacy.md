@@ -263,7 +263,7 @@ These priorities should be revisited after the overall first-release scope, hous
 - **Respect state law:** wills, trusts, powers of attorney, advance directives, marital property, probate, beneficiary transfers, Medicaid rules, and insurance regulation vary by state. Record the state and rule effective date; use state-specific professional referrals where the app lacks verified rules.
 - **Do not imply Medicare pays for ongoing custodial care:** distinguish covered acute / skilled services from non-covered long-term custodial care. Route medical coverage questions to Category 5.
 - **Treat Medicaid as a state-administered safety-net program:** eligibility and LTSS programs vary; spousal protections and estate recovery rules are complex. Do not suggest that users give away assets, retitle property, or form trusts without individualized elder-law advice.
-- **Explain Medicaid estate recovery carefully:** federal law requires states to seek recovery for specified LTSS-related services for certain enrollees age 55 and older, subject to statutory protections and hardship procedures; state law determines the estate definition and administration details. Do not imply that every asset is always recovered or that every estate is exempt.
+- **Explain Medicaid estate recovery carefully:** federal law requires states to seek recovery for specified LTSS-related services for certain enrollees at or above the minimum age (C8-P04), subject to statutory protections and hardship procedures; state law determines the estate definition and administration details. Do not imply that every asset is always recovered or that every estate is exempt.
 - **Treat insurance illustrations as conditional:** show actual policy provisions, caps, exclusions, inflation options, nonforfeiture provisions, premium-change rights, and insurer risk. Do not turn an illustrative worksheet into a carrier or coverage recommendation.
 - **Treat beneficiary and title data as sensitive:** collect the minimum needed for a checklist; avoid account credentials and identifying numbers. Do not allow the app to change a beneficiary or legal title.
 - **Distinguish fiduciary roles:** trusted contact, financial POA agent, trustee, executor, guardian, Social Security representative payee, and healthcare agent are not interchangeable. A trusted contact is not an account owner or transaction-authorized agent by default.
@@ -273,9 +273,9 @@ These priorities should be revisited after the overall first-release scope, hous
 
 The project's existing investment-advice boundary and need for specialist legal review remain relevant. Category 8 adds risks around legal practice, insurance solicitation, fiduciary / benefits advice, elder-law and Medicaid planning, and estate / gift tax advice. Feature presentation, marketing, data collection, and referrals all require review; a disclaimer alone does not resolve the regulatory or professional-practice boundary.
 
-## Rule and source examples (United States)
+## Rule concepts (United States)
 
-The following are selected examples checked November 20, 2026. They illustrate why Category 8 needs state-aware rules and careful cross-category ownership. They are not a complete long-term-care, Medicaid, insurance, estate, or beneficiary calculator specification.
+The following rule concepts illustrate why Category 8 needs state-aware rules and careful cross-category ownership. They are not a complete long-term-care, Medicaid, insurance, estate, or beneficiary calculator specification. Values are in the Parameters table below.
 
 | Topic | Verified planning implication | Category ownership / modeling note |
 |---|---|---|
@@ -283,15 +283,39 @@ The following are selected examples checked November 20, 2026. They illustrate w
 | Skilled nursing versus custodial care | Medicare may cover limited skilled nursing / rehabilitation in qualifying circumstances, but not custodial care when that is the only care needed | Do not represent Medicare's short-term skilled-nursing benefit as long-term custodial coverage |
 | Medicaid institutional LTSS | Medicaid covers specified institutional long-term-care benefits; eligibility and access rules differ from ordinary Medicare coverage | State-specific eligibility and facility certification must be checked; no automated approval prediction |
 | Medicaid home and community-based services | States can operate HCBS waiver programs within federal guidelines to support eligible people receiving services in home / community settings | Availability, covered services, waitlists, and eligibility depend on state and program |
-| Medicaid estate recovery | States must seek recovery for certain benefits paid for enrollees age 55+ for nursing-facility services, HCBS, and related hospital / prescription services; federal protections include certain surviving spouses and children, plus undue-hardship procedures | State implementation and estate definition matter; refer to elder-law / Medicaid specialists |
-| Medicaid spousal impoverishment protections | Federal Medicaid rules include protections for a spouse remaining in the community; the protected income / resource figures are updated periodically | Use effective-dated annual amounts and the applicable state method; do not hard-code a general threshold |
+| Medicaid estate recovery | States must seek recovery for certain benefits paid for enrollees above a minimum age (C8-P04) for nursing-facility services, HCBS, and related hospital / prescription services; federal protections include certain surviving spouses and children, plus undue-hardship procedures | State implementation and estate definition matter; refer to elder-law / Medicaid specialists |
+| Medicaid spousal impoverishment protections | Federal Medicaid rules include protections for a spouse remaining in the community; the protected income / resource figures (C8-P05) are updated periodically | Use effective-dated annual amounts and the applicable state method; do not hard-code a general threshold |
 | Long-term-care insurance design | NAIC consumer guidance highlights elimination periods, inflation protection, covered care, nonforfeiture features, and benefit limitations | Compare actual policy provisions; source examples are education, not recommendations |
 | Financial power of attorney and trusted contact | CFPB distinguishes a durable financial POA, which can authorize an agent to act, from a trusted contact, who can help a firm reach someone but does not receive account authority merely by being listed | Category 8 should track roles without treating them as equivalent legal powers |
 | Advance directives | Medicare describes advance care planning and advance directives, including a healthcare proxy and living will; document names and execution rules can differ by state | Track readiness and review date; refer creation / validity to state-specific counsel and providers |
-| Federal estate-tax filing threshold and portability | IRS Form 706 instructions state a $15,000,000 basic exclusion amount for decedents dying in 2026. A Form 706 must be filed to elect portability of a deceased spouse's unused exclusion even when the estate is below the filing threshold; the ordinary due date is nine months after death, subject to extensions and special late-election relief | The year of death and a prior spouse's filing history matter; Category 2 owns estate-tax calculations. Surface the deadline as a professional-review prompt, not a legal conclusion |
-| Federal annual gift-tax exclusion | IRS states that the annual exclusion is $19,000 per donee for gifts made in 2026 | Store by gift year; the annual exclusion is not the same as a full estate / gift tax analysis |
-| Inherited retirement accounts | IRS beneficiary guidance describes different distribution rules based on beneficiary class, owner death date, and plan terms; many designated beneficiaries are subject to a 10-year payout rule | Category 8 owns beneficiary context; Category 7 calculates supported gross distribution requirements and Category 2 owns tax |
+| Federal estate-tax filing threshold and portability | IRS Form 706 instructions state the basic exclusion amount by year of death (C8-P01). A Form 706 must be filed to elect portability of a deceased spouse's unused exclusion even when the estate is below the filing threshold; the ordinary due date is in C8-P02 | The year of death and a prior spouse's filing history matter; Category 2 owns estate-tax calculations. Surface the deadline as a professional-review prompt, not a legal conclusion |
+| Federal annual gift-tax exclusion | IRS states the annual exclusion per donee by gift year (C8-P03) | Store by gift year; the annual exclusion is not the same as a full estate / gift tax analysis |
+| Inherited retirement accounts | IRS beneficiary guidance describes different distribution rules based on beneficiary class, owner death date, and plan terms; many designated beneficiaries are subject to a fixed payout period (C8-P06) | Category 8 owns beneficiary context; Category 7 calculates supported gross distribution requirements and Category 2 owns tax |
 | Inherited property basis | IRS Publication 551 describes general basis rules for inherited property, usually tied to date-of-death fair market value or an elected alternate valuation date, with important exceptions | Category 2 owns tax basis / gain calculations; do not assume every asset receives the same treatment |
+
+## Parameters (United States)
+
+Values as checked November 20, 2026. They are snapshots: reverify each value against its source before product use. Parameter IDs are permanent; other documents refer to them.
+
+**Change risk:** *Annual* = indexed or reset each year. *Sunset YYYY* = ends by law after that year. *Pending* = legislation or a proposed rule may change it. *Stable* = set by law, not indexed.
+
+| ID | Parameter | Value | Year | Source | Change risk |
+|---|---|---|---|---|---|
+| C8-P01 | Federal estate-tax basic exclusion amount | $15,000,000 for decedents dying in 2026 | 2026 | [IRS Form 706 instructions](https://www.irs.gov/instructions/i706) | Annual |
+| C8-P02 | Form 706 ordinary due date (also needed to elect portability) | 9 months after death, subject to extensions and special late-election relief | 2026 | [IRS Form 706 instructions](https://www.irs.gov/instructions/i706) | Stable |
+| C8-P03 | Federal annual gift-tax exclusion | $19,000 per donee for gifts made in 2026 | 2026 | [IRS gift tax FAQs](https://www.irs.gov/businesses/small-businesses-self-employed/frequently-asked-questions-on-gift-taxes) | Annual |
+| C8-P04 | Medicaid estate recovery minimum enrollee age | 55 (for nursing-facility services, HCBS and related hospital / prescription services) | 2026 | [Medicaid estate recovery](https://www.medicaid.gov/medicaid/eligibility-policy/estate-recovery) | Stable |
+| C8-P05 | Medicaid spousal impoverishment protected income and resource amounts | Not yet recorded | — | [Medicaid spousal impoverishment](https://www.medicaid.gov/medicaid/eligibility-policy/spousal-impoverishment) | Annual |
+| C8-P06 | Inherited-account payout period for many designated beneficiaries | 10 years | 2026 | [IRS beneficiary topic](https://www.irs.gov/retirement-plans/plan-participant-employee/retirement-topics-beneficiary) | Stable |
+
+### Concept notes for these parameters
+
+- The exclusion amount (C8-P01) depends on the year of death and on a prior spouse's filing history. A Form 706 is needed to elect portability even when the estate is below the filing threshold. Category 2 owns estate-tax calculations.
+- The estate-tax exclusion is not a threshold below which estate documents are unnecessary. State estate or inheritance taxes may apply at different levels.
+- The annual gift exclusion (C8-P03) is stored by gift year. It is not a full estate / gift tax analysis.
+- Estate recovery (C8-P04) has federal protections for certain surviving spouses and children, plus undue-hardship procedures. State law defines the estate.
+- Spousal impoverishment amounts (C8-P05) are updated periodically. Use the effective-dated amount and the applicable state method; do not hard-code a general threshold.
+- Beneficiary class, owner death date and plan terms decide which rule applies (C8-P06). Category 7 calculates supported gross distribution requirements.
 
 **Sources consulted for Category 8 (checked November 20, 2026):**
 
