@@ -4,7 +4,7 @@
 
 **Status:** Working pass complete.
 
-> **Decision status (November 23, 2026):** This research predates the recorded product decisions. Where they conflict, the decisions in [`decisions_and_hypotheses.md`](../../planning/decisions_and_hypotheses.md) govern. Most relevant here: **D7** (common-case federal estimates only; no state income-tax engine), **D11** (one shared annual projection layer; no category-level gross-up loops) and **D15** (no tax-return preparation or tax opinions). The Priority 1/2/3 lists below are pre-decision working recommendations; the current candidate launch boundary for this category is in [cross-category synthesis §5.2](../../planning/cross_category_synthesis.md#52-candidate-first-release-capability-boundary).
+> **Decision status (November 23, 2026):** This research predates the recorded product decisions. Where they conflict, the decisions in [`decisions_and_hypotheses.md`](../../planning/decisions_and_hypotheses.md) govern. Most relevant here: **D7** (common-case federal estimates only; no state income-tax engine), **D11** (one shared annual projection layer; no category-level gross-up loops), **D15** (no tax-return preparation or tax opinions) and **D19** (when specialist legal review is required). The Priority 1/2/3 lists below are pre-decision working recommendations; the current candidate launch boundary for this category is in [cross-category synthesis §5.2](../../planning/cross_category_synthesis.md#52-candidate-first-release-capability-boundary).
 
 **Objective:** Help users understand and model the tax consequences of retirement-related income, conversions, investment gains and losses, charitable distributions, and major financial events across multiple tax years. The objective is not simply to minimize the current year's tax bill; it is to compare the after-tax consequences of choices over the user's planning horizon.
 
@@ -103,7 +103,7 @@ The same action may be continuous and threshold-triggered. For example, a Roth c
 - Specific security, fund, ETF, or portfolio buy/sell/hold instructions.
 - Any claim that a tax projection guarantees a future tax rate or future law.
 
-The project already identifies legal review as necessary for the investment-advice boundary. Category 2 adds a separate need to review the tax-advice / tax-preparation boundary, marketing language, and any feature that could be understood as a personalized tax recommendation. A disclaimer alone does not resolve that question.
+The project already identifies legal review as necessary for the investment-advice boundary. Category 2 adds a separate need to review the tax-advice / tax-preparation boundary, marketing language, and any feature that could be understood as a personalized tax recommendation. A disclaimer alone does not resolve that question. *(Timing of the review: see D19.)*
 
 ## Proposed first-release prioritization
 
