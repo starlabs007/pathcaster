@@ -158,12 +158,14 @@ Retain the following 10 strategies in the broad catalog. This is catalog coverag
 
 ## Trigger and timing classification
 
-- **Continuous / annual review:** spending needs, portfolio withdrawals, cash reserve, allocation drift, and rebalancing can be reviewed each planning year and after material changes.
-- **Retirement-transition-triggered:** the first portfolio withdrawal, change in work status, end of employment income, or start of a new spending phase changes the funding gap.
-- **Income-start-triggered:** Social Security, pension, annuity, part-time work, or other income starts / stops and changes the amount required from the portfolio.
-- **Age- and law-triggered:** RMD requirements begin according to the applicable birth cohort and account rules; age-based access rules and tax rules are maintained by Categories 2 and 4.
-- **Market- and threshold-triggered:** a portfolio decline, withdrawal-rate threshold, inflation shock, allocation-band breach, or reserve shortfall may trigger a user-selected adjustment.
-- **Life-event-triggered:** a household change, survivor event, relocation, care-cost shock, inheritance, or major one-time expense can change spending, income, horizon, or asset availability. Coordinate with Categories 3, 5, 6, and 8.
+Base trigger types are defined once in the [strategy catalog index](../strategy_catalog_index.md#trigger-types). Each label below shows its base type in brackets.
+
+- **Continuous / annual review:** [Continuous] spending needs, portfolio withdrawals, cash reserve, allocation drift, and rebalancing can be reviewed each planning year and after material changes.
+- **Retirement-transition-triggered:** [Event] the first portfolio withdrawal, change in work status, end of employment income, or start of a new spending phase changes the funding gap.
+- **Income-start-triggered:** [Event] Social Security, pension, annuity, part-time work, or other income starts / stops and changes the amount required from the portfolio.
+- **Age- and law-triggered:** [Age] RMD requirements begin according to the applicable birth cohort and account rules; age-based access rules and tax rules are maintained by Categories 2 and 4.
+- **Market- and threshold-triggered:** [Condition / threshold] a portfolio decline, withdrawal-rate threshold, inflation shock, allocation-band breach, or reserve shortfall may trigger a user-selected adjustment.
+- **Life-event-triggered:** [Event] a household change, survivor event, relocation, care-cost shock, inheritance, or major one-time expense can change spending, income, horizon, or asset availability. Coordinate with Categories 3, 5, 6, and 8.
 
 These trigger types support strategy discovery along the year-stepped, forkable planning timelines. They do not prescribe detailed timeline UX or imply that every market movement should generate an alert.
 

@@ -172,14 +172,16 @@ Retain the following 9 strategies in the broad catalog. This is catalog coverage
 
 ## Trigger and timing classification
 
+Base trigger types are defined once in the [strategy catalog index](../strategy_catalog_index.md#trigger-types). Each label below shows its base type in brackets.
+
 Healthcare strategies require calendar, age, event, income, and coverage triggers. Do not rely on age alone.
 
-- **Age-triggered:** Medicare initial enrollment at 65 for most people; disability-based Medicare eligibility may occur earlier; HSA contribution eligibility changes when Medicare entitlement begins; the Medigap Open Enrollment Period begins when the individual is both 65 or older and enrolled in Part B.
-- **Employment / coverage-event-triggered:** retirement, termination, reduction in hours, spouse leaving work, employer plan termination, loss of dependent status, loss of other coverage, or a change from active employee to retiree coverage.
-- **Election-window-triggered:** COBRA election and payment deadlines; Marketplace Open Enrollment; Marketplace Special Enrollment Periods; Medicare Part B Special Enrollment Period; Part D enrollment and creditable-coverage deadlines; Medigap enrollment protections.
-- **Tax-year / income-triggered:** Marketplace APTC estimates and tax-return reconciliation; annual federal poverty guidelines and applicable contribution percentages; annual plan premiums and deductibles; Medicare IRMAA lookback and thresholds.
-- **Household-event-triggered:** marriage, divorce, birth/adoption, death of a covered household member, dependent aging out, spouse beginning or ending employment, and a change in tax-dependent status.
-- **Continuous / scenario-triggered:** annual healthcare utilization, premiums, out-of-pocket expenses, employer contributions, HSA withdrawals, and changes in income assumptions.
+- **Age-triggered:** [Age] Medicare initial enrollment at 65 for most people; disability-based Medicare eligibility may occur earlier; HSA contribution eligibility changes when Medicare entitlement begins; the Medigap Open Enrollment Period begins when the individual is both 65 or older and enrolled in Part B.
+- **Employment / coverage-event-triggered:** [Event] retirement, termination, reduction in hours, spouse leaving work, employer plan termination, loss of dependent status, loss of other coverage, or a change from active employee to retiree coverage.
+- **Election-window-triggered:** [Date / window] COBRA election and payment deadlines; Marketplace Open Enrollment; Marketplace Special Enrollment Periods; Medicare Part B Special Enrollment Period; Part D enrollment and creditable-coverage deadlines; Medigap enrollment protections.
+- **Tax-year / income-triggered:** [Condition / threshold] Marketplace APTC estimates and tax-return reconciliation; annual federal poverty guidelines and applicable contribution percentages; annual plan premiums and deductibles; Medicare IRMAA lookback and thresholds.
+- **Household-event-triggered:** [Event] marriage, divorce, birth/adoption, death of a covered household member, dependent aging out, spouse beginning or ending employment, and a change in tax-dependent status.
+- **Continuous / scenario-triggered:** [Continuous] annual healthcare utilization, premiums, out-of-pocket expenses, employer contributions, HSA withdrawals, and changes in income assumptions.
 
 A strategy may have more than one trigger. For example, leaving work at age 64 can trigger loss of employer coverage, a Marketplace Special Enrollment Period, an 8-month Part B enrollment clock if Medicare eligibility has already begun, and an HSA contribution stop date if Part A is retroactive.
 
