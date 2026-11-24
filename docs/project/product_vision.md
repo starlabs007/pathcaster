@@ -103,13 +103,4 @@ The eight-category working taxonomy and its detailed research are maintained in 
 
 ## 4. Initial product implications / hypotheses
 
-These were the November 14 hypotheses. Their status against D1–D17 is noted on each item.
-
-- Treat rules and thresholds as **versioned, effective-dated data**, not constants embedded in calculation code. 2026 and 2027 contribution limits already illustrate annual changes. *(Adopted through D7 and D11.)*
-- Model each strategy as structured data: eligibility conditions, effective date / tax year, potential upside, risks and limitations, required inputs, dependencies, and source references. *(Working convention; see the catalog design convention in the strategy index.)*
-- Use progressive disclosure: simple visual summary first, then assumptions, year-by-year cash flows, tax details, and calculation explanations. *(Open hypothesis.)*
-- Keep planning scenarios separate from the base plan; make comparisons reversible and show deltas (retirement date, taxes, cash flow, balances, healthcare costs, failure / shortfall measures). *(Adopted by D4; outcome measures defined by D12.)*
-- Treat the user-designated P0 experience as a multi-timeline, branchable path model: a primary timeline plus recursively forked scenario timelines, with year-level steps and projected outcomes for each path. Strategy application can create or modify a branch; contextual suggestions by year are a candidate companion capability. Detailed UX is deferred to Phase 4 (UI/UX design) and technical modeling to Phase 3 (TAD/TDD). *(Core semantics set by D4 and D5.)*
-- Explain uncertainty and distinguish deterministic projections, historical backtests, and Monte Carlo simulations. *(Launch approach set by D12.)*
-- Avoid presenting a single "success score" without explaining what success means, what assumptions were used, and what the model does not include. *(Adopted by D12.)*
-- Design the product to support both conventional and early-retirement timelines without assuming everyone retires at 65 or starts withdrawals at 59½. *(Supported by D1 and D3.)*
+The open hypotheses, and the November 14 hypotheses that decisions have since adopted, are in the [decision log](../planning/decisions_and_hypotheses.md#working-hypotheses--recommendations-not-final-decisions). The earlier list from this section, with its status tags, is in the git history of this file (before November 24, 2026).
