@@ -2,7 +2,9 @@
 
 > Working-pass research prepared November 20, 2026. Rules, premiums, income thresholds, and coverage dates below are U.S. federal snapshots checked on the stated date. They are not permanent assumptions; reverify primary sources and applicable state rules before product use.
 
-## Category 5 — Healthcare planning (working pass complete)
+**Status:** Working pass complete.
+
+> **Decision status (November 23, 2026):** This research predates the D1–D17 product decisions. Where they conflict, the decisions in [`decisions_and_hypotheses.md`](../../planning/decisions_and_hypotheses.md) govern. Most relevant here: **D8** (user-entered plan costs; bounded federal PTC / Medicare / IRMAA estimates; no plan recommendations or state-assistance eligibility), **D11** (shared tax / healthcare / withdrawal coordination) and **D14** (no detailed diagnoses or health records). The Priority 1/2/3 lists below are pre-decision working recommendations; the current candidate launch boundary for this category is in [PRD discovery and decision pass §5](../../planning/prd_discovery_decision_pass.md#5-candidate-first-release-capability-boundary).
 
 **Objective:** Help users plan health-insurance coverage and healthcare costs across the transition from employment to retirement and through Medicare eligibility. The category should make coverage gaps, eligibility windows, premiums, cost sharing, tax-credit effects, HSA-funded medical spending, and Medicare enrollment decisions visible across the household timeline. It should compare user-defined coverage paths and surface deadlines and uncertainties without acting as an insurance broker, benefits administrator, or medical provider.
 
@@ -15,7 +17,7 @@
 - **Medicare-age households:** users comparing Original Medicare, Medicare Advantage, Part D, Medigap, and the effect of income-related premium adjustments.
 - **Analytical DIY users:** people who want to test healthcare cost assumptions, income scenarios, plan cost-sharing, and coverage start/end dates across multiple timelines.
 
-### 14.1 Category boundary — what belongs here and what does not
+## Category boundary — what belongs here and what does not
 
 Category 5 owns **healthcare coverage planning and the projected household cost of that coverage**. It should model coverage source, eligibility timing, premiums, plan cost sharing, Marketplace premium tax credits, HSA use for qualified medical spending, Medicare transition timing, Medicare coverage paths, and Medicare income-related premiums. It should consume tax, employment, and account information from other categories rather than duplicating their calculations.
 
@@ -34,7 +36,7 @@ Important distinctions:
 - **Marketplace premium tax credits are reconciled on the federal tax return.** An estimate of advance credits is not a guaranteed final subsidy; Category 2 owns the tax return calculation and reconciliation.
 - **HSA rules have distinct contribution and spending treatment.** Medicare entitlement stops HSA contribution eligibility, while certain Medicare premiums can be paid from HSA funds after age 65. These are separate rules with different dates and tax consequences.
 
-### 14.2 Strategy inventory
+## Strategy inventory
 
 Retain the following 9 strategies in the broad catalog. This is catalog coverage, not a commitment to implement every calculation or plan comparison in the first release.
 
@@ -50,7 +52,7 @@ Retain the following 9 strategies in the broad catalog. This is catalog coverage
 | 8 | Medicare IRMAA premium planning and income-change review | Estimating income-related Part B and Part D premiums and identifying when an SSA reconsideration may be relevant after a qualifying life-changing event | Higher-income Medicare households; users with Roth conversions or income changes |
 | 9 | Public coverage and Medicare cost-assistance screening | Flagging possible Medicaid, Medicare Savings Program, and Part D Extra Help pathways for users whose income/assets may qualify | Lower-income retirees, FIRE users, and people with limited resources; state-specific |
 
-### 14.3 Strategy notes and modeling implications
+## Strategy notes and modeling implications
 
 1. **Employer, spouse, and retiree coverage transition**
 
@@ -168,7 +170,7 @@ Retain the following 9 strategies in the broad catalog. This is catalog coverage
 
    **App scope:** Defer detailed calculations. Include educational prompts and official state/federal links, then direct the user to the state Medicaid agency, Medicare, or Social Security for an authoritative determination. Keep complex Medicaid planning, spend-down strategies, and asset-transfer advice out of scope.
 
-### 14.4 Trigger and timing classification
+## Trigger and timing classification
 
 Healthcare strategies require calendar, age, event, income, and coverage triggers. Do not rely on age alone.
 
@@ -181,7 +183,7 @@ Healthcare strategies require calendar, age, event, income, and coverage trigger
 
 A strategy may have more than one trigger. For example, leaving work at age 64 can trigger loss of employer coverage, a Marketplace Special Enrollment Period, an 8-month Part B enrollment clock if Medicare eligibility has already begun, and an HSA contribution stop date if Part A is retroactive.
 
-### 14.5 Key inputs and cross-category data
+## Key inputs and cross-category data
 
 **Household and person-level information**
 - Date of birth and Medicare eligibility basis for each person.
@@ -233,7 +235,7 @@ A strategy may have more than one trigger. For example, leaving work at age 64 c
 | Category 7 — Withdrawal / portfolio | User-selected funding and withdrawal assumptions | Healthcare cost cash needs and income/MAGI effects; Category 5 does not select the withdrawal strategy |
 | Category 8 — Risk / legacy | Long-term-care and survivor-planning context where appropriate | Medicare boundary notes and healthcare-cost assumptions; detailed LTC modeling remains in Category 8 |
 
-### 14.6 Proposed first-release prioritization
+## Proposed first-release prioritization
 
 The following are working product priorities, not finalized engineering estimates or release commitments.
 
@@ -258,7 +260,7 @@ The following are working product priorities, not finalized engineering estimate
 - Automated plan-document extraction or benefit ingestion, with user verification of every extracted term.
 - Enrollment transaction workflows or insurer-specific recommendations only after product scope, licensing, data agreements, and legal review. These are not required for a first release.
 
-### 14.7 Modeling boundaries and safety controls
+## Modeling boundaries and safety controls
 
 - **Educational estimation, not eligibility adjudication:** the app may estimate potential eligibility and show relevant deadlines, but the Marketplace, insurer, employer plan administrator, Medicare, Social Security, and state Medicaid agency make authoritative eligibility and coverage determinations.
 - **No medical advice:** do not diagnose, recommend treatment, or infer a person's medical condition. User-entered healthcare spending assumptions should be optional and support broad ranges without requiring diagnoses or medical records.
@@ -270,7 +272,7 @@ The following are working product priorities, not finalized engineering estimate
 - **Use explicit assumptions and ranges:** show premiums, cost sharing, and expected utilization separately. Label missing or user-entered plan terms and do not present an annual health-cost estimate as a maximum liability unless it is actually constrained by the plan rules.
 - **Respect category boundaries:** do not calculate HSA contribution eligibility in Category 5, optimize portfolio withdrawals, model long-term-care spend-down, or select Social Security/pension commencement.
 
-### 14.8 Rule and source examples verified for this handoff (United States)
+## Rule and source examples (United States)
 
 The following are examples of current rules and values checked November 20, 2026. They illustrate why healthcare planning must use versioned data; they are not a complete benefit-rule specification.
 
@@ -314,9 +316,7 @@ The following are examples of current rules and values checked November 20, 2026
 - Social Security Administration, *Medicare Income-Related Monthly Adjustment Amount (IRMAA)* and life-changing-event requests: https://www.ssa.gov/medicare/lower-irmaa
 - Medicare.gov, *Medicare Savings Programs*: https://www.medicare.gov/basics/costs/help/medicare-savings-programs
 
----
-
-### 14.9 Category 5 conclusions
+## Category 5 conclusions
 
 - Keep all 9 strategies in the broad catalog. The category should treat healthcare coverage as a year-by-year household planning dependency, not a single retirement-age checkbox.
 - Make coverage status person-specific. Each household member can have a different employer, Marketplace, Medicaid, or Medicare path and a different enrollment deadline.

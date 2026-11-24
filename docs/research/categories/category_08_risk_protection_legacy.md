@@ -2,7 +2,9 @@
 
 > Working-pass research prepared November 20, 2026. The federal rules and source examples below are U.S. snapshots checked on the stated date. Insurance contracts, estate documents, probate, Medicaid eligibility, property rights, and many inheritance rules depend on state law and individual circumstances. Reverify primary sources and obtain qualified legal, tax, insurance, and care-planning advice before product use.
 
-## Category 8 — Risk, protection, and legacy (working pass complete)
+**Status:** Working pass complete.
+
+> **Decision status (November 23, 2026):** This research predates the D1–D17 product decisions. Where they conflict, the decisions in [`decisions_and_hypotheses.md`](../../planning/decisions_and_hypotheses.md) govern. Most relevant here: **D13** (first-death / survivor projections, modeled longevity scenarios and care-cost shocks deferred to a later release; at most a lightweight educational readiness / beneficiary checklist), **D14** (no account credentials, full account numbers or beneficiary tax identifiers) and **D15** (no legal drafting, insurance recommendations, beneficiary changes or Medicaid determinations). The Priority 1 first-death scenario and the conclusion making it a core capability are superseded by D13 for the initial release. The Priority 1/2/3 lists below are pre-decision working recommendations; the current candidate launch boundary for this category is in [PRD discovery and decision pass §5](../../planning/prd_discovery_decision_pass.md#5-candidate-first-release-capability-boundary).
 
 **Objective:** Help users identify major risks to retirement security and household continuity, model the financial consequences of longevity, care needs, incapacity, and loss of a household member, and organize protection and legacy-planning decisions. The category should make the consequences of a major life event visible on the household's year-stepped timelines, including changes in income, spending, care costs, liquidity, control of assets, and intended transfers. It should support informed preparation and scenario comparison without drafting legal documents, determining legal eligibility, underwriting insurance, or recommending a specific insurance or estate-planning product.
 
@@ -15,7 +17,7 @@
 - **Family caregivers and intended beneficiaries:** people who need to understand potential care responsibilities, fiduciary roles, and the practical steps that may follow a death or incapacity.
 - **Analytical DIY users:** people who want to see how alternative care, survivor, insurance, and legacy assumptions change a household's projected financial position.
 
-### 17.1 Category boundary — what belongs here and what does not
+## Category boundary — what belongs here and what does not
 
 Category 8 owns **risk exposure, protection-gap analysis, care-needs and longevity assumptions, incapacity / household-continuity preparation, survivor balance-sheet scenarios, and estate / beneficiary planning**. It establishes the event assumptions and identifies the protection or transfer choices a household may want to investigate. Other categories calculate the tax, benefit, healthcare, and portfolio consequences.
 
@@ -39,7 +41,7 @@ Important distinctions:
 - **A financial power of attorney and a healthcare proxy are different authorities.** A trusted contact generally is not authorized to transact or control an account solely by being named as a trusted contact.
 - **A revocable living trust is not a universal substitute for a will or a general asset-protection / Medicaid-planning device.** Funding, title, state law, incapacity provisions, tax consequences, and beneficiary coordination must be reviewed by counsel.
 
-### 17.2 Strategy inventory
+## Strategy inventory
 
 Retain the following 10 strategies in the broad catalog. This is catalog coverage, not a commitment to implement every calculation, legal workflow, or insurance comparison in the first release.
 
@@ -56,7 +58,7 @@ Retain the following 10 strategies in the broad catalog. This is catalog coverag
 | 9 | Estate, lifetime-gift, and legacy-transfer planning | Capturing intended recipients, charitable bequests, lifetime gifts, and potential federal / state transfer-tax review needs | Households with substantial assets, family-business interests, or specific legacy goals |
 | 10 | Inheritance, estate administration, and beneficiary readiness | Preparing for executor / trustee responsibilities, inherited assets, retirement-account deadlines, documentation, and post-death financial tasks | Both; people who may administer or inherit an estate |
 
-### 17.3 Strategy notes and modeling implications
+## Strategy notes and modeling implications
 
 1. **Longevity and extended-horizon planning**
 
@@ -178,35 +180,7 @@ Retain the following 10 strategies in the broad catalog. This is catalog coverag
 
    **App scope:** Provide an educational readiness checklist and links to IRS / plan administrator resources. Category 8 tracks the intended transfer / responsible person; Category 7 calculates supported inherited-account gross distributions, and Category 2 calculates taxable amounts and filing consequences. Refer probate, trust administration, valuations, and disputed claims to qualified professionals.
 
-### 17.4 Proposed first-release prioritization
-
-The following are working product priorities, not finalized engineering estimates or release commitments.
-
-**Priority 1 — resilience and high-value readiness**
-- Alternative longevity horizons, with household members allowed to have different planning ages.
-- A first-death household scenario that updates household spending and accepts survivor income amounts from Category 6.
-- A basic long-term-care cost shock using user-entered care type, monthly cost, duration, and inflation assumptions.
-- A simple protection-gap worksheet for life / disability coverage based on household obligations, existing assets, and existing user-entered coverage.
-- A core readiness checklist for wills / trusts, durable financial power of attorney, healthcare proxy / advance directive, executor / trustee / agent, and beneficiary designations.
-- Basic beneficiary inventory with primary / contingent beneficiary review dates and institution contact links.
-
-**Priority 2 — more detailed care and legacy scenarios**
-- User-entered LTC insurance and hybrid-policy comparison using contract fields and neutral education.
-- Medicaid LTSS / estate-recovery education and state-specific referral links, without automated eligibility determination.
-- Inheritance and estate-administration checklist, including inherited retirement-account handoffs to Categories 7 and 2.
-- Federal estate / gift tax issue screening, including portability awareness, with Category 2 owning tax calculations.
-- Incapacity, caregiver coordination, financial-continuity, and financial-exploitation readiness checklist.
-
-**Priority 3 — specialized integrations and legal / insurance workflows**
-- State-specific Medicaid, probate, trust, community-property, elective-share, and beneficiary-law integrations.
-- Verified local LTSS cost datasets, provider / care-setting directories, and caregiver-support integrations.
-- Insurance policy ingestion, illustration analysis, underwriting / quote integrations, and insurer comparisons.
-- Complex trust, business succession, charitable remainder, family-limited entity, and multi-jurisdiction estate modeling.
-- Any automated legal-document creation, legal interpretation, insurance sales, product recommendations, or professional referrals that require regulated activity or commercial partnerships.
-
-These priorities should be revisited after the overall first-release scope, household model, and legal boundaries are decided.
-
-### 17.5 Trigger and timing classification
+## Trigger and timing classification
 
 - **Continuous / periodic review:** longevity horizon, policy coverage, beneficiary forms, ownership, estate documents, emergency contacts, and fiduciary roles should be reviewed periodically and after material changes.
 - **Age- and life-stage-triggered:** approaching retirement, loss of earned income, dependents becoming independent, Medicare age, or a change in a person's ability to manage finances can change protection needs.
@@ -217,7 +191,7 @@ These priorities should be revisited after the overall first-release scope, hous
 
 These triggers support contextual strategy discovery on the year-stepped planning timelines. They do not imply that every event can be predicted or that an automated recommendation is appropriate.
 
-### 17.6 Key inputs and app calculation boundaries
+## Key inputs and app calculation boundaries
 
 **Household and longevity inputs:**
 - Household members, dates of birth, relationships, dependents, domicile / state, retirement dates, and user-selected planning horizons.
@@ -254,7 +228,35 @@ These triggers support contextual strategy discovery on the year-stepped plannin
 - Federal / state estate-tax return preparation, gift-tax return preparation, inheritance-tax determinations, valuation of private businesses / real estate, and legal tax opinions.
 - Predictions of lifespan, cognitive decline, incapacity, or the timing of a death event.
 
-### 17.7 Modeling boundaries and safety controls
+## Proposed first-release prioritization
+
+The following are working product priorities, not finalized engineering estimates or release commitments.
+
+**Priority 1 — resilience and high-value readiness**
+- Alternative longevity horizons, with household members allowed to have different planning ages.
+- A first-death household scenario that updates household spending and accepts survivor income amounts from Category 6.
+- A basic long-term-care cost shock using user-entered care type, monthly cost, duration, and inflation assumptions.
+- A simple protection-gap worksheet for life / disability coverage based on household obligations, existing assets, and existing user-entered coverage.
+- A core readiness checklist for wills / trusts, durable financial power of attorney, healthcare proxy / advance directive, executor / trustee / agent, and beneficiary designations.
+- Basic beneficiary inventory with primary / contingent beneficiary review dates and institution contact links.
+
+**Priority 2 — more detailed care and legacy scenarios**
+- User-entered LTC insurance and hybrid-policy comparison using contract fields and neutral education.
+- Medicaid LTSS / estate-recovery education and state-specific referral links, without automated eligibility determination.
+- Inheritance and estate-administration checklist, including inherited retirement-account handoffs to Categories 7 and 2.
+- Federal estate / gift tax issue screening, including portability awareness, with Category 2 owning tax calculations.
+- Incapacity, caregiver coordination, financial-continuity, and financial-exploitation readiness checklist.
+
+**Priority 3 — specialized integrations and legal / insurance workflows**
+- State-specific Medicaid, probate, trust, community-property, elective-share, and beneficiary-law integrations.
+- Verified local LTSS cost datasets, provider / care-setting directories, and caregiver-support integrations.
+- Insurance policy ingestion, illustration analysis, underwriting / quote integrations, and insurer comparisons.
+- Complex trust, business succession, charitable remainder, family-limited entity, and multi-jurisdiction estate modeling.
+- Any automated legal-document creation, legal interpretation, insurance sales, product recommendations, or professional referrals that require regulated activity or commercial partnerships.
+
+These priorities should be revisited after the overall first-release scope, household model, and legal boundaries are decided.
+
+## Modeling boundaries and safety controls
 
 - **Keep survivor calculations modular:** Category 8 controls the scenario event and survivor balance-sheet context; Category 6 computes Social Security and plan-specific survivor payments, Category 5 computes health coverage / premium effects, Category 2 computes tax effects, and Category 7 projects portfolio withdrawals and sustainability.
 - **Separate death, incapacity, and care events:** these are different events with different legal authority, income, spending, and insurance consequences. Do not treat an incapacity scenario as a death / inheritance scenario.
@@ -271,7 +273,7 @@ These triggers support contextual strategy discovery on the year-stepped plannin
 
 The project's existing investment-advice boundary and need for specialist legal review remain relevant. Category 8 adds risks around legal practice, insurance solicitation, fiduciary / benefits advice, elder-law and Medicaid planning, and estate / gift tax advice. Feature presentation, marketing, data collection, and referrals all require review; a disclaimer alone does not resolve the regulatory or professional-practice boundary.
 
-### 17.8 Rule and source examples verified for this handoff (United States)
+## Rule and source examples (United States)
 
 The following are selected examples checked November 20, 2026. They illustrate why Category 8 needs state-aware rules and careful cross-category ownership. They are not a complete long-term-care, Medicaid, insurance, estate, or beneficiary calculator specification.
 
@@ -316,7 +318,7 @@ The following are selected examples checked November 20, 2026. They illustrate w
 - Internal Revenue Service, *Publication 551 — Basis of Assets*: https://www.irs.gov/publications/p551
 - U.S. Code, 42 U.S.C. § 1396p — Liens, adjustments and recoveries, and transfers of assets: https://www.govinfo.gov/content/pkg/USCODE-2024-title42/pdf/USCODE-2024-title42-chap7-subchapXIX-sec1396p.pdf
 
-### 17.9 Category 8 conclusions
+## Category 8 conclusions
 
 - Keep all 10 strategies in the broad Category 8 catalog. They cover longevity, care-cost exposure, insurance protection, survivor resilience, incapacity, legal readiness, beneficiary coordination, lifetime transfers, and estate administration.
 - Make Category 8 an event-and-readiness layer. It supplies the selected household event, care, survivor, ownership, and legacy assumptions to the other calculation categories rather than duplicating their engines.

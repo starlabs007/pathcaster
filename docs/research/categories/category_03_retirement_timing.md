@@ -2,7 +2,9 @@
 
 > Working-pass research extracted from the November 14, 2026 handoff. Rule values and sources are historical snapshots and must be reverified before product use.
 
-## Category 3 — Retirement timing and transition (working pass complete)
+**Status:** Working pass complete.
+
+> **Decision status (November 23, 2026):** This research predates the D1–D17 product decisions. Where they conflict, the decisions in [`decisions_and_hypotheses.md`](../../planning/decisions_and_hypotheses.md) govern. Most relevant here: **D2** (journey A, “Can I retire, and when?”), **D3** (independent dates for each of two adults) and **D5** (annual rows with month/day event precision). The Priority 1/2/3 lists below are pre-decision working recommendations; the current candidate launch boundary for this category is in [PRD discovery and decision pass §5](../../planning/prd_discovery_decision_pass.md#5-candidate-first-release-capability-boundary).
 
 **Objective:** Help users determine when and how to transition from employment into retirement, including whether to stop working entirely, reduce hours, accept an early-retirement offer, change work arrangements, or make a major household / housing transition. The category should compare different work-exit paths and their effects on income, benefits, savings, spending, and retirement readiness. It should not assume that stopping full-time work, claiming Social Security, starting a pension, and beginning portfolio withdrawals happen on the same date.
 
@@ -14,7 +16,7 @@
 - **Self-employed / small-business owners:** model a gradual wind-down, sale, succession, consulting transition, or cessation of business income; tax treatment of a sale remains a Category 2 cross-link.
 - **Analytical DIY users:** compare exact dates, year-by-year cash flows, employment milestones, and the resulting changes in the household plan.
 
-### 12.1 Category boundary — what belongs here and what does not
+## Category boundary — what belongs here and what does not
 
 Category 3 owns the **decision and sequencing of the work-to-retirement transition**. It combines inputs and results from other categories but should not duplicate their specialist calculations.
 
@@ -28,7 +30,7 @@ Category 3 owns the **decision and sequencing of the work-to-retirement transiti
 
 A foundational modeling distinction is that **the age or date work stops is not the same as the age or date retirement benefits begin**. SSA says a retirement benefit is based on the highest 35 years of earnings and the age benefits begin. Stopping before 35 years of covered earnings can leave zero years in the computation; stopping after 35 years can still matter when additional earnings replace lower-earning years. The work timeline should therefore feed Category 6 rather than assume the Social Security estimate is fixed once the user selects a claiming age. Source: SSA, *Your Retirement Age and When You Stop Working*.
 
-### 12.2 Strategy inventory
+## Strategy inventory
 
 Retain the following 7 strategies in the broad catalog. This is catalog coverage, not a commitment to implement all related calculations in the first release.
 
@@ -42,7 +44,7 @@ Retain the following 7 strategies in the broad catalog. This is catalog coverage
 | 6 | Early-retirement offers, severance, and voluntary separation incentives | Comparing a buyout / severance package with continued employment and alternative retirement dates | Conventional pre-retirees offered an incentive; event-triggered |
 | 7 | Housing, debt, and location changes at retirement | Comparing staying, downsizing, renting, relocating, or changing debt obligations as part of the transition | Both; especially households whose housing cost or location is a major retirement lever |
 
-### 12.3 Strategy notes and modeling implications
+## Strategy notes and modeling implications
 
 1. **Retirement-date and work-exit optimization:** Compare at least several candidate work-exit years (and, where plan rules matter, selected months / exact dates). For each path, model earned income, savings contributions, employer match, vesting, pension-service accrual where applicable, benefit-start assumptions supplied by Category 6, healthcare transition assumptions from Category 5, taxes from Category 2, and the years / amount of portfolio funding required. An additional year of work can improve the plan through salary, savings, employer benefits, and a shorter retirement horizon; it can also delay time away from work and may not be desirable for health, caregiving, or personal reasons. Show marginal effects of each additional year rather than labeling one date universally optimal. The user should be able to compare a preferred date with a financially stronger date and see the trade-off. 
 
@@ -66,28 +68,7 @@ Retain the following 7 strategies in the broad catalog. This is catalog coverage
 
 7. **Housing, debt, and location changes at retirement:** Compare staying in the current home, downsizing, selling and renting, relocating, paying off or retaining a mortgage, or making other material housing changes. Capture estimated transaction / moving costs, sale price and mortgage payoff, replacement housing cost, property tax, insurance, HOA / maintenance, utilities, debt payment and interest, rent inflation, and any one-time renovations. Separate liquid proceeds from ongoing expense changes. A mortgage payoff can lower cash outflow but also consume assets that could remain liquid or invested; the app should compare user-supplied alternatives rather than recommend paying off all debt. A relocation scenario can affect state income taxes (Category 2), healthcare access / insurance costs (Category 5), and family / legacy considerations (Category 8). Residency and state tax conclusions require jurisdiction-specific rules and professional advice where facts are disputed.
 
-### 12.4 Proposed first-release prioritization
-
-**Priority 1 — foundational transition scenarios to support the core retirement planner**
-- Compare candidate retirement / work-exit years and show year-by-year changes in earned income, savings, employer contributions, benefits inputs, cash-flow gaps, and projected retirement readiness.
-- Model reduced-hours / part-time work and a simple continuing-work or consulting income stream, including duration and a return-to-work scenario.
-- Support different work-exit dates for two adults in a household.
-- Show a transition-year cash-flow view with one-time versus recurring income / expense items.
-
-**Priority 2 — useful decision support with employer-specific or specialized inputs**
-- Employer exit checklist for vesting, plan documents, compensation awards, service milestones, and benefit election deadlines.
-- Severance / voluntary-retirement-offer comparison using user-entered offer terms.
-- Housing, debt-payoff, downsizing, and relocation scenarios using user-entered values.
-
-**Priority 3 — advanced or plan / jurisdiction-specific calculations**
-- Automated interpretation of employer plan documents, stock-award agreements, or nonqualified deferred-compensation terms.
-- Detailed employment-contract or severance legal review.
-- Full state-specific residency and property transaction tax analysis.
-- Detailed public-sector or union-specific pension / phased-retirement program rules beyond user-supplied estimates or links to official administrators.
-
-These are proposed product priorities, not engineering estimates. Category 3 can deliver substantial value by coordinating assumptions and exposing date-sensitive choices even when a given pension, tax, or health-care calculation remains owned by another category.
-
-### 12.5 Trigger and timing classification
+## Trigger and timing classification
 
 - **Continuous / scenario-driven:** retirement-date selection, part-time work, consulting income, spending changes, housing costs, debt, and household work sequencing.
 - **Age-triggered:** age-related retirement-plan or public-benefit milestones; detailed rules belong to Categories 4, 5, and 6.
@@ -98,7 +79,7 @@ These are proposed product priorities, not engineering estimates. Category 3 can
 
 A strategy may have several trigger types. For example, a retirement date can be continuous as a scenario input but also constrained by a pension service milestone or an employer's annual equity vesting date.
 
-### 12.6 Key inputs and app calculation boundaries
+## Key inputs and app calculation boundaries
 
 **Core person / household inputs:**
 - Date of birth, household composition, filing status, current age, desired retirement date / age, and separate work-exit and benefit-start dates for each adult.
@@ -130,7 +111,28 @@ A strategy may have several trigger types. For example, a retirement date can be
 
 The strategy engine should distinguish **user-entered assumptions**, **employer-confirmed facts**, **government rule data**, and **app estimates**. A plan rule entered by the user should not be presented as a universal rule or as verified merely because a date was typed into the app.
 
-### 12.7 Rule and source examples verified for this handoff (United States)
+## Proposed first-release prioritization
+
+**Priority 1 — foundational transition scenarios to support the core retirement planner**
+- Compare candidate retirement / work-exit years and show year-by-year changes in earned income, savings, employer contributions, benefits inputs, cash-flow gaps, and projected retirement readiness.
+- Model reduced-hours / part-time work and a simple continuing-work or consulting income stream, including duration and a return-to-work scenario.
+- Support different work-exit dates for two adults in a household.
+- Show a transition-year cash-flow view with one-time versus recurring income / expense items.
+
+**Priority 2 — useful decision support with employer-specific or specialized inputs**
+- Employer exit checklist for vesting, plan documents, compensation awards, service milestones, and benefit election deadlines.
+- Severance / voluntary-retirement-offer comparison using user-entered offer terms.
+- Housing, debt-payoff, downsizing, and relocation scenarios using user-entered values.
+
+**Priority 3 — advanced or plan / jurisdiction-specific calculations**
+- Automated interpretation of employer plan documents, stock-award agreements, or nonqualified deferred-compensation terms.
+- Detailed employment-contract or severance legal review.
+- Full state-specific residency and property transaction tax analysis.
+- Detailed public-sector or union-specific pension / phased-retirement program rules beyond user-supplied estimates or links to official administrators.
+
+These are proposed product priorities, not engineering estimates. Category 3 can deliver substantial value by coordinating assumptions and exposing date-sensitive choices even when a given pension, tax, or health-care calculation remains owned by another category.
+
+## Rule and source examples (United States)
 
 | Topic | Verified planning implication | Category ownership |
 |---|---|---|
@@ -143,17 +145,6 @@ The strategy engine should distinguish **user-entered assumptions**, **employer-
 | Severance | Federal FLSA does not generally require severance pay; it is a matter of agreement between the employer and employee / representative | Category 3 models the written package; legal interpretation is external |
 
 The 2026 Social Security earnings-test amounts above are examples only. All Social Security earnings-test limits and plan / employment rules must be maintained as effective-dated data. The figures are not a retirement-age threshold and should not be generalized to people already at or beyond FRA. The annual earnings test is separate from the income-tax treatment of benefits (Category 2).
-
-### 12.8 Category 3 conclusions
-
-- Keep 7 strategies in the broad Category 3 catalog. Category 3 is the transition orchestrator, not the owner of every pension, tax, health-insurance, Social Security, or withdrawal calculation triggered by leaving work.
-- Treat work cessation, Social Security claiming, pension commencement, Medicare / healthcare transition, and portfolio withdrawals as distinct dates and decisions. Users should be able to set them independently for each adult.
-- Make retirement-date comparison a core capability: show the incremental effect of another year of work, not just an age-based retirement target.
-- Include phased / part-time work and staggered couple retirement among the foundational scenarios; they are not edge cases for a product serving both conventional pre-retirees and FIRE users.
-- Build an employer exit checklist around vesting, plan documents, compensation events, and deadlines. Keep employer plan terms explicitly user-entered or verified; don't assume universal benefits or severance formulas.
-- Treat housing, debt, and relocation as optional scenario levers with clear one-time and recurring cash-flow effects; state tax and healthcare impacts cross-link to Categories 2 and 5.
-- Use Priority 1/2/3 as the working product sequence. Keep detailed plan interpretation, employment-law advice, pension actuarial work, and full state-specific calculations outside the initial calculation scope.
-- Store every date-sensitive rule with source, effective date, jurisdiction, applicable plan / employment type, and last-verified date. Preserve the source's uncertainty and plan-specific qualifications in user-facing explanations.
 
 **Sources consulted for Category 3 (checked November 14, 2026):**
 
@@ -168,4 +159,13 @@ The 2026 Social Security earnings-test amounts above are examples only. All Soci
 - U.S. Department of Labor, *Severance Pay*: https://www.dol.gov/general/topic/benefits-other/severancepay
 - U.S. Office of Personnel Management, *Learn More About Phased Retirement Benefits* (federal employees only): https://www.opm.gov/support/retirement/faq/phased-retirement/
 
----
+## Category 3 conclusions
+
+- Keep 7 strategies in the broad Category 3 catalog. Category 3 is the transition orchestrator, not the owner of every pension, tax, health-insurance, Social Security, or withdrawal calculation triggered by leaving work.
+- Treat work cessation, Social Security claiming, pension commencement, Medicare / healthcare transition, and portfolio withdrawals as distinct dates and decisions. Users should be able to set them independently for each adult.
+- Make retirement-date comparison a core capability: show the incremental effect of another year of work, not just an age-based retirement target.
+- Include phased / part-time work and staggered couple retirement among the foundational scenarios; they are not edge cases for a product serving both conventional pre-retirees and FIRE users.
+- Build an employer exit checklist around vesting, plan documents, compensation events, and deadlines. Keep employer plan terms explicitly user-entered or verified; don't assume universal benefits or severance formulas.
+- Treat housing, debt, and relocation as optional scenario levers with clear one-time and recurring cash-flow effects; state tax and healthcare impacts cross-link to Categories 2 and 5.
+- Use Priority 1/2/3 as the working product sequence. Keep detailed plan interpretation, employment-law advice, pension actuarial work, and full state-specific calculations outside the initial calculation scope.
+- Store every date-sensitive rule with source, effective date, jurisdiction, applicable plan / employment type, and last-verified date. Preserve the source's uncertainty and plan-specific qualifications in user-facing explanations.

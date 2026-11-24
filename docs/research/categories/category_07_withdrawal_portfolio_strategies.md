@@ -2,7 +2,9 @@
 
 > Working-pass research prepared November 20, 2026. U.S. retirement-income rules and research examples below are snapshots checked on the stated date. Portfolio-return assumptions and withdrawal-rate estimates are model-dependent, not guarantees; reverify legal rules and current research before product use.
 
-## Category 7 — Withdrawal and portfolio strategies (working pass complete)
+**Status:** Working pass complete.
+
+> **Decision status (November 23, 2026):** This research predates the D1–D17 product decisions. Where they conflict, the decisions in [`decisions_and_hypotheses.md`](../../planning/decisions_and_hypotheses.md) govern. Most relevant here: **D10** (user-selected fixed-real / percentage methods; validated original-owner RMDs only), **D11** (shared annual orchestration), **D12** (deterministic projection plus named stress cases; outcome definitions) and **D15** (no security selection or personalized allocation). The conclusion that the simulation approach remains open is superseded by D12. The Priority 1/2/3 lists below are pre-decision working recommendations; the current candidate launch boundary for this category is in [PRD discovery and decision pass §5](../../planning/prd_discovery_decision_pass.md#5-candidate-first-release-capability-boundary).
 
 **Objective:** Help users translate accumulated assets into a sustainable, understandable retirement cash-flow plan. The category should model the amount that must come from the portfolio after wages and guaranteed-income sources, compare withdrawal methods, show how portfolio risk and market-return sequences affect spending, and help users understand the trade-offs among liquidity, current spending, future purchasing power, and remaining assets. It should support both conventional retirement horizons and the longer horizons common to FIRE.
 
@@ -14,7 +16,7 @@
 - **Variable-spending households:** people willing to make discretionary spending adjustments when markets, inflation, or household circumstances change.
 - **Analytical DIY users:** people who want to compare withdrawal policies, asset-allocation assumptions, historical sequences, stress scenarios, and projected portfolio outcomes.
 
-### 16.1 Category boundary — what belongs here and what does not
+## Category boundary — what belongs here and what does not
 
 Category 7 owns **portfolio withdrawal sequencing, retirement spending methods funded by investments, portfolio allocation and rebalancing assumptions, and the sustainability analysis of portfolio-funded cash flows**. It determines how much the portfolio is asked to provide, which user-selected withdrawal policy is being tested, and how the investment portfolio changes over time. It consumes income, spending, tax, coverage, and access assumptions from other categories rather than duplicating their calculations.
 
@@ -35,7 +37,7 @@ Important distinctions:
 - **Average return alone is insufficient.** When withdrawals occur, the order of returns matters. Poor returns early in retirement can impair the portfolio because withdrawals leave fewer assets to participate in a recovery.
 - **There is no universal optimal asset allocation or withdrawal sequence.** Results depend on horizon, spending flexibility, guaranteed income, tax status, account restrictions, risk capacity, inflation, fees, and the user's goals.
 
-### 16.2 Strategy inventory
+## Strategy inventory
 
 Retain the following 10 strategies in the broad catalog. This is catalog coverage, not a commitment to implement every calculation or portfolio comparison in the first release.
 
@@ -52,7 +54,7 @@ Retain the following 10 strategies in the broad catalog. This is catalog coverag
 | 9 | Rebalancing and withdrawal-source management | Maintaining a user-selected target allocation and coordinating withdrawals with cash flows or overweight asset classes | Both; users with multiple asset classes or accounts |
 | 10 | Portfolio sustainability and stress testing | Evaluating whether planned withdrawals remain supportable across deterministic, historical, and stochastic return / inflation scenarios | Both; foundational analytical capability for longer retirement horizons |
 
-### 16.3 Strategy notes and modeling implications
+## Strategy notes and modeling implications
 
 1. **Portfolio-funded spending-gap planning**
 
@@ -154,34 +156,7 @@ Retain the following 10 strategies in the broad catalog. This is catalog coverag
 
    **App scope:** Report more than a single success score: probability or count of portfolio depletion under stated assumptions, years and amount of spending shortfall, essential-spending coverage, lowest projected real balance, after-tax income where supported, and ending assets / bequest range. Define success explicitly and keep portfolio survival separate from spending adequacy.
 
-### 16.4 Proposed first-release prioritization
-
-The following are working product priorities, not finalized engineering estimates or release commitments.
-
-**Priority 1 — core annual cash-flow and withdrawal simulation**
-- Calculate the portfolio-funded spending gap using wage / work income from Category 3, healthcare costs from Category 5, and gross guaranteed-income streams from Category 6.
-- Support an initial fixed-real-dollar withdrawal method, a user-selected percentage-of-current-balance method, and a basic RMD calculation / input workflow for supported account types.
-- Track balances by taxable, tax-deferred, and Roth account type; allow transparent withdrawal-order scenarios and pass gross distribution amounts to Category 2 for tax results.
-- Accept user-entered broad asset allocation, return, inflation, and fee assumptions. Include a basic diversified portfolio model without recommending securities or a specific allocation.
-- Provide deterministic sequence-risk scenarios, including a poor early-retirement return sequence and an inflation shock, and show spending / balance effects by year.
-- Display essential versus discretionary spending, portfolio withdrawals, taxes, and ending balances separately.
-
-**Priority 2 — flexible spending and richer risk analysis**
-- Add user-configurable spending guardrails, annual increase / decrease caps, and discretionary-spending floors / ceilings.
-- Add cash spending-fund and bucket scenarios, including target reserve size and replenishment rules.
-- Add historical rolling-period backtests and Monte Carlo or comparable stochastic analysis, with explicit assumptions and outcome distributions.
-- Add user-controlled static versus glidepath allocation comparisons, including educational bond-tent scenarios and allocation-band rebalancing.
-- Improve RMD coordination, multiple account-owner / household scenarios, and advanced tax-aware withdrawal sequencing in collaboration with Category 2.
-
-**Priority 3 — advanced automation and specialized methods**
-- Account aggregation, holdings-level data, tax-lot-aware withdrawal sourcing, and direct financial-institution integrations.
-- Advanced dynamic guardrail research, more specialized bucket maintenance rules, and detailed multi-account distribution optimization.
-- Sophisticated asset-class correlation / capital-market assumptions and customized historical / stochastic scenario libraries.
-- Any automated portfolio construction, security-level investment recommendations, trading, or compensated referrals should remain deferred pending specialist legal, compliance, data, and product review.
-
-These priorities should be revisited after the project's overall first-release scope and simulation approach are decided.
-
-### 16.5 Trigger and timing classification
+## Trigger and timing classification
 
 - **Continuous / annual review:** spending needs, portfolio withdrawals, cash reserve, allocation drift, and rebalancing can be reviewed each planning year and after material changes.
 - **Retirement-transition-triggered:** the first portfolio withdrawal, change in work status, end of employment income, or start of a new spending phase changes the funding gap.
@@ -192,7 +167,7 @@ These priorities should be revisited after the project's overall first-release s
 
 These trigger types support strategy discovery along the year-stepped, forkable planning timelines. They do not prescribe detailed timeline UX or imply that every market movement should generate an alert.
 
-### 16.6 Key inputs and app calculation boundaries
+## Key inputs and app calculation boundaries
 
 **Household and spending inputs:**
 - Household members, dates of birth, filing status, retirement dates, and the selected planning horizon for each person.
@@ -223,7 +198,34 @@ These trigger types support strategy discovery along the year-stepped, forkable 
 - Guaranteed return, guaranteed withdrawal rate, guaranteed lifetime income, or a claim that an investment mix eliminates market / longevity risk.
 - Any optimization that purports to identify the single best investment strategy for an individual without specialist legal and regulatory review.
 
-### 16.7 Modeling boundaries and safety controls
+## Proposed first-release prioritization
+
+The following are working product priorities, not finalized engineering estimates or release commitments.
+
+**Priority 1 — core annual cash-flow and withdrawal simulation**
+- Calculate the portfolio-funded spending gap using wage / work income from Category 3, healthcare costs from Category 5, and gross guaranteed-income streams from Category 6.
+- Support an initial fixed-real-dollar withdrawal method, a user-selected percentage-of-current-balance method, and a basic RMD calculation / input workflow for supported account types.
+- Track balances by taxable, tax-deferred, and Roth account type; allow transparent withdrawal-order scenarios and pass gross distribution amounts to Category 2 for tax results.
+- Accept user-entered broad asset allocation, return, inflation, and fee assumptions. Include a basic diversified portfolio model without recommending securities or a specific allocation.
+- Provide deterministic sequence-risk scenarios, including a poor early-retirement return sequence and an inflation shock, and show spending / balance effects by year.
+- Display essential versus discretionary spending, portfolio withdrawals, taxes, and ending balances separately.
+
+**Priority 2 — flexible spending and richer risk analysis**
+- Add user-configurable spending guardrails, annual increase / decrease caps, and discretionary-spending floors / ceilings.
+- Add cash spending-fund and bucket scenarios, including target reserve size and replenishment rules.
+- Add historical rolling-period backtests and Monte Carlo or comparable stochastic analysis, with explicit assumptions and outcome distributions.
+- Add user-controlled static versus glidepath allocation comparisons, including educational bond-tent scenarios and allocation-band rebalancing.
+- Improve RMD coordination, multiple account-owner / household scenarios, and advanced tax-aware withdrawal sequencing in collaboration with Category 2.
+
+**Priority 3 — advanced automation and specialized methods**
+- Account aggregation, holdings-level data, tax-lot-aware withdrawal sourcing, and direct financial-institution integrations.
+- Advanced dynamic guardrail research, more specialized bucket maintenance rules, and detailed multi-account distribution optimization.
+- Sophisticated asset-class correlation / capital-market assumptions and customized historical / stochastic scenario libraries.
+- Any automated portfolio construction, security-level investment recommendations, trading, or compensated referrals should remain deferred pending specialist legal, compliance, data, and product review.
+
+These priorities should be revisited after the project's overall first-release scope and simulation approach are decided.
+
+## Modeling boundaries and safety controls
 
 - **No universal safe withdrawal rate:** label the initial rate as an assumption / benchmark tied to a stated horizon, portfolio mix, inflation method, fee assumption, and outcome definition. Never call it guaranteed or suitable for every user.
 - **Separate return and withdrawal assumptions:** users should be able to inspect the portfolio return path and the withdrawal rule independently. A fixed 4% initial withdrawal is not the same as earning a 4% return or withdrawing 4% of the current balance every year.
@@ -237,7 +239,7 @@ These trigger types support strategy discovery along the year-stepped, forkable 
 
 The project already identifies specialist legal review as necessary for the investment-advice boundary. Category 7 makes that review especially important because withdrawal, asset-allocation, and rebalancing features can move from general education and scenario modeling toward personalized investment recommendations depending on the user experience, marketing, and how the calculations are presented. A disclaimer alone does not determine the regulatory status.
 
-### 16.8 Rule and source examples verified for this handoff (United States)
+## Rule and source examples (United States)
 
 The following are selected rule and research examples checked November 20, 2026. They demonstrate why withdrawal strategies must be assumption-driven and why statutory distribution rules should be separated from portfolio sustainability analysis. They are not a complete calculation specification.
 
@@ -270,7 +272,7 @@ The following are selected rule and research examples checked November 20, 2026.
 - Financial Planning Association, Jonathan T. Guyton and William J. Klinger, *Decision Rules and Maximum Initial Withdrawal Rates*, *Journal of Financial Planning* (March 2006): https://www.financialplanningassociation.org/article/journal/MAR06-decision-rules-and-maximum-initial-withdrawal-rates
 - Wade D. Pfau, *The Four Approaches to Managing Retirement Income Risk* (2019): https://papers.ssrn.com/sol3/papers.cfm?abstract_id=3501673
 
-### 16.9 Category 7 conclusions
+## Category 7 conclusions
 
 - Keep all 10 strategies in the broad Category 7 catalog. They cover the full drawdown lifecycle, from determining the portfolio-funded spending gap through withdrawal-policy selection, account sourcing, sequence-risk responses, allocation, and ongoing monitoring.
 - Make the portfolio-funded spending gap the core calculation. The app should combine the user's spending assumptions with wage income from Category 3, healthcare costs from Category 5, and guaranteed-income cash flows from Category 6 before calculating portfolio withdrawals.

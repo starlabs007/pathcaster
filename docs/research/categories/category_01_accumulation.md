@@ -2,7 +2,9 @@
 
 > Working-pass research extracted from the November 14, 2026 handoff. Rule values and sources are historical snapshots and must be reverified before product use.
 
-## Category 1 — Accumulation and savings optimization (working pass complete)
+**Status:** Working pass complete.
+
+> **Decision status (November 23, 2026):** This research predates the D1–D17 product decisions. Where they conflict, the decisions in [`decisions_and_hypotheses.md`](../../planning/decisions_and_hypotheses.md) govern. Most relevant here: **D6** (manual entry; account, plan and Roth distinctions) and **D7** (federal-only tax estimates, relevant to Traditional / Roth comparisons). The Priority 1/2/3 lists below are pre-decision working recommendations; the current candidate launch boundary for this category is in [PRD discovery and decision pass §5](../../planning/prd_discovery_decision_pass.md#5-candidate-first-release-capability-boundary).
 
 **Objective:** Help users maximize the resources available to fund retirement through effective savings, contribution, and account-selection decisions during their working years.
 
@@ -10,7 +12,17 @@
 - **Conventional pre-retirees:** maximize contributions during the final high-earning years, use catch-up provisions, and improve tax efficiency.
 - **FIRE planners:** maximize savings rates, use tax-advantaged accounts efficiently, and build enough accessible assets to support an earlier retirement.
 
-### 10.1 Strategy inventory
+## Category boundary — what belongs here and what does not
+
+- **Roth conversions** belong primarily in Category 2 (Tax optimization), not here. Traditional-versus-Roth contribution decisions remain in Category 1 because they concern the initial contribution choice.
+- **Tax-loss harvesting and tax-gain harvesting** belong primarily in Category 2.
+- **Asset allocation and rebalancing** belong primarily in Category 7, although fee effects may be cross-linked to this category.
+- **Rule of 55, 72(t), and Roth conversion ladders** belong primarily in Category 4 (Early retirement and bridge funding), with relevant tax cross-links.
+- **ACA coverage and Medicare planning** belong primarily in Category 5; HSA accumulation is listed here because it is an accumulation/account strategy.
+- **Taxable brokerage accumulation** belongs here, with a strong Category 4 bridge-funding relationship.
+- **Spending reduction** is better treated as a cross-cutting planning lever than as an account-specific accumulation strategy.
+
+## Strategy inventory
 
 Retain the following 12 strategies in the broad catalog. This is catalog coverage, not a commitment to implement full calculations for every strategy in the first release.
 
@@ -29,7 +41,7 @@ Retain the following 12 strategies in the broad catalog. This is catalog coverag
 | 11 | Taxable brokerage accumulation | Building flexible assets outside retirement accounts, including assets that may help bridge early retirement | Both; especially FIRE planners |
 | 12 | Investment and plan fee optimization | Understanding the long-term effect of plan administration fees, advisory fees, and investment expenses | Both |
 
-### 10.2 Strategy notes and modeling implications
+## Strategy notes and modeling implications
 
 1. **Employer match maximization:** Model the employer's matching formula, compensation definition, contribution timing, vesting, and true-up rules. Show the potential value of capturing the match and the potential cost of leaving match dollars unclaimed. A headline match percentage alone is insufficient to determine the value to a specific user.
 
@@ -55,7 +67,18 @@ Retain the following 12 strategies in the broad catalog. This is catalog coverag
 
 12. **Fee optimization:** Let users model expense assumptions and their cumulative effects. Keep this user-controlled and educational; do not turn it into security- or fund-specific buy/sell recommendations. It may also cross-link to Category 7 (Withdrawal and portfolio strategies).
 
-### 10.3 Proposed first-release prioritization
+## Trigger and timing classification
+
+Use more than age-only triggers when surfacing strategies. A useful cross-catalog classification is:
+
+- **Continuous:** can be adjusted or evaluated across many years (e.g., contribution rate, taxable savings, fees).
+- **Age-triggered:** becomes available or changes at a relevant age (e.g., catch-up contributions).
+- **Condition-triggered:** depends on income, filing status, account type, health-plan coverage, employer plan provisions, or employment status.
+- **Event-triggered:** becomes relevant after a life or work event (e.g., changing employers, leaving employment, becoming self-employed, or enrolling in a qualifying health plan).
+
+A strategy may have multiple trigger types. These classifications support future strategy discovery along the user's year-stepped planning paths; they do not prescribe the detailed timeline UI or implementation.
+
+## Proposed first-release prioritization
 
 The discussion produced the following working priorities:
 
@@ -79,36 +102,7 @@ The discussion produced the following working priorities:
 
 These are proposed product priorities for discussion, not finalized engineering estimates or immutable release commitments.
 
-### 10.4 Trigger and timing classification
-
-Use more than age-only triggers when surfacing strategies. A useful cross-catalog classification is:
-
-- **Continuous:** can be adjusted or evaluated across many years (e.g., contribution rate, taxable savings, fees).
-- **Age-triggered:** becomes available or changes at a relevant age (e.g., catch-up contributions).
-- **Condition-triggered:** depends on income, filing status, account type, health-plan coverage, employer plan provisions, or employment status.
-- **Event-triggered:** becomes relevant after a life or work event (e.g., changing employers, leaving employment, becoming self-employed, or enrolling in a qualifying health plan).
-
-A strategy may have multiple trigger types. These classifications support future strategy discovery along the user's year-stepped planning paths; they do not prescribe the detailed timeline UI or implementation.
-
-### 10.5 Category boundaries and cross-links
-
-- **Roth conversions** belong primarily in Category 2 (Tax optimization), not here. Traditional-versus-Roth contribution decisions remain in Category 1 because they concern the initial contribution choice.
-- **Tax-loss harvesting and tax-gain harvesting** belong primarily in Category 2.
-- **Asset allocation and rebalancing** belong primarily in Category 7, although fee effects may be cross-linked to this category.
-- **Rule of 55, 72(t), and Roth conversion ladders** belong primarily in Category 4 (Early retirement and bridge funding), with relevant tax cross-links.
-- **ACA coverage and Medicare planning** belong primarily in Category 5; HSA accumulation is listed here because it is an accumulation/account strategy.
-- **Taxable brokerage accumulation** belongs here, with a strong Category 4 bridge-funding relationship.
-- **Spending reduction** is better treated as a cross-cutting planning lever than as an account-specific accumulation strategy.
-
-### 10.6 Category 1 conclusions
-
-- Keep all 12 strategies in the broad catalog.
-- Do not equate catalog breadth with first-release calculation depth. The catalog can explain a strategy even when the app initially supports only a basic estimate or an external professional referral.
-- Use the Priority 1/2/3 grouping above as the current working implementation sequence.
-- Treat strategy entries as structured, versioned records with eligibility conditions, tax-year/effective-date validity, required inputs, potential effects, trade-offs, dependencies, calculation capability, and primary references.
-- Use tags and cross-links so users can discover a strategy from multiple objectives or life stages without creating duplicate records.
-
-**Tax-year examples verified for this handoff (United States):**
+## Rule and source examples (United States)
 
 | Limit / threshold | 2026 | 2027 |
 |---|---:|---:|
@@ -121,6 +115,12 @@ A strategy may have multiple trigger types. These classifications support future
 
 The 2027 age-50+ IRA catch-up limit is $1,100. Certain SIMPLE plan limits and catch-up amounts differ from the general 401(k)/403(b)/governmental 457(b) figures. The Roth catch-up wage threshold for 2026 is based on 2025 FICA wages and is $150,000; the threshold used for 2027 is based on 2026 FICA wages and is $155,000. These are examples, not a complete limits table. All statutory limits, income thresholds, plan rules, and effective dates must be maintained as tax-year-specific source data and reverified before use.
 
-**Sources consulted for these examples and rules:** IRS 2027 retirement-plan announcement (November 12, 2026); IRS Notice 2026-66; IRS Notice 2025-67; IRS Revenue Procedure 2025-19 (2026 HSA limits); IRS Revenue Procedure 2026-24 (2027 HSA limits); IRS Instructions for Form 8606; IRS Publications 590-A and 560. Direct URLs are listed in Section 9.
+**Sources consulted for these examples and rules:** IRS 2027 retirement-plan announcement (November 12, 2026); IRS Notice 2026-66; IRS Notice 2025-67; IRS Revenue Procedure 2025-19 (2026 HSA limits); IRS Revenue Procedure 2026-24 (2027 HSA limits); IRS Instructions for Form 8606; IRS Publications 590-A and 560. Direct URLs are listed in [`initial_sources.md`](../initial_sources.md).
 
----
+## Category 1 conclusions
+
+- Keep all 12 strategies in the broad catalog.
+- Do not equate catalog breadth with first-release calculation depth. The catalog can explain a strategy even when the app initially supports only a basic estimate or an external professional referral.
+- Use the Priority 1/2/3 grouping above as the current working implementation sequence.
+- Treat strategy entries as structured, versioned records with eligibility conditions, tax-year/effective-date validity, required inputs, potential effects, trade-offs, dependencies, calculation capability, and primary references.
+- Use tags and cross-links so users can discover a strategy from multiple objectives or life stages without creating duplicate records.

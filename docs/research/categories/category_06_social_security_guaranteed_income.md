@@ -2,7 +2,9 @@
 
 > Working-pass research prepared November 20, 2026. Benefit rules, wage limits, premium limits, and plan protections below are U.S. federal snapshots checked on the stated date. They are not permanent assumptions; reverify primary sources and applicable plan terms before product use.
 
-## Category 6 — Social Security and guaranteed income (working pass complete)
+**Status:** Working pass complete.
+
+> **Decision status (November 23, 2026):** This research predates the D1–D17 product decisions. Where they conflict, the decisions in [`decisions_and_hypotheses.md`](../../planning/decisions_and_hypotheses.md) govern. Most relevant here: **D9** (user-entered SSA estimates and administrator pension quotes; no full SSA formula, live annuity quotes or QLAC calculator) and **D13** (survivor-benefit and pension-survivor calculations deferred to a later release). Statements below that make household survivor outcomes first-class describe the eventual scope, not the initial release. The Priority 1/2/3 lists below are pre-decision working recommendations; the current candidate launch boundary for this category is in [PRD discovery and decision pass §5](../../planning/prd_discovery_decision_pass.md#5-candidate-first-release-capability-boundary).
 
 **Objective:** Help users understand and model the timing, amount, and household consequences of Social Security retirement and family benefits, employer pension commencement and payment elections, and private lifetime-income products. The category should show how these income sources interact across a household's retirement timeline, including survivor income and longevity protection. It should compare user-controlled scenarios without asserting that one claiming age, pension form, or annuity purchase is universally optimal.
 
@@ -15,7 +17,7 @@
 - **People with substantial tax-deferred or taxable assets:** users evaluating whether some assets might be exchanged for lifetime income through a private annuity or QLAC.
 - **Analytical DIY users:** people who want to compare exact claiming months, income streams, pension payment forms, survivor outcomes, and the risks or trade-offs of guaranteed income.
 
-### 15.1 Category boundary — what belongs here and what does not
+## Category boundary — what belongs here and what does not
 
 Category 6 owns **Social Security benefit estimation / claiming choices, employer pension benefit commencement and payout elections, and private annuity / guaranteed-income comparisons**. It determines projected benefit amounts and start dates, explains eligibility and payment-form rules, and passes the resulting guaranteed-income cash flows to the rest of the plan.
 
@@ -35,7 +37,7 @@ Important distinctions:
 - **A lifetime income payment is not the same as an inflation-adjusted payment.** A fixed nominal pension or annuity may lose purchasing power over a long retirement unless the contract or plan includes an inflation adjustment.
 - **A survivor percentage changes both the participant's initial pension payment and the surviving spouse's later income.** Compare the household-level cash flows, not only the retiree's first monthly payment.
 
-### 15.2 Strategy inventory
+## Strategy inventory
 
 Retain the following 10 strategies in the broad catalog. This is catalog coverage, not a commitment to implement all calculations or recommendations in the first release.
 
@@ -52,7 +54,7 @@ Retain the following 10 strategies in the broad catalog. This is catalog coverag
 | 9 | Private immediate and deferred lifetime-income annuities | Comparing insurer-provided lifetime-income options, joint-life / survivor features, inflation options, liquidity, costs, and insurer risk | Retirees with assets and a stated interest in guaranteed income |
 | 10 | Qualified longevity annuity contracts (QLACs) | Evaluating a deferred income annuity purchased with eligible retirement-plan / IRA assets as a later-life income floor and RMD-planning feature | Higher-balance tax-deferred account holders; advanced |
 
-### 15.3 Strategy notes and modeling implications
+## Strategy notes and modeling implications
 
 1. **Social Security retirement claiming-age optimization**
 
@@ -170,7 +172,7 @@ Retain the following 10 strategies in the broad catalog. This is catalog coverag
 
    **App scope:** Keep QLACs in the broad catalog and include a plain-language eligibility / feature checklist. A later calculation feature would need account type, premium amount, 2027-or-later dollar limit, contract form, start date, age-85 deadline, survivor provisions, and coordinated RMD inputs. Category 2 owns RMD tax amounts and overall tax calculations. Do not imply that a QLAC automatically improves every retirement plan or that all deferred annuities receive QLAC RMD treatment.
 
-### 15.4 Trigger and timing classification
+## Trigger and timing classification
 
 Use age, service, calendar, income, and household-event triggers. A fixed age alone is not enough.
 
@@ -183,7 +185,7 @@ Use age, service, calendar, income, and household-event triggers. A fixed age al
 
 A strategy may have multiple triggers. For example, a person retiring at 63 may stop work immediately, claim Social Security at 67, start a pension at 65, become Medicare-eligible at 65, and elect a joint-survivor pension. The app must represent these as independent dates and decisions.
 
-### 15.5 Key inputs and cross-category data
+## Key inputs and cross-category data
 
 **Person / household information**
 - Date of birth, exact age in months, sex only where a source or actuarial estimate legitimately requires it, marriage / divorce dates, current marital status, and spouse / former-spouse relationship.
@@ -224,7 +226,7 @@ A strategy may have multiple triggers. For example, a person retiring at 63 may 
 | Category 7 — Withdrawal / portfolio | Portfolio balance, withdrawal assumptions, asset-return and spending scenarios | Guaranteed-income streams, pension / annuity cash flows, and survivor income for portfolio withdrawal planning |
 | Category 8 — Risk / legacy | Survivor household assumptions, longevity / long-term-care / estate context, beneficiary planning | Statutory Social Security survivor benefit and pension / annuity survivor cash flows; Category 8 owns broader risk / estate strategy |
 
-### 15.6 Proposed first-release prioritization
+## Proposed first-release prioritization
 
 The following are working product priorities, not finalized engineering estimates or release commitments.
 
@@ -250,7 +252,7 @@ The following are working product priorities, not finalized engineering estimate
 - QLAC-specific RMD integration and advanced deferred-income / longevity scenario modeling.
 - Full auxiliary child / dependent benefit and family-maximum calculations.
 
-### 15.7 Modeling boundaries and safety controls
+## Modeling boundaries and safety controls
 
 - **Official benefit amount versus estimate:** an SSA statement or SSA award notice is the authoritative starting point. App estimates must be labeled as estimates and show the earnings assumptions, birth date, claiming month, and rule version. Do not imply SSA approval or a guaranteed future benefit amount.
 - **No universal optimal claiming age:** do not label 62, FRA, or 70 as the best age. Show cash flows, survivor effects, tax / Medicare interactions, and user-controlled longevity scenarios without turning a heuristic break-even calculation into a recommendation.
@@ -264,7 +266,7 @@ The following are working product priorities, not finalized engineering estimate
 - **Version the rules:** Social Security FRA, annual COLA, taxable maximum, earnings-test exempt amounts, family-maximum bend points, WEP/GPO effective dates, PBGC guarantee limits, and QLAC limits must be effective-dated and sourced. Pension / annuity quotes must retain quote date and plan / contract version.
 - **Longevity is uncertain:** show more than one user-selected survival age / scenario where relevant. Avoid using deterministic mortality assumptions as predictions of an individual user's lifespan.
 
-### 15.8 Rule and source examples verified for this handoff (United States)
+## Rule and source examples (United States)
 
 The following are selected current rules / figures checked November 20, 2026. They demonstrate why Social Security, pension, and annuity rules must be versioned; they are not a complete benefit calculator specification.
 
@@ -322,9 +324,7 @@ These amounts are not a substitute for an official estimate. The 2027 COLA does 
 - Internal Revenue Service, Internal Revenue Bulletin 2026-48 (2027 QLAC premium limit): https://www.irs.gov/irb/2026-48_irb
 - Internal Revenue Service, *Publication 915 — Social Security and Equivalent Railroad Retirement Benefits*: https://www.irs.gov/publications/p915
 
----
-
-### 15.9 Category 6 conclusions
+## Category 6 conclusions
 
 - Keep all 10 strategies in the broad catalog. Social Security claiming, spouse / survivor benefits, pension elections, and guaranteed-income products have different eligibility rules and should remain distinct catalog records.
 - Allow work exit, Social Security start, pension start, annuity income start, and Medicare start to occur independently for every adult in the household.
@@ -337,4 +337,3 @@ These amounts are not a substitute for an official estimate. The 2027 COLA does 
 - Include private annuities and QLACs in the broad catalog, but prioritize neutral comparison and education over recommendations or quote integrations. The contract's liquidity, inflation, fees, survivor terms, and insurer credit risk need as much visibility as the headline income amount.
 - Keep Social Security, pension, and annuity tax treatment in Category 2; Medicare / IRMAA in Category 5; portfolio withdrawal choices in Category 7; and broader survivor / estate / long-term-care planning in Category 8.
 - Store all benefit percentages, age rules, wage limits, COLAs, PBGC guarantee tables, and QLAC limits as effective-dated source data. Reverify them annually and after legislation or regulatory changes.
-

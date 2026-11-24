@@ -2,7 +2,9 @@
 
 > Working-pass research extracted from the November 14, 2026 handoff. Rule values and sources are historical snapshots and must be reverified before product use.
 
-## Category 4 — Early retirement and bridge funding (working pass complete)
+**Status:** Working pass complete.
+
+> **Decision status (November 23, 2026):** This research predates the D1–D17 product decisions. Where they conflict, the decisions in [`decisions_and_hypotheses.md`](../../planning/decisions_and_hypotheses.md) govern. Most relevant here: **D5** (month/day precision for separation dates and Roth clocks), **D6** (account / plan distinctions, Roth basis and rollover tracking) and **D10** (user-selected withdrawals; no automatic optimization). The Priority 1/2/3 lists below are pre-decision working recommendations; the current candidate launch boundary for this category is in [PRD discovery and decision pass §5](../../planning/prd_discovery_decision_pass.md#5-candidate-first-release-capability-boundary).
 
 **Objective:** Help users determine how to fund the period between leaving work and the arrival of other income or account-access milestones. The category focuses on liquidity, early access to retirement assets, and the eligibility / timing rules that affect whether a particular account can support spending before age 59½ or other milestones. It should quantify the bridge gap and explain viable access routes without duplicating tax optimization, healthcare planning, Social Security / pension decisions, or portfolio withdrawal strategy.
 
@@ -14,7 +16,7 @@
 - **Couples / households:** where different work-exit dates, ages, account ownership, and income start dates create multiple overlapping bridge periods.
 - **Analytical DIY users:** users who want to model each account's availability, distribution tax treatment, and the consequences of alternative access paths.
 
-### 13.1 Category boundary — what belongs here and what does not
+## Category boundary — what belongs here and what does not
 
 Category 4 owns **early access to assets and bridge sufficiency**. It determines which resources may be available in a given year, under what account / age / separation conditions, and whether those resources can fund the gap. It does not own every calculation affected by a withdrawal.
 
@@ -28,7 +30,7 @@ Category 4 owns **early access to assets and bridge sufficiency**. It determines
 
 A crucial distinction for the entire category: **avoiding the 10% additional tax on an early distribution does not necessarily make the distribution income-tax-free.** A traditional 401(k), 403(b), traditional IRA, or governmental 457(b) distribution may still be included in ordinary income even when a penalty exception applies. Roth IRA contribution basis has different treatment. The app must show income tax and additional-tax treatment as separate results. IRS Publication 575 and the IRS early-distribution guidance distinguish the additional tax from the taxable portion of a distribution. Sources: https://www.irs.gov/publications/p575 and https://www.irs.gov/taxtopics/tc558.
 
-### 13.2 Strategy inventory
+## Strategy inventory
 
 Retain the following 8 strategies in the broad catalog. This is catalog coverage, not a commitment to implement every calculation in the first release.
 
@@ -43,7 +45,7 @@ Retain the following 8 strategies in the broad catalog. This is catalog coverage
 | 7 | Plan-retention, rollover, and consolidation decisions that preserve access | Comparing whether to leave assets in an employer plan, roll to another plan, or roll to an IRA when those moves could change access exceptions or distribution flexibility | Anyone separating from employment before age 59½; especially Rule-of-55 and governmental 457(b) users |
 | 8 | Event-based early-distribution exception screening | Identifying whether a specific life event or expense may qualify for an account-specific exception to the 10% additional tax | Users facing a qualifying medical, unemployment, disability, family, disaster, or other event; not a standard FIRE funding method |
 
-### 13.3 Strategy notes and modeling implications
+## Strategy notes and modeling implications
 
 1. **Taxable-asset and cash bridge funding**
 
@@ -141,7 +143,7 @@ Retain the following 8 strategies in the broad catalog. This is catalog coverage
 
    **App scope:** Support an educational eligibility checklist and source links. Do not automatically mark an exception as legally satisfied based only on a user's high-level description, and do not replace a tax professional's review of unusual or high-value distributions.
 
-### 13.4 Trigger and timing classification
+## Trigger and timing classification
 
 - **Age-triggered:** age 55 in the applicable separation year for the general Rule-of-55 exception; earlier age / service combinations for certain public-safety employees and private-sector firefighters; age 59½ for the ordinary end of the 10% additional-tax period on most qualified-plan / IRA distributions.
 - **Employment-event-triggered:** separation from service, severance, retirement, or another plan-defined distributable event for Rule of 55, governmental 457(b), and employer-plan SEPP access.
@@ -152,7 +154,7 @@ Retain the following 8 strategies in the broad catalog. This is catalog coverage
 
 A given user may have several access routes at once. The strategy engine should show which account / tranche is available, the reason, the earliest date, the tax treatment, and the conditions that could invalidate the result. Do not treat age 59½ as the only relevant access milestone.
 
-### 13.5 Key inputs and cross-category data
+## Key inputs and cross-category data
 
 **Core household / bridge inputs:**
 - Date of birth for each adult; filing status; household composition; state; planned work-exit date; desired early-retirement start date; spending level and one-time costs by year.
@@ -175,7 +177,7 @@ A given user may have several access routes at once. The strategy engine should 
 - Category 7 receives account-availability dates, bridge-gap estimates, and balances to determine ongoing portfolio withdrawal sequencing.
 - Category 8 receives account-owner / beneficiary and survivor information where relevant.
 
-### 13.6 Proposed first-release prioritization
+## Proposed first-release prioritization
 
 **Priority 1 — essential bridge and access-rule awareness**
 - Year-by-year bridge sufficiency model using cash and taxable assets, with explicit handoffs for taxable gains and healthcare / benefit cash flows.
@@ -196,7 +198,7 @@ A given user may have several access routes at once. The strategy engine should 
 
 These are proposed product priorities, not final engineering estimates. Category 4 should explain and flag access routes even when it does not calculate every specialized tax result.
 
-### 13.7 Modeling boundaries and safety controls
+## Modeling boundaries and safety controls
 
 **Reasonable app calculation / explanation scope:**
 - Identify the earliest potentially eligible distribution date from user-entered age, separation, account, and plan facts.
@@ -215,7 +217,7 @@ These are proposed product priorities, not final engineering estimates. Category
 
 The app should label facts by provenance: user-entered, employer / plan-confirmed, government-rule data, or app estimate. A “potentially eligible” result is not the same as a confirmed plan distribution right or a tax professional's determination.
 
-### 13.8 Rule and source examples verified for this handoff (United States)
+## Rule and source examples (United States)
 
 | Topic | Verified planning implication | Category ownership |
 |---|---|---|
@@ -231,18 +233,6 @@ The app should label facts by provenance: user-entered, employer / plan-confirme
 
 Sources establish these as federal planning rules; plan-specific provisions, detailed statutory definitions, tax-year amendments, and state taxation still require verification before product output. The IRS currently published sources used here include 2025 editions of Publications 575, 590-B, and 550 and the 2025 Instructions for Form 5329; verify the applicable edition and current law again before launch and for each tax year.
 
-### 13.9 Category 4 conclusions
-
-- Keep 8 strategies in the broad Category 4 catalog, but distinguish the core bridge plan from specialized account-access mechanisms and one-time exception screening.
-- Treat account access as a structured, date-sensitive rule set, not a single “retirement account available at age X” property. Eligibility depends on account type, plan sponsor, date of separation, rollover source, conversion year, and plan terms.
-- Show **income-tax treatment** and **early-distribution additional-tax treatment** separately in every estimate.
-- Make taxable-asset bridge sufficiency, Rule-of-55 awareness, governmental 457(b) classification, Roth IRA basis tracking, and rollover-impact warnings the strongest first-release candidates.
-- Treat 72(t) as an advanced, high-consequence strategy with a strict commitment and recapture model; do not make it a casual one-click optimization.
-- Treat Roth conversion ladder planning as a coordinated Category 2 / 4 / 5 workflow: Category 4 tracks access clocks and the initial bridge, Category 2 estimates taxes, and Category 5 estimates healthcare / ACA effects.
-- Do not consolidate governmental and non-governmental 457(b) accounts, Roth IRAs and designated Roth plan accounts, or regular Roth contributions and taxable conversions into one generic account type.
-- Preserve the P0 multi-timeline requirement: each branch should be able to test different retirement years, plan-retention / rollover decisions, funding sources, conversion schedules, and access strategies, then compare yearly bridge gaps and balances.
-- Store rule version, effective tax year, jurisdiction, account / plan type, employer / separation conditions, source of funds, required evidence, primary source, and last-verified date with each strategy rule.
-
 **Sources consulted for Category 4 (checked November 14, 2026):**
 
 - IRS, Topic No. 558, Additional Tax on Early Distributions from Retirement Plans Other Than IRAs: https://www.irs.gov/taxtopics/tc558
@@ -256,4 +246,14 @@ Sources establish these as federal planning rules; plan-specific provisions, det
 - IRS, Publication 550 (2025), Investment Income and Expenses: https://www.irs.gov/publications/p550
 - HealthCare.gov, Modified Adjusted Gross Income (MAGI): https://www.healthcare.gov/glossary/modified-adjusted-gross-income-magi/
 
----
+## Category 4 conclusions
+
+- Keep 8 strategies in the broad Category 4 catalog, but distinguish the core bridge plan from specialized account-access mechanisms and one-time exception screening.
+- Treat account access as a structured, date-sensitive rule set, not a single “retirement account available at age X” property. Eligibility depends on account type, plan sponsor, date of separation, rollover source, conversion year, and plan terms.
+- Show **income-tax treatment** and **early-distribution additional-tax treatment** separately in every estimate.
+- Make taxable-asset bridge sufficiency, Rule-of-55 awareness, governmental 457(b) classification, Roth IRA basis tracking, and rollover-impact warnings the strongest first-release candidates.
+- Treat 72(t) as an advanced, high-consequence strategy with a strict commitment and recapture model; do not make it a casual one-click optimization.
+- Treat Roth conversion ladder planning as a coordinated Category 2 / 4 / 5 workflow: Category 4 tracks access clocks and the initial bridge, Category 2 estimates taxes, and Category 5 estimates healthcare / ACA effects.
+- Do not consolidate governmental and non-governmental 457(b) accounts, Roth IRAs and designated Roth plan accounts, or regular Roth contributions and taxable conversions into one generic account type.
+- Preserve the P0 multi-timeline requirement: each branch should be able to test different retirement years, plan-retention / rollover decisions, funding sources, conversion schedules, and access strategies, then compare yearly bridge gaps and balances.
+- Store rule version, effective tax year, jurisdiction, account / plan type, employer / separation conditions, source of funds, required evidence, primary source, and last-verified date with each strategy rule.

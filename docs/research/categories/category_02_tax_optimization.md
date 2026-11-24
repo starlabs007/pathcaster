@@ -2,7 +2,9 @@
 
 > Working-pass research extracted from the November 14, 2026 handoff. Rule values and sources are historical snapshots and must be reverified before product use.
 
-## Category 2 — Tax optimization (working pass complete)
+**Status:** Working pass complete.
+
+> **Decision status (November 23, 2026):** This research predates the D1–D17 product decisions. Where they conflict, the decisions in [`decisions_and_hypotheses.md`](../../planning/decisions_and_hypotheses.md) govern. Most relevant here: **D7** (common-case federal estimates only; no state income-tax engine), **D11** (one shared annual projection layer; no category-level gross-up loops) and **D15** (no tax-return preparation or tax opinions). The Priority 1/2/3 lists below are pre-decision working recommendations; the current candidate launch boundary for this category is in [PRD discovery and decision pass §5](../../planning/prd_discovery_decision_pass.md#5-candidate-first-release-capability-boundary).
 
 **Objective:** Help users understand and model the tax consequences of retirement-related income, conversions, investment gains and losses, charitable distributions, and major financial events across multiple tax years. The objective is not simply to minimize the current year's tax bill; it is to compare the after-tax consequences of choices over the user's planning horizon.
 
@@ -13,7 +15,7 @@
 - **Self-employed / small-business owners:** model irregular income and, where relevant, the tax consequences of a business sale or other liquidity event.
 - **Analytical DIY users:** compare marginal tax effects, effective rates, income thresholds, and cumulative after-tax outcomes across multiple years.
 
-### 11.1 Category boundary — what belongs here and what does not
+## Category boundary — what belongs here and what does not
 
 Category 2 should own the **tax treatment and timing of income and assets already accumulated**. It should not duplicate Category 1's contribution-route inventory.
 
@@ -26,7 +28,7 @@ Category 2 should own the **tax treatment and timing of income and assets alread
 - **Social Security claiming** belongs in Category 6. Category 2 should consume the selected benefit amount and estimate the taxable portion of benefits and interactions with other income.
 - **State relocation and housing decisions** belong primarily in Category 3 (Retirement timing and transition), but state tax consequences are a Category 2 cross-link.
 
-### 11.2 Strategy inventory
+## Strategy inventory
 
 Retain the following 10 strategies in the broad catalog. This is catalog coverage, not a commitment to implement every calculation in the first release.
 
@@ -45,7 +47,7 @@ Retain the following 10 strategies in the broad catalog. This is catalog coverag
 
 **Supporting capability, not a standalone strategy:** tax withholding and estimated-tax planning should support conversions, taxable sales, business income, and irregular retirement distributions. It is an implementation/control feature that helps users plan tax payments and avoid underpayment penalties, rather than a core retirement optimization strategy in its own right.
 
-### 11.3 Strategy notes and modeling implications
+## Strategy notes and modeling implications
 
 1. **Multi-year tax-bracket and income smoothing:** Build a year-by-year estimate of ordinary income, preferentially taxed income, deductions, credits, and taxes. Include wages, self-employment income, pensions, Social Security, interest, dividends, capital gains, retirement distributions, and planned Roth conversions. Allow the user to compare filling a selected marginal bracket, deferring income, or realizing income earlier. Do not assume that the lowest current-year tax is the lowest lifetime-tax outcome. Future tax rates, spending needs, account returns, and legislative changes remain uncertain.
 
@@ -69,29 +71,7 @@ Retain the following 10 strategies in the broad catalog. This is catalog coverag
 
 **Withholding / estimated-tax support:** Where a user models a Roth conversion, gain realization, business income, or a large retirement distribution, estimate whether withholding or quarterly payments may be needed. For 2026, IRS Publication 505 generally describes an estimated-tax requirement when the expected balance due is at least $1,000 and withholding/credits do not satisfy the smaller of 90% of current-year tax or 100% of prior-year tax; the prior-year safe-harbor percentage is generally 110% for higher-income taxpayers (with the applicable AGI and filing-status conditions). This should be a warning and planning estimate, not a tax-payment service.
 
-### 11.4 Proposed first-release prioritization
-
-**Priority 1 — high-value tax engine capabilities and core scenario calculations**
-- Multi-year federal tax projection with year-specific brackets, standard deduction, and basic itemized-deduction treatment.
-- Roth conversion what-if modeling for common IRA cases, including basis/pro-rata input and separation of the RMD from convertible amounts.
-- Capital-gain realization modeling, including holding period, preferential-rate stacking, and user-entered capital-loss carryforwards.
-- Capital-loss utilization and wash-sale education / warnings based on user-provided transaction information.
-- Shared AGI/MAGI threshold engine for NIIT, taxable Social Security, senior deduction, and the data needed by Category 5 for IRMAA / ACA estimates.
-
-**Priority 2 — valuable extensions with more specialized assumptions**
-- QCD eligibility, RMD interaction, and indexed annual limit.
-- Charitable deduction comparison, including non-itemizer deduction and itemizer floor rules effective in 2026.
-- Educational asset-location comparisons based on user-provided asset types and account types.
-- Estimated-tax / withholding estimates tied to modeled one-time income events.
-
-**Priority 3 — advanced, jurisdiction-specific, or professional-led topics**
-- Full state-by-state income tax and residency planning.
-- Business-sale allocation, depreciation recapture, installment-sale, and entity-specific calculations.
-- Sophisticated charitable gifts, private assets, trust structures, and other transactions requiring specialist review.
-
-These are proposed priorities, not finalized engineering estimates. The product can explain and flag a strategy before it supports every calculation needed for a fully personalized estimate.
-
-### 11.5 Trigger and timing classification
+## Trigger and timing classification
 
 - **Continuous / annual:** bracket management, tax-efficient asset location, harvesting review, deduction planning, and tax-payment estimates.
 - **Low-income-window / event-triggered:** Roth conversions and planned gain realization after work stops, during phased retirement, or after a major income reduction.
@@ -101,7 +81,7 @@ These are proposed priorities, not finalized engineering estimates. The product 
 
 The same action may be continuous and threshold-triggered. For example, a Roth conversion is available in multiple years, but its preferred size can change sharply when the user's income, filing status, healthcare coverage, or age changes.
 
-### 11.6 Key inputs and app calculation boundaries
+## Key inputs and app calculation boundaries
 
 **Core household and tax inputs:**
 - Tax year, date of birth, filing status, household composition, state of residence, and planned residency changes.
@@ -125,7 +105,29 @@ The same action may be continuous and threshold-triggered. For example, a Roth c
 
 The project already identifies legal review as necessary for the investment-advice boundary. Category 2 adds a separate need to review the tax-advice / tax-preparation boundary, marketing language, and any feature that could be understood as a personalized tax recommendation. A disclaimer alone does not resolve that question.
 
-### 11.7 Tax-year examples verified for this handoff (United States)
+## Proposed first-release prioritization
+
+**Priority 1 — high-value tax engine capabilities and core scenario calculations**
+- Multi-year federal tax projection with year-specific brackets, standard deduction, and basic itemized-deduction treatment.
+- Roth conversion what-if modeling for common IRA cases, including basis/pro-rata input and separation of the RMD from convertible amounts.
+- Capital-gain realization modeling, including holding period, preferential-rate stacking, and user-entered capital-loss carryforwards.
+- Capital-loss utilization and wash-sale education / warnings based on user-provided transaction information.
+- Shared AGI/MAGI threshold engine for NIIT, taxable Social Security, senior deduction, and the data needed by Category 5 for IRMAA / ACA estimates.
+
+**Priority 2 — valuable extensions with more specialized assumptions**
+- QCD eligibility, RMD interaction, and indexed annual limit.
+- Charitable deduction comparison, including non-itemizer deduction and itemizer floor rules effective in 2026.
+- Educational asset-location comparisons based on user-provided asset types and account types.
+- Estimated-tax / withholding estimates tied to modeled one-time income events.
+
+**Priority 3 — advanced, jurisdiction-specific, or professional-led topics**
+- Full state-by-state income tax and residency planning.
+- Business-sale allocation, depreciation recapture, installment-sale, and entity-specific calculations.
+- Sophisticated charitable gifts, private assets, trust structures, and other transactions requiring specialist review.
+
+These are proposed priorities, not finalized engineering estimates. The product can explain and flag a strategy before it supports every calculation needed for a fully personalized estimate.
+
+## Rule and source examples (United States)
 
 | Tax item | 2026 | 2027 |
 |---|---:|---:|
@@ -146,16 +148,6 @@ Additional verified context:
 
 These are selected examples, not a complete tax specification. Rules, forms, thresholds, and state treatment must be reverified for each tax year before the app presents them as current.
 
-### 11.8 Category 2 conclusions
-
-- Keep 10 strategies in the broad Category 2 catalog, with a supporting tax-payment capability outside the core strategy count.
-- Build the tax engine around multi-year household cash flows and effective-dated rules rather than one-year tax estimates or fixed constants.
-- Treat Roth conversions, gain realization, and tax-loss harvesting as reversible planning scenarios; compare the current-year cost with cumulative after-tax effects on each timeline.
-- Maintain separate measures for AGI, taxable income, and program-specific MAGI. This is essential because federal tax brackets, capital-gain bands, NIIT, the senior deduction, IRMAA, and ACA subsidies do not all use the same income measure.
-- Cross-link to Categories 1, 3, 4, 5, 6, 7, and 8 rather than duplicating contribution, health-care, Social Security, withdrawal, or legacy strategies.
-- Use Priority 1/2/3 above as the current implementation discussion baseline. Full state taxation and business-sale calculations should not be assumed in the first release.
-- Each strategy record should contain effective tax year, eligibility rules, inputs, tax calculation capability, thresholds, trade-offs, interactions, primary sources, and last-verified date.
-
 **Sources consulted for Category 2 (checked November 14, 2026):**
 
 - IRS, Working Families Tax Cuts — Individuals and workers (2026 standard deduction amounts and senior deduction): https://www.irs.gov/newsroom/working-families-tax-cuts-individuals-and-workers
@@ -174,4 +166,12 @@ These are selected examples, not a complete tax specification. Rules, forms, thr
 - CMS, 2026 Medicare Parts A & B premiums and deductibles / IRMAA amounts: https://www.cms.gov/newsroom/fact-sheets/2026-medicare-parts-b-premiums-deductibles
 - IRS, Publication 544 (sales and other dispositions of assets): https://www.irs.gov/publications/p544
 
----
+## Category 2 conclusions
+
+- Keep 10 strategies in the broad Category 2 catalog, with a supporting tax-payment capability outside the core strategy count.
+- Build the tax engine around multi-year household cash flows and effective-dated rules rather than one-year tax estimates or fixed constants.
+- Treat Roth conversions, gain realization, and tax-loss harvesting as reversible planning scenarios; compare the current-year cost with cumulative after-tax effects on each timeline.
+- Maintain separate measures for AGI, taxable income, and program-specific MAGI. This is essential because federal tax brackets, capital-gain bands, NIIT, the senior deduction, IRMAA, and ACA subsidies do not all use the same income measure.
+- Cross-link to Categories 1, 3, 4, 5, 6, 7, and 8 rather than duplicating contribution, health-care, Social Security, withdrawal, or legacy strategies.
+- Use Priority 1/2/3 above as the current implementation discussion baseline. Full state taxation and business-sale calculations should not be assumed in the first release.
+- Each strategy record should contain effective tax year, eligibility rules, inputs, tax calculation capability, thresholds, trade-offs, interactions, primary sources, and last-verified date.
