@@ -10,10 +10,10 @@
 - Categories 1–8 have completed working passes. The broad catalog contains 76 strategy entries. Detailed research remains in `docs/research/categories/`.
 - A cross-category synthesis and PRD-readiness review has been added at `docs/planning/cross_category_synthesis.md`. It consolidates category ownership, calculation dependencies, the proposed annual projection flow, shared data-contract requirements, a candidate first-release slice, market-research status and PRD decision gates.
 - The consolidated priority register is `docs/planning/implementation_priorities.md`. All category priorities remain provisional, not approved release scope or engineering estimates.
-- A PRD discovery / decision pass is at `docs/planning/prd_discovery_decision_pass.md`. The project owner dispositioned all of D1–D17 on November 23, 2026: D1–D12 and D14–D16 accepted (D16 as a deferral of the business-model choice), D17 accepted with modifications (formal target-user interviews and specialist legal reviews deferred to a later phase), and D13 (survivor / care scope) deferred to a later release. Two follow-up decisions were added the same day: D18 closes Phase 1, and D19 sets when specialist legal review is required. The canonical decision text is in `docs/planning/decisions_and_hypotheses.md`; do not restate it here.
+- The PRD discovery / decision pass is archived at `docs/archive/prd_discovery_decision_pass.md` (history and rationale only). The project owner dispositioned all of D1–D17 on November 23, 2026: D1–D12 and D14–D16 accepted (D16 as a deferral of the business-model choice), D17 accepted with modifications (formal target-user interviews and specialist legal reviews deferred to a later phase), and D13 (survivor / care scope) deferred to a later release. Two follow-up decisions were added the same day: D18 closes Phase 1, and D19 sets when specialist legal review is required. The canonical decision text is in `docs/planning/decisions_and_hypotheses.md`; do not restate it here.
 - `docs/planning/open_questions.md` holds questions 1–52. Many are now fully or partially resolved, or deferred, by D1–D17 and are tagged inline; the disposition table at the end gives current status by question group.
 - Domain category research is sufficiently complete for Phase 2 PRD discovery. Persona / market validation and deeper competitor workflow research remain incomplete. D18 closes Phase 1 and carries these items forward: competitor walkthroughs continue under D17, and formal interviews stay deferred.
-- The launch journeys are accepted (D2). The candidate first-release capability scope (PRD pass §5; synthesis §5.2, which predates D13) is still a working baseline, not an approved decision.
+- The launch journeys are accepted (D2). The candidate first-release capability scope (synthesis §5.2, moved there from the archived PRD pass §5) is still a working baseline, not an approved decision.
 
 ## Context to preserve
 
@@ -27,7 +27,7 @@
 
 ## Recommended files for the next session
 
-Follow the reading order in `docs/README.md` ("Start here"). For the D17 validation work, the most relevant are the PRD discovery and decision pass, the decision log, open questions and the cross-category synthesis. Use `docs/archive/` only when source-preservation or historical context is needed.
+Follow the reading order in `docs/README.md` ("Start here"). For the D17 validation work, the most relevant are the decision log, open questions and the cross-category synthesis. Use `docs/archive/` only when source-preservation or historical context is needed.
 
 ## Next step
 

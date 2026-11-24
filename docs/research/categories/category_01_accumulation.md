@@ -4,7 +4,7 @@
 
 **Status:** Working pass complete.
 
-> **Decision status (November 23, 2026):** This research predates the D1–D17 product decisions. Where they conflict, the decisions in [`decisions_and_hypotheses.md`](../../planning/decisions_and_hypotheses.md) govern. Most relevant here: **D6** (manual entry; account, plan and Roth distinctions) and **D7** (federal-only tax estimates, relevant to Traditional / Roth comparisons). The Priority 1/2/3 lists below are pre-decision working recommendations; the current candidate launch boundary for this category is in [PRD discovery and decision pass §5](../../planning/prd_discovery_decision_pass.md#5-candidate-first-release-capability-boundary).
+> **Decision status (November 23, 2026):** This research predates the D1–D17 product decisions. Where they conflict, the decisions in [`decisions_and_hypotheses.md`](../../planning/decisions_and_hypotheses.md) govern. Most relevant here: **D6** (manual entry; account, plan and Roth distinctions) and **D7** (federal-only tax estimates, relevant to Traditional / Roth comparisons). The Priority 1/2/3 lists below are pre-decision working recommendations; the current candidate launch boundary for this category is in [cross-category synthesis §5.2](../../planning/cross_category_synthesis.md#52-candidate-first-release-capability-boundary).
 
 **Objective:** Help users maximize the resources available to fund retirement through effective savings, contribution, and account-selection decisions during their working years.
 

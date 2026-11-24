@@ -79,7 +79,7 @@ Add new questions with an owner / target phase where useful. Do not silently del
 
 ## PRD discovery disposition — November 21, 2026
 
-The [PRD discovery and decision pass](prd_discovery_decision_pass.md) proposed treatments for the question groups below. The project owner dispositioned D1–D17 on November 23, 2026: D1–D12 and D14–D16 accepted (D16 as a deferral of the business-model choice), D17 accepted with modifications, and D13 deferred to a later release. The canonical decision text is in [`decisions_and_hypotheses.md`](decisions_and_hypotheses.md). This confirms product direction, but does not close persona / market validation or detailed implementation questions. Preserve the original question text and record accepted resolutions or deferrals in the decision log.
+The [PRD discovery and decision pass](../archive/prd_discovery_decision_pass.md) (now archived) proposed treatments for the question groups below. The project owner dispositioned D1–D17 on November 23, 2026: D1–D12 and D14–D16 accepted (D16 as a deferral of the business-model choice), D17 accepted with modifications, and D13 deferred to a later release. The canonical decision text is in [`decisions_and_hypotheses.md`](decisions_and_hypotheses.md). This confirms product direction, but does not close persona / market validation or detailed implementation questions. Preserve the original question text and record accepted resolutions or deferrals in the decision log.
 
 | Question(s) | Decision basis | Current status |
 |---|---|---|
