@@ -191,7 +191,7 @@ Retain the following 10 strategies in the broad catalog. This is catalog coverag
 
 These triggers support contextual strategy discovery on the year-stepped planning timelines. They do not imply that every event can be predicted or that an automated recommendation is appropriate.
 
-## Key inputs and app calculation boundaries
+## Key inputs and calculation scope
 
 **Household and longevity inputs:**
 - Household members, dates of birth, relationships, dependents, domicile / state, retirement dates, and user-selected planning horizons.
@@ -219,14 +219,6 @@ These triggers support contextual strategy discovery on the year-stepped plannin
 - LTC insurance term comparison using user-provided policy data.
 - Checklist status for legal documents, beneficiaries, fiduciary roles, and administrative readiness.
 - A high-level federal / state transfer-tax issue flag linked to Category 2, not a full return calculation.
-
-**Defer or refer:**
-- Legal document drafting, legal opinions, probate administration, contested beneficiary / trust issues, guardianship determinations, marital-property interpretation, and trust / Medicaid asset-protection advice.
-- Insurance underwriting, policy sale, quote ranking, insurer selection, coverage recommendation, and claims adjudication.
-- Medical diagnosis, functional assessment, capacity determination, care-plan recommendation, and long-term-care provider selection.
-- Automated Medicaid eligibility determinations, spend-down calculations, asset transfers, trust funding advice, or legal tactics to qualify for public benefits.
-- Federal / state estate-tax return preparation, gift-tax return preparation, inheritance-tax determinations, valuation of private businesses / real estate, and legal tax opinions.
-- Predictions of lifespan, cognitive decline, incapacity, or the timing of a death event.
 
 ## Proposed first-release prioritization
 
@@ -272,6 +264,14 @@ These priorities should be revisited after the overall first-release scope, hous
 - **Protect privacy:** do not request detailed diagnoses, medical records, account passwords, full account numbers, or beneficiary tax identifiers for ordinary planning. Prefer ranges, role labels, and a private document checklist.
 
 The project's existing investment-advice boundary and need for specialist legal review remain relevant. Category 8 adds risks around legal practice, insurance solicitation, fiduciary / benefits advice, elder-law and Medicaid planning, and estate / gift tax advice. Feature presentation, marketing, data collection, and referrals all require review; a disclaimer alone does not resolve the regulatory or professional-practice boundary. *(Timing of the review: see D19.)*
+
+**Defer or refer:**
+- Legal document drafting, legal opinions, probate administration, contested beneficiary / trust issues, guardianship determinations, marital-property interpretation, and trust / Medicaid asset-protection advice.
+- Insurance underwriting, policy sale, quote ranking, insurer selection, coverage recommendation, and claims adjudication.
+- Medical diagnosis, functional assessment, capacity determination, care-plan recommendation, and long-term-care provider selection.
+- Automated Medicaid eligibility determinations, spend-down calculations, asset transfers, trust funding advice, or legal tactics to qualify for public benefits.
+- Federal / state estate-tax return preparation, gift-tax return preparation, inheritance-tax determinations, valuation of private businesses / real estate, and legal tax opinions.
+- Predictions of lifespan, cognitive decline, incapacity, or the timing of a death event.
 
 ## Rule concepts (United States)
 

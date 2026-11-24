@@ -154,7 +154,7 @@ Retain the following 8 strategies in the broad catalog. This is catalog coverage
 
 A given user may have several access routes at once. The strategy engine should show which account / tranche is available, the reason, the earliest date, the tax treatment, and the conditions that could invalidate the result. Do not treat age 59½ as the only relevant access milestone.
 
-## Key inputs and cross-category data
+## Key inputs and calculation scope
 
 **Core household / bridge inputs:**
 - Date of birth for each adult; filing status; household composition; state; planned work-exit date; desired early-retirement start date; spending level and one-time costs by year.

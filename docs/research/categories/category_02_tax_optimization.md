@@ -81,7 +81,7 @@ Retain the following 10 strategies in the broad catalog. This is catalog coverag
 
 The same action may be continuous and threshold-triggered. For example, a Roth conversion is available in multiple years, but its preferred size can change sharply when the user's income, filing status, healthcare coverage, or age changes.
 
-## Key inputs and app calculation boundaries
+## Key inputs and calculation scope
 
 **Core household and tax inputs:**
 - Tax year, date of birth, filing status, household composition, state of residence, and planned residency changes.
@@ -97,13 +97,6 @@ The same action may be continuous and threshold-triggered. For example, a Roth c
 - Comparison of conversion amounts, gain realization amounts, and tax outcomes across years and timelines.
 - Basic NIIT, taxable Social Security, and QCD eligibility/tax-treatment estimates; cross-category handoff of IRMAA / ACA impacts.
 - User-directed charitable deduction scenarios and estimated-tax warnings.
-
-**Defer or refer:**
-- Tax-return preparation or filing, legal opinions, business transaction structuring, complex trusts/estates, multistate residency disputes, private-asset charitable gifts, and unusual IRA basis / plan transactions.
-- Specific security, fund, ETF, or portfolio buy/sell/hold instructions.
-- Any claim that a tax projection guarantees a future tax rate or future law.
-
-The project already identifies legal review as necessary for the investment-advice boundary. Category 2 adds a separate need to review the tax-advice / tax-preparation boundary, marketing language, and any feature that could be understood as a personalized tax recommendation. A disclaimer alone does not resolve that question. *(Timing of the review: see D19.)*
 
 ## Proposed first-release prioritization
 
@@ -126,6 +119,15 @@ The project already identifies legal review as necessary for the investment-advi
 - Sophisticated charitable gifts, private assets, trust structures, and other transactions requiring specialist review.
 
 These are proposed priorities, not finalized engineering estimates. The product can explain and flag a strategy before it supports every calculation needed for a fully personalized estimate.
+
+## Modeling boundaries and safety controls
+
+**Defer or refer:**
+- Tax-return preparation or filing, legal opinions, business transaction structuring, complex trusts/estates, multistate residency disputes, private-asset charitable gifts, and unusual IRA basis / plan transactions.
+- Specific security, fund, ETF, or portfolio buy/sell/hold instructions.
+- Any claim that a tax projection guarantees a future tax rate or future law.
+
+The project already identifies legal review as necessary for the investment-advice boundary. Category 2 adds a separate need to review the tax-advice / tax-preparation boundary, marketing language, and any feature that could be understood as a personalized tax recommendation. A disclaimer alone does not resolve that question. *(Timing of the review: see D19.)*
 
 ## Parameters (United States)
 

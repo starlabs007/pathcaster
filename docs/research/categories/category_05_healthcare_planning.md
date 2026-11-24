@@ -183,7 +183,7 @@ Healthcare strategies require calendar, age, event, income, and coverage trigger
 
 A strategy may have more than one trigger. For example, leaving work at age 64 can trigger loss of employer coverage, a Marketplace Special Enrollment Period, an 8-month Part B enrollment clock if Medicare eligibility has already begun, and an HSA contribution stop date if Part A is retroactive.
 
-## Key inputs and cross-category data
+## Key inputs and calculation scope
 
 **Household and person-level information**
 - Date of birth and Medicare eligibility basis for each person.

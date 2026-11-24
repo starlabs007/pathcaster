@@ -79,7 +79,7 @@ Retain the following 7 strategies in the broad catalog. This is catalog coverage
 
 A strategy may have several trigger types. For example, a retirement date can be continuous as a scenario input but also constrained by a pension service milestone or an employer's annual equity vesting date.
 
-## Key inputs and app calculation boundaries
+## Key inputs and calculation scope
 
 **Core person / household inputs:**
 - Date of birth, household composition, filing status, current age, desired retirement date / age, and separate work-exit and benefit-start dates for each adult.
@@ -100,14 +100,6 @@ A strategy may have several trigger types. For example, a retirement date can be
 - Run employer-specific date checks from facts entered by the user (e.g., vesting on a specified date, bonus paid only to employees active on a given date); display the source and confidence / verification status.
 - Provide plain-language checklists for employer documents, offer terms, decision deadlines, and questions to ask HR / plan administrators.
 - Show Social Security earnings-test and benefit-record effects only through Category 6's current rule set; show taxes through Category 2; healthcare premiums / coverage through Category 5.
-
-**Defer or refer:**
-- Legal interpretation of employment contracts, severance releases, non-competes, age-discrimination waivers, or ERISA plan disputes.
-- Independent calculation of defined-benefit pension amounts or interpretation of complex pension elections (Category 6 / plan administrator / actuary).
-- State-specific residency determinations and specialized property-tax / real-estate legal issues.
-- Detailed stock-option, restricted-stock, or nonqualified deferred-compensation tax modeling without expert-reviewed rules; Category 2 owns tax treatment.
-- Automatic ingestion or legal interpretation of employer documents unless the product later adds a reliable document workflow and user-verification controls.
-- Portfolio trade, allocation, or withdrawal recommendations; Category 7 owns retirement-income and withdrawal approaches.
 
 The strategy engine should distinguish **user-entered assumptions**, **employer-confirmed facts**, **government rule data**, and **app estimates**. A plan rule entered by the user should not be presented as a universal rule or as verified merely because a date was typed into the app.
 
@@ -131,6 +123,16 @@ The strategy engine should distinguish **user-entered assumptions**, **employer-
 - Detailed public-sector or union-specific pension / phased-retirement program rules beyond user-supplied estimates or links to official administrators.
 
 These are proposed product priorities, not engineering estimates. Category 3 can deliver substantial value by coordinating assumptions and exposing date-sensitive choices even when a given pension, tax, or health-care calculation remains owned by another category.
+
+## Modeling boundaries and safety controls
+
+**Defer or refer:**
+- Legal interpretation of employment contracts, severance releases, non-competes, age-discrimination waivers, or ERISA plan disputes.
+- Independent calculation of defined-benefit pension amounts or interpretation of complex pension elections (Category 6 / plan administrator / actuary).
+- State-specific residency determinations and specialized property-tax / real-estate legal issues.
+- Detailed stock-option, restricted-stock, or nonqualified deferred-compensation tax modeling without expert-reviewed rules; Category 2 owns tax treatment.
+- Automatic ingestion or legal interpretation of employer documents unless the product later adds a reliable document workflow and user-verification controls.
+- Portfolio trade, allocation, or withdrawal recommendations; Category 7 owns retirement-income and withdrawal approaches.
 
 ## Rule concepts (United States)
 
