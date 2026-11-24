@@ -1,113 +1,100 @@
 # Open questions
 
-Carried forward from the November 14, 2026 handoff. These remain unresolved unless explicitly closed in a later decision-log update. New cross-category questions were added November 21, 2026; see questions 41–52.
+Questions 1–40 were carried forward from the November 14, 2026 handoff; questions 41–52 were added November 21, 2026. Question numbers are permanent: other documents refer to them.
 
-## Core product and platform questions
+The canonical decision text is in [`decisions_and_hypotheses.md`](decisions_and_hypotheses.md). Status tags here name the decision and do not restate it. A question has one of these statuses:
 
-1. What is the smallest useful first-release scope that serves both pre-retirees and FIRE users without making the product unwieldy?
-2. Which strategy categories should be calculated directly by the app versus explained and linked to an external source or professional?
-3. **Resolved by D7:** initial release uses common-case federal estimates only; no state income-tax engine. Users may enter a state-tax cash-flow assumption, and the product must disclose the limitation. Revisit state tax only if validation justifies the added scope.
-4. Should the model start with manual data entry and scenario inputs, or include account aggregation? — **Resolved by D6:** manual entry first; aggregation, credential handling, transaction import and holdings-level analysis are not launch dependencies.
-5. What is the intended stance on investment assumptions: user-entered return / allocation assumptions only, or generalized portfolio modeling? — **Partially resolved by D15:** users choose broad asset-class assumptions; no security selection or personalized allocation. Whether the app also maintains standardized assumptions remains open (see Q26).
-6. How should the P0 year-stepped, multi-timeline view balance guided discovery, visual clarity, and deeper analytical inspection?
-7. **Resolved as product direction by D15:** keep strategy discovery user-directed and educational: surface relevance with transparent eligibility, missing facts, risks, trade-offs, timing and sources; the user chooses whether to explore and apply a separate reversible scenario action. Prohibit security selection, personalized allocation, transactions, tax / legal opinions, insurance recommendations and legal determinations. Specialist securities / investment, tax, insurance and elder-law review remains a pre-launch gate; product acceptance is not regulatory clearance. Review timing is set by D19.
-8. **Resolved as a timing decision by D16:** defer choosing free / open-source, subscription, freemium or another model until user interviews, usability work and competitor pricing / packaging walkthroughs strengthen evidence about value and willingness to pay. Keep data portability and trust independent of monetization. The eventual model remains open.
-9. How should couple / household planning, survivor cases, and multiple retirement dates be represented? — **Partially resolved:** D3 sets individual and two-adult households with independent per-person dates; D13 defers survivor / first-death cases to a later release.
-10. What evidence should be gathered through interviews or usability tests before committing to the feature set? — **Partially resolved by D17:** competitor walkthroughs, product / usability evaluation and representative calculation cases are accepted; formal target-user interviews are deferred to a later phase.
+- **Open** — no decision yet.
+- **Partly open** — a decision covers part of the question; the tag says what is still open.
+- **Resolved** or **Deferred** — closed by a recorded decision.
+- **Merged** — a duplicate; the question continues under another number.
 
-## Category 5 — healthcare planning questions
+## Open and partly open questions
 
-11. **Partially resolved by D8:** federal Marketplace PTC estimate only when required household, coverage-year, location, premium, benchmark and income inputs are available; missing benchmark / plan data must be disclosed, not inferred. Whether reliable benchmark data can be maintained remains a validation question.
-12. **Resolved for initial scope by D8:** do not claim comprehensive state-based Marketplace or state-assistance eligibility; support bounded federal estimates only. Revisit state-specific rules only after validation and source-maintenance assessment.
-13. **Partially resolved by D8:** users enter premiums and cost-sharing for employer, spouse, COBRA, Marketplace and Medicare scenarios. Exact fields, source governance and plan-year maintenance remain open.
-14. **Resolved for initial scope by D8:** Medicare estimates are limited to eligibility, key enrollment windows, dated base premiums and IRMAA; no network / formulary ingestion or plan recommendations.
-15. **Resolved for initial scope by D8:** no comprehensive state-specific Medicaid, Medicare Savings Program, Medigap or other state-assistance eligibility claims. Any later scope requires validated state rules and sources.
-16. **Partially resolved by D14:** minimize data to what ordinary planning requires; do not collect account credentials, full account numbers, beneficiary tax identifiers or detailed diagnoses / health records. Define and test the full data inventory, purpose, encryption, access controls, export / deletion, retention, backups, incident response and third-party integration / telemetry policy before real household financial data is used. Exact technical controls, retention periods, vendors and threat model remain implementation / security-design questions.
+### Core product and platform
 
-## Category 6 — Social Security and guaranteed-income questions
+- **Q1.** What is the smallest useful first-release scope that serves both pre-retirees and FIRE users without making the product unwieldy? — *Partly open.* Journeys set by D2; per-category boundaries by D6–D10 and D13. Still open: the detailed capability matrix.
+- **Q2.** Which strategy categories should be calculated directly by the app versus explained and linked to an external source or professional? — *Partly open.* Per-category boundaries set by D6–D10 and D13. Still open: the detailed capability matrix.
+- **Q5.** What is the intended stance on investment assumptions: user-entered return / allocation assumptions only, or generalized portfolio modeling? — *Partly open.* D15 sets user-chosen broad asset-class assumptions. Still open: standardized assumptions (see Q26).
+- **Q6.** How should the P0 year-stepped, multi-timeline view balance guided discovery, visual clarity, and deeper analytical inspection? — *Open.* UX design (Phase 4).
 
-17. **Resolved for initial scope by D9:** use user-entered SSA statement / official-estimator amounts for relevant claiming dates, preserving estimate date and future-earnings assumptions; defer the full earnings-record / PIA formula. Future reconsideration depends on validated demand, authoritative earnings inputs and calculation QA.
-18. Which household benefit cases must be supported in the first release: current-spouse benefits, divorced-spouse benefits, survivor benefits, child/dependent benefits, and family-maximum calculations?
-19. Should complex survivor sequencing and household-first-death scenarios be included in the initial calculation engine or first introduced as educational / user-entered scenarios? — **Deferred by D13:** neither is in the initial release; revisit with D13.
-20. **Resolved for initial scope by D9:** use administrator-provided pension quotes as user-entered facts, preserving start date, gross amount, survivor form / percentage, COLA assumption and source date. Defer plan templates, automated plan calculations and plan-document ingestion unless separately validated.
-21. **Resolved for initial scope by D9:** no live annuity quotes, issuer ranking or product recommendations. Any later quote integration requires separate product, licensing, data-quality and legal review.
-22. **Deferred by D9:** no dedicated QLAC calculator is included in the accepted guaranteed-income scope. Retain as an educational / future-scope question pending mature qualified-account and RMD modeling.
-23. What longevity and survivor assumptions should be offered by default, and how should the product present uncertainty without implying a prediction of an individual's lifespan? — **Deferred by D13:** modeled longevity scenarios are excluded from the initial release.
+### Category 5 — healthcare planning
 
-## Category 7 — withdrawal and portfolio strategy questions
+- **Q11.** Federal Marketplace premium-tax-credit estimate scope. — *Partly open.* Scope set by D8. Still open: whether reliable benchmark-premium data can be maintained.
+- **Q13.** User-entered premiums and cost-sharing for employer, spouse, COBRA, Marketplace and Medicare scenarios. — *Partly open.* Approach set by D8. Still open: exact fields, source governance and plan-year maintenance.
 
-24. **Resolved for initial scope by D10:** compare user-selected fixed-real and percentage-of-current-balance withdrawal methods. Configurable guardrails and additional methods remain separate scope questions; the app does not select a universally best policy.
-25. **Partially resolved by D10:** calculate RMDs only for validated original-owner lifetime cases and explicitly supported account types using effective-dated rules. Keep gross RMD separate from spending need and taxable amount; a clearly labelled user-entered amount may stand in for unsupported cases. Inherited accounts, non-spouse beneficiaries, complex spouse cases and specialized plan exceptions remain unsupported unless separately specified and validated.
-26. Should portfolio projections begin with user-entered broad asset-class allocations and assumptions, or should the app maintain standardized capital-market assumptions? How should these assumptions be updated and versioned? — **Partially resolved by D15:** user-entered broad asset-class assumptions. Standardized capital-market assumptions and their versioning remain open.
-27. Which sustainability-analysis method belongs in the first release: deterministic scenarios only, historical rolling-period backtests, Monte Carlo simulation, or a staged combination? What definition of “success” should each report use? — **Resolved by D12:** deterministic annual projection plus a small named library of inspectable stress cases at launch; outcome definitions set by D12; no launch dependency on rolling backtests or Monte Carlo.
-28. How should the initial portfolio-funded spending-gap calculation represent gross withdrawals, after-tax spendable cash, and incremental tax gross-ups without duplicating Category 2? — **Partially resolved by D11 and D12:** one shared annual projection layer coordinates gross withdrawals and tax effects, with no category-level gross-ups; D12 defines after-tax spendable cash and keeps gross distributions / taxable amounts separate. Numerical solver details remain for TAD / TDD.
-29. Which spending-flexibility features are essential: essential/discretionary expense tiers, user-defined guardrails, cash reserves, bucket replenishment, or a smaller first-release subset?
-30. How should withdrawal sequencing coordinate with Category 2 tax planning, Category 4 access rules, Category 5 ACA / IRMAA effects, Category 6 guaranteed income, and Category 8 longevity / survivor assumptions? — **Partially resolved by D11:** Category 2 / 5 / 7 coordination runs through the shared annual projection layer; Category 8 longevity / survivor effects are deferred by D13.
-31. What investment-advice boundary applies to user-specific allocation comparisons, automated withdrawal-source suggestions, guardrail prompts, and any future holdings-level integrations? — **Partially resolved by D15:** no personalized allocation, automatic account-source selection or buy / sell recommendations; specialist legal review timing is set by D19.
+### Category 6 — Social Security and guaranteed income
 
-## Category 8 — risk, protection, and legacy questions
+- **Q18.** Which household benefit cases must be supported in the first release: current-spouse benefits, divorced-spouse benefits, survivor benefits, child/dependent benefits, and family-maximum calculations? — *Partly open.* Survivor cases deferred by D13 (see Q46). Still open: the other household benefit cases.
 
-32. What longevity assumptions should the app offer by default, and should each household member have independent planning horizons and scenario ages? — **Deferred by D13:** modeled longevity scenarios are excluded from the initial release.
-33. Should long-term-care cost estimates initially be user-entered only, or should the app maintain dated location-level costs by care setting and intensity? — **Deferred by D13:** care-cost shocks are excluded from the initial release.
-34. How should unpaid family caregiving be represented, including its potential effect on another household member's work income, time, and retirement plan? — **Deferred by D13.**
-35. Should the first-release survivor scenario model one household member's death as a user-entered event, and which changes should it support beyond Category 6's benefit cash flows? — **Deferred by D13:** no first-death scenario in the initial release.
-36. How much detail should a protection-gap worksheet include for life, disability, and liability coverage, and how can it stay educational rather than becoming insurance advice or product comparison?
-37. Should the app provide only an estate-document / advance-directive checklist, or should it include a secure document vault and review reminders? What are the privacy and retention requirements?
-38. What beneficiary / ownership information is necessary for useful coordination, and what data should never be stored (for example, account credentials, full account numbers, and beneficiary tax identifiers)? — **Partially resolved by D14:** do not collect account credentials, full account numbers or beneficiary tax identifiers for ordinary planning. The necessary beneficiary / ownership data remains open and is tied to D13.
-39. Which state-specific Medicaid LTSS, spousal-impoverishment, estate-recovery, probate, community-property, and inheritance topics are worth supporting, and which should remain external referrals?
-40. Should estate / gift / inherited-asset features be limited to threshold and deadline awareness with Category 2 handoffs, or is deeper federal / state tax modeling within the product's intended scope?
+### Category 7 — withdrawal and portfolio strategy
 
-## Cross-category integration and PRD questions — added November 21, 2026
+- **Q26.** Should portfolio projections begin with user-entered broad asset-class allocations and assumptions, or should the app maintain standardized capital-market assumptions? How should these assumptions be updated and versioned? — *Partly open.* D15 sets user-entered broad asset-class assumptions. Still open: standardized capital-market assumptions and their versioning.
+- **Q29.** Which spending-flexibility features are essential: essential/discretionary expense tiers, user-defined guardrails, cash reserves, bucket replenishment, or a smaller first-release subset? — *Open.*
+- **Q30.** How should withdrawal sequencing coordinate with Category 2 tax planning, Category 4 access rules, Category 5 ACA / IRMAA effects, Category 6 guaranteed income, and Category 8 longevity / survivor assumptions? — *Partly open.* Category 2 / 5 / 7 coordination set by D11; Category 8 effects deferred by D13. Still open: Category 4 and 6 coordination details.
+- **Q31.** What investment-advice boundary applies to user-specific allocation comparisons, automated withdrawal-source suggestions, guardrail prompts, and any future holdings-level integrations? — *Partly open.* Product boundary set by D15; legal-review timing by D19. Still open: specialist legal review.
 
-41. **Annual calculation orchestration — RESOLVED by D11 (accepted November 23, 2026):** The PRD defines a shared annual projection contract coordinating gross withdrawals, Category 2 federal tax, Category 5 Marketplace / IRMAA income measures and healthcare costs, and the portfolio-funded spending gap. It specifies the observable calculation sequence, bounded iteration, retained calculation status / inputs, and explicit non-convergence handling. Numerical tolerance, iteration cap, solver choice, rounding and payment ordering remain deferred to TAD / TDD after representative tests. *(Owner: product + calculation design; PRD contract accepted; detailed algorithm in TAD/TDD.)*
-42. **Timeline branch semantics:** How are assumptions inherited at a fork, how are parent changes propagated (or not propagated) to descendants, and how do strategy actions, overrides, undo, and branch comparisons work? **Core semantics resolved by D4:** snapshot inheritance, no silent parent-to-descendant propagation, branch-local overrides and explicit reversible scenario actions. Rebase / refresh and conflict UX remain open. *(Owner: product / UX; PRD.)*
-43. **Shared account model:** Which account and asset types, ownership rules, tax registrations, Roth contribution / conversion tranches, taxable basis, plan distinctions and transfer events are required for the initial release? **Partially resolved by D6:** account distinctions and metadata set; the exact supported account / plan matrix remains open. *(Owner: product + calculation design; PRD.)*
-44. **RMD / inherited-account scope:** Which original-owner and beneficiary classes, account types, spouse cases, distribution tables and deadlines will be calculated, and which will be user-entered or deferred? **Partially resolved by D10:** calculated RMDs limited to validated original-owner lifetime cases for explicitly supported account types; inherited / beneficiary cases need a separate supported-case matrix and regression suite. *(Owners: Categories 7 / 2 / 8; PRD scope, detailed rules in TAD/TDD.)*
-45. **Temporal precision:** Which workflows need month/day precision behind the annual timeline, and which can safely use annual assumptions? **Partially resolved by D5:** annual rows by default; month/day precision for events that change eligibility, premiums or benefits; selective month-level treatment in transition years. The event catalog remains open. *(Owner: product + calculation design; PRD.)*
-46. **Survivor launch contract — DEFERRED by D13 (November 23, 2026):** First-death / survivor projections and their cross-category income, tax, coverage, account-access and withdrawal effects are excluded from the initial release. Revisit for a later release after user validation and a testable Category 8 / 6 / 5 / 2 / 7 contract exist. *(Owners: Categories 6 / 8 with 2 / 5 / 7; later-release scope.)*
-47. **Tax and jurisdiction scope:** Is launch federal-only for taxes and federal Marketplace / Medicare rule estimation, or does it include selected states? What is the supported state / territory matrix and effective-date governance? **Resolved for initial scope by D7 and D8:** federal-only tax estimates, no state income-tax engine, state / ZIP captured only for coverage inputs, limitation disclosed; bounded federal Marketplace / Medicare estimates. A state matrix is needed only if later validation justifies state scope. *(Owners: product + Category 2 / 5; PRD.)*
-48. **Output semantics — RESOLVED by D12 (accepted November 23, 2026):** The PRD defines essential- and desired-spending coverage, annual shortfall, after-tax spendable cash, portfolio depletion and ending assets / legacy target as separate measures, with explicit boundaries and no opaque composite success score. *(Owner: product + Category 7 / 2; PRD definitions accepted.)*
-49. **Rule validation and QA:** What primary-source hierarchy, last-verified policy, test-case library, regression cadence and expert review are required before a dated rule can drive a user-facing result? *(Owner: product / domain QA; PRD and TAD/TDD.)*
-50. **Data privacy / retention:** What data is stored, for how long, where, and with what export / deletion controls, encryption, access controls and third-party integration policy? **Partially resolved by D14:** data minimization and mandatory privacy / security, export / deletion and retention gates before real household data is used. Technical controls, retention periods and vendors remain for TAD / TDD. *(Owner: product / security / privacy; PRD and TAD/TDD.)*
-51. **Persona validation:** Which two primary personas and initial user journeys will be supported first, and what interview / usability evidence is sufficient to validate the strategy-discovery hypothesis? **Partially resolved:** D1 sets conventional pre-retirees and FIRE planners as the primary cohorts and D2 the launch journeys; D17 defers formal interviews to a later phase. *(Owner: product research; before PRD approval.)*
-52. **Simulation scope — RESOLVED by D12 (accepted November 23, 2026):** Launch with deterministic annual projections and a small named library of inspectable stress cases. Monte Carlo, stochastic success probabilities and rolling historical backtests are not launch dependencies. Any future probability output must disclose its model, assumptions, sample / horizon and success definition. *(Owners: product + Category 7; launch scope accepted; future probability methods require separate validation.)*
+### Category 8 — risk, protection, and legacy
 
-## Process note
+- **Q36.** How much detail should a protection-gap worksheet include for life, disability, and liability coverage, and how can it stay educational rather than becoming insurance advice or product comparison? — *Open.* Boundary set by D15.
+- **Q37.** Should the app provide only an estate-document / advance-directive checklist, or should it include a secure document vault and review reminders? What are the privacy and retention requirements? — *Open.* D13 allows at most a lightweight educational checklist.
+- **Q38.** What beneficiary / ownership information is necessary for useful coordination, and what data should never be stored? — *Partly open.* D14 sets what must not be collected. Still open: the necessary beneficiary / ownership data (tied to D13).
+- **Q39.** Which state-specific Medicaid LTSS, spousal-impoverishment, estate-recovery, probate, community-property, and inheritance topics are worth supporting, and which should remain external referrals? — *Open.* Boundary set by D15.
+- **Q40.** Should estate / gift / inherited-asset features be limited to threshold and deadline awareness with Category 2 handoffs, or is deeper federal / state tax modeling within the product's intended scope? — *Open.*
 
-Add new questions with an owner / target phase where useful. Do not silently delete unresolved questions; mark them resolved and link to the decision that closed them. A proposed answer in the synthesis or implementation priority register does not resolve a question until the project owner accepts and records it in the decision log.
+### Cross-category integration and PRD
 
+- **Q42. Timeline branch semantics:** How are assumptions inherited at a fork, how are parent changes propagated (or not propagated) to descendants, and how do strategy actions, overrides, undo, and branch comparisons work? *(Owner: product / UX; PRD.)* — *Partly open.* Core semantics set by D4. Still open: rebase / refresh and conflict UX.
+- **Q43. Shared account model:** Which account and asset types, ownership rules, tax registrations, Roth contribution / conversion tranches, taxable basis, plan distinctions and transfer events are required for the initial release? *(Owner: product + calculation design; PRD.)* — *Partly open.* Account distinctions set by D6. Still open: the exact supported account / plan matrix.
+- **Q44. RMD / inherited-account scope:** Which original-owner and beneficiary classes, account types, spouse cases, distribution tables and deadlines will be calculated, and which will be user-entered or deferred? Includes merged Q25. *(Owners: Categories 7 / 2 / 8; PRD scope, detailed rules in TAD/TDD.)* — *Partly open.* Bounded by D10. Still open: the supported-case matrix and regression suite for inherited / beneficiary cases.
+- **Q45. Temporal precision:** Which workflows need month/day precision behind the annual timeline, and which can safely use annual assumptions? *(Owner: product + calculation design; PRD.)* — *Partly open.* Direction set by D5. Still open: the event catalog.
+- **Q49. Rule validation and QA:** What primary-source hierarchy, last-verified policy, test-case library, regression cadence and expert review are required before a dated rule can drive a user-facing result? *(Owner: product / domain QA; PRD and TAD/TDD.)* — *Partly open.* D17 accepts formula / boundary validation and regression tests. Still open: source hierarchy, last-verified policy and review process.
+- **Q50. Data privacy / retention:** What data is stored, for how long, where, and with what export / deletion controls, encryption, access controls and third-party integration policy? Includes merged Q16. *(Owner: product / security / privacy; PRD and TAD/TDD.)* — *Partly open.* Data minimization and mandatory gates set by D14. Still open: technical controls, retention periods, vendors and threat model.
+- **Q51. Persona validation:** Which two primary personas and initial user journeys will be supported first, and what interview / usability evidence is sufficient to validate the strategy-discovery hypothesis? Includes merged Q10. *(Owner: product research; before PRD approval.)* — *Partly open.* Cohorts set by D1, journeys by D2, validation work by D17. Still open: the deferred formal interviews and the evidence threshold.
 
-## PRD discovery disposition — November 21, 2026
+## Closed questions
 
-The [PRD discovery and decision pass](../archive/prd_discovery_decision_pass.md) (now archived) proposed treatments for the question groups below. The project owner dispositioned D1–D17 on November 23, 2026: D1–D12 and D14–D16 accepted (D16 as a deferral of the business-model choice), D17 accepted with modifications, and D13 deferred to a later release. The canonical decision text is in [`decisions_and_hypotheses.md`](decisions_and_hypotheses.md). This confirms product direction, but does not close persona / market validation or detailed implementation questions. Preserve the original question text and record accepted resolutions or deferrals in the decision log.
+### Resolved or deferred
 
-| Question(s) | Decision basis | Current status |
-|---|---|---|
-| 1, 2 | D2 three-journey structure; per-category boundaries set by D6–D10 and D13 | Journeys accepted; detailed capability matrix open |
-| 3, 47 | D7: common-case federal estimate; no state income-tax engine; state captured only for coverage inputs | Resolved for initial scope |
-| 4 | D6: manual entry first; no aggregation | Resolved |
-| 5, 26, 31 | D15: user-directed broad asset-class assumptions; no security selection or personalized allocation | Direction accepted; standardized assumptions (26) open; specialist legal review timing set by D19 |
-| 6 | — | Open; UX design |
-| 7 | D15: contextual, user-directed strategy discovery with transparent eligibility / trade-offs and separate reversible application; prohibited advice / transaction boundaries remain | Product direction accepted; specialist legal review timing set by D19 |
-| 8 | D16: defer free / open-source / subscription / freemium choice pending stronger user, usability and competitor pricing evidence; portability / trust independent of monetization | Timing decision accepted; actual business model remains open |
-| 9, 18, 19, 35, 46 | D3 household structure; D13 defers first-death / survivor projections and cross-category survivor calculations to a later release | Household structure accepted; survivor / first-death scope deferred; advanced household benefit cases (18) open |
-| 10, 51 | D1 primary cohorts; D17 accepts competitor walkthroughs, product / usability evaluation and representative calculations, and defers formal target-user interviews and specialist legal reviews | Partially resolved; deferred activities open for a later phase |
-| 11–16 | D8: user-entered plan costs; bounded federal PTC / Medicare / IRMAA estimates; no state-assistance eligibility claims or plan-level integrations. D14 for data minimization (16) | Initial scope accepted; benchmark data maintenance (11), exact fields / source governance (13) and security controls (16) open |
-| 17, 20–22 | D9: user-entered SSA statement / official-estimator values and administrator pension quotes with dates / key payment terms; defer full SSA formula, automated pension calculations, live annuity quotes / product recommendations and dedicated QLAC calculator | Initial guaranteed-income input approach accepted; advanced benefit cases and future QLAC scope remain open / deferred |
-| 23, 32–34 | D13 defers modeled longevity scenarios and care-cost shocks to a later release | Deferred by owner; revisit after initial-release validation |
-| 24, 25, 44 | D10: user-selected fixed-real / percentage-of-current-balance methods, transparent account-order scenarios, and validated original-owner lifetime RMD cases only for explicitly supported account types; no universal-best claim or automatic tax optimization | Initial withdrawal-method and bounded RMD scope accepted; guardrails, detailed account / cohort matrix and regression suite open |
-| 27, 52 | D12: deterministic annual projection plus named inspectable stress cases; no launch dependency on Monte Carlo, stochastic probabilities or rolling historical backtests | Resolved for launch; any future probability method requires separate validation and disclosure |
-| 28, 41 | D11: shared annual projection orchestration coordinates withdrawals, federal tax, income-sensitive healthcare effects and the funding gap, with explicit non-convergence handling; D12 output semantics | Product contract accepted; solver parameters and representative calculation validation remain for TAD / TDD |
-| 29 | — | Open |
-| 30 | D11 shared projection layer; D13 for Category 8 effects | Partially resolved |
-| 36–40 | D15 prohibits insurance recommendations, legal drafting, beneficiary / title changes and Medicaid determinations; D13 permits only a lightweight educational readiness / beneficiary checklist; D14 limits stored identifiers | Boundaries set; checklist depth, document storage and state-topic scope open |
-| 42 | D4: snapshot-based recursive branches; no silent parent-to-descendant updates; branch-local overrides; explicit reversible scenario actions | Core semantics accepted; rebase / refresh and conflict UX open |
-| 43 | D6: manual entry first; preserve owner / ownership type, account / tax / plan distinctions, balance, valuation date and provenance; separate HSA and Roth account types; treat pensions / annuities as income streams | Data-entry direction accepted; detailed account schema / support matrix open |
-| 45 | D5: annual timeline / projection rows by default; month/day event precision; selective month-level treatment in transition years; no full monthly engine at launch | Temporal direction accepted; event catalog and calculation details open |
-| 48 | D12: distinct definitions for essential / desired coverage, annual shortfall, after-tax spendable cash, portfolio depletion and ending assets / legacy target; no opaque success score | Outcome semantics accepted; calculation validation remains required |
-| 49 | D17 accepts formula / boundary validation against dated primary sources, documented fixtures and regression tests for effective-date transitions | Validation work accepted; source hierarchy, last-verified policy and review process open |
-| 50 | D14: data minimization and mandatory privacy / security gates before real data | Requirements accepted; technical controls open for TAD / TDD |
+- **Q4.** Should the model start with manual data entry and scenario inputs, or include account aggregation? — *Resolved by D6.*
+- **Q7.** Strategy-discovery and advice boundary. — *Resolved as product direction by D15; legal-review timing by D19.*
+- **Q8.** Business model. — *Resolved as a timing decision by D16.* The model itself is not chosen.
+- **Q12.** State-based Marketplace and state-assistance eligibility. — *Resolved for initial scope by D8.*
+- **Q14.** Medicare estimate scope. — *Resolved for initial scope by D8.*
+- **Q15.** State-specific Medicaid, Medicare Savings Program, Medigap and other state-assistance eligibility. — *Resolved for initial scope by D8.*
+- **Q17.** Social Security benefit source (SSA estimates versus the full earnings-record / PIA formula). — *Resolved for initial scope by D9.*
+- **Q20.** Pension benefit source. — *Resolved for initial scope by D9.*
+- **Q21.** Live annuity quotes, issuer ranking and product recommendations. — *Resolved for initial scope by D9.*
+- **Q22.** Dedicated QLAC calculator. — *Deferred by D9.*
+- **Q24.** Withdrawal methods in the first release. — *Resolved for initial scope by D10.* Guardrails and other methods: see Q29.
+- **Q32.** What longevity assumptions should the app offer by default, and should each household member have independent planning horizons and scenario ages? Includes merged Q23. — *Deferred by D13.*
+- **Q33.** Should long-term-care cost estimates initially be user-entered only, or should the app maintain dated location-level costs by care setting and intensity? — *Deferred by D13.*
+- **Q34.** How should unpaid family caregiving be represented, including its potential effect on another household member's work income, time, and retirement plan? — *Deferred by D13.*
+- **Q41. Annual calculation orchestration.** Includes merged Q28. — *Resolved by D11; output semantics by D12.* Solver details are for TAD / TDD.
+- **Q46. Survivor launch contract.** Includes merged Q9 (survivor part), Q19 and Q35. — *Deferred by D13.* Revisit for a later release.
+- **Q47. Tax and jurisdiction scope.** Includes merged Q3. — *Resolved for initial scope by D7 and D8.* A state matrix is needed only if later validation justifies state scope.
+- **Q48. Output semantics.** — *Resolved by D12.*
+- **Q52. Simulation scope.** Includes merged Q27. — *Resolved by D12.*
 
-### PRD approval rule
+### Merged duplicates
 
-Questions may be closed only by an explicit accepted decision linked from the decision log. A scoped deferral is acceptable when the PRD states what is unsupported, what user-entered or educational substitute is offered, the user-facing limitation, and the condition for reconsidering the feature.
+- **Q3.** State-tax scope. — *Merged into Q47.*
+- **Q9.** Couple / household planning, survivor cases and multiple retirement dates. — *Merged.* The household structure and per-person dates are resolved by D3; the survivor part continues in Q46.
+- **Q10.** Evidence to gather through interviews or usability tests. — *Merged into Q51.*
+- **Q16.** Healthcare data minimization and privacy. — *Merged into Q50.*
+- **Q19.** Survivor sequencing and first-death scenarios. — *Merged into Q46.*
+- **Q23.** Default longevity and survivor assumptions. — *Merged into Q32.*
+- **Q25.** RMD calculation scope. — *Merged into Q44.*
+- **Q27.** Sustainability-analysis method and the definition of "success". — *Merged into Q52.*
+- **Q28.** Spending-gap representation of gross withdrawals, after-tax cash and tax gross-ups. — *Merged into Q41.*
+- **Q35.** First-release survivor scenario. — *Merged into Q46.*
+
+The full original wording of every question, and the earlier disposition table, are in the git history of this file (before November 24, 2026).
+
+## Process rules
+
+- Add new questions with the next free number, an owner and a target phase where useful.
+- Do not delete a question. Mark it resolved, deferred or merged, and name the decision or the question that closed it.
+- Do not copy decision text into this file. Name the decision ID.
+- A proposed answer in the synthesis or another planning document does not resolve a question. Only an accepted decision in the decision log does.
+- **PRD approval rule:** a scoped deferral is acceptable when the PRD states what is unsupported, what user-entered or educational substitute is offered, the user-facing limitation, and the condition for reconsidering the feature.
