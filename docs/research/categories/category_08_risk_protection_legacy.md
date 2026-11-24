@@ -4,7 +4,7 @@
 
 **Status:** Working pass complete.
 
-> **Decision status (November 23, 2026):** This research predates the recorded product decisions. Where they conflict, the decisions in [`decisions_and_hypotheses.md`](../../planning/decisions_and_hypotheses.md) govern. Most relevant here: **D13** (first-death / survivor projections, modeled longevity scenarios and care-cost shocks deferred to a later release; at most a lightweight educational readiness / beneficiary checklist), **D14** (no account credentials, full account numbers or beneficiary tax identifiers) and **D15** (no legal drafting, insurance recommendations, beneficiary changes or Medicaid determinations). The Priority 1 first-death scenario and the conclusion making it a core capability are superseded by D13 for the initial release. The Priority 1/2/3 lists below are pre-decision working recommendations; the current candidate launch boundary for this category is in [cross-category synthesis §5.2](../../planning/cross_category_synthesis.md#52-candidate-first-release-capability-boundary).
+> **Decision status (November 23, 2026):** This research predates the recorded product decisions. Where they conflict, the decisions in [`decisions_and_hypotheses.md`](../../planning/decisions_and_hypotheses.md) govern. Most relevant here: **D13** (first-death / survivor projections, modeled longevity scenarios and care-cost shocks deferred to a later release; at most a lightweight educational readiness / beneficiary checklist), **D14** (no account credentials, full account numbers or beneficiary tax identifiers), **D15** (no legal drafting, insurance recommendations, beneficiary changes or Medicaid determinations) and **D19** (when specialist legal review is required). The notes to revisit the priorities after scope, household model and legal boundaries are decided are closed by D2, D3 and D15. The taxonomy duplicate review was done in the cross-category synthesis (§2). The Priority 1 first-death scenario and the conclusion making it a core capability are superseded by D13 for the initial release. The Priority 1/2/3 lists below are pre-decision working recommendations; the current candidate launch boundary for this category is in [cross-category synthesis §5.2](../../planning/cross_category_synthesis.md#52-candidate-first-release-capability-boundary).
 
 **Objective:** Help users identify major risks to retirement security and household continuity, model the financial consequences of longevity, care needs, incapacity, and loss of a household member, and organize protection and legacy-planning decisions. The category should make the consequences of a major life event visible on the household's year-stepped timelines, including changes in income, spending, care costs, liquidity, control of assets, and intended transfers. It should support informed preparation and scenario comparison without drafting legal documents, determining legal eligibility, underwriting insurance, or recommending a specific insurance or estate-planning product.
 
@@ -254,7 +254,7 @@ The following are working product priorities, not finalized engineering estimate
 - Complex trust, business succession, charitable remainder, family-limited entity, and multi-jurisdiction estate modeling.
 - Any automated legal-document creation, legal interpretation, insurance sales, product recommendations, or professional referrals that require regulated activity or commercial partnerships.
 
-These priorities should be revisited after the overall first-release scope, household model, and legal boundaries are decided.
+These priorities should be revisited after the overall first-release scope, household model, and legal boundaries are decided. *(Closed by D2, D3 and D15.)*
 
 ## Modeling boundaries and safety controls
 
@@ -271,7 +271,7 @@ These priorities should be revisited after the overall first-release scope, hous
 - **Make legacy goals explicit:** a higher projected ending balance is not automatically a better outcome if the user intends to spend, give, support a survivor, or fund care. Keep intended bequests / charitable gifts as user-controlled goals rather than a single assumed objective.
 - **Protect privacy:** do not request detailed diagnoses, medical records, account passwords, full account numbers, or beneficiary tax identifiers for ordinary planning. Prefer ranges, role labels, and a private document checklist.
 
-The project's existing investment-advice boundary and need for specialist legal review remain relevant. Category 8 adds risks around legal practice, insurance solicitation, fiduciary / benefits advice, elder-law and Medicaid planning, and estate / gift tax advice. Feature presentation, marketing, data collection, and referrals all require review; a disclaimer alone does not resolve the regulatory or professional-practice boundary.
+The project's existing investment-advice boundary and need for specialist legal review remain relevant. Category 8 adds risks around legal practice, insurance solicitation, fiduciary / benefits advice, elder-law and Medicaid planning, and estate / gift tax advice. Feature presentation, marketing, data collection, and referrals all require review; a disclaimer alone does not resolve the regulatory or professional-practice boundary. *(Timing of the review: see D19.)*
 
 ## Rule concepts (United States)
 
@@ -354,4 +354,4 @@ Values as checked November 20, 2026. They are snapshots: reverify each value aga
 - Store federal and state rules as effective-dated data. Annual transfer-tax exclusions, Medicaid spousal protections, state estate recovery, insurance rules, beneficiary distribution requirements, and state estate law require active maintenance.
 - Keep legal, tax, insurance, Medicaid, care, and professional-practice boundaries visible. Defer specialized determinations to appropriately licensed professionals.
 - Use the Priority 1/2/3 grouping above as the current implementation discussion baseline, not as a finalized release commitment.
-- Revisit the complete eight-category taxonomy for duplicated strategies and data contracts before moving into detailed PRD / architecture work.
+- Revisit the complete eight-category taxonomy for duplicated strategies and data contracts before moving into detailed PRD / architecture work. *(Done in [cross-category synthesis §2](../../planning/cross_category_synthesis.md#2-consolidated-category-ownership).)*

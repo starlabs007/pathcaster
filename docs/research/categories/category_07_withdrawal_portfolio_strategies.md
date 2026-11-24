@@ -4,7 +4,7 @@
 
 **Status:** Working pass complete.
 
-> **Decision status (November 23, 2026):** This research predates the recorded product decisions. Where they conflict, the decisions in [`decisions_and_hypotheses.md`](../../planning/decisions_and_hypotheses.md) govern. Most relevant here: **D10** (user-selected fixed-real / percentage methods; validated original-owner RMDs only), **D11** (shared annual orchestration), **D12** (deterministic projection plus named stress cases; outcome definitions) and **D15** (no security selection or personalized allocation). The conclusion that the simulation approach remains open is superseded by D12. The Priority 1/2/3 lists below are pre-decision working recommendations; the current candidate launch boundary for this category is in [cross-category synthesis §5.2](../../planning/cross_category_synthesis.md#52-candidate-first-release-capability-boundary).
+> **Decision status (November 23, 2026):** This research predates the recorded product decisions. Where they conflict, the decisions in [`decisions_and_hypotheses.md`](../../planning/decisions_and_hypotheses.md) govern. Most relevant here: **D10** (user-selected fixed-real / percentage methods; validated original-owner RMDs only), **D11** (shared annual orchestration), **D12** (deterministic projection plus named stress cases; outcome definitions), **D15** (no security selection or personalized allocation) and **D19** (when specialist legal review is required). The conclusion that the simulation approach remains open, and the note to revisit the priorities after it is decided, are superseded by D12. The Priority 1/2/3 lists below are pre-decision working recommendations; the current candidate launch boundary for this category is in [cross-category synthesis §5.2](../../planning/cross_category_synthesis.md#52-candidate-first-release-capability-boundary).
 
 **Objective:** Help users translate accumulated assets into a sustainable, understandable retirement cash-flow plan. The category should model the amount that must come from the portfolio after wages and guaranteed-income sources, compare withdrawal methods, show how portfolio risk and market-return sequences affect spending, and help users understand the trade-offs among liquidity, current spending, future purchasing power, and remaining assets. It should support both conventional retirement horizons and the longer horizons common to FIRE.
 
@@ -223,7 +223,7 @@ The following are working product priorities, not finalized engineering estimate
 - Sophisticated asset-class correlation / capital-market assumptions and customized historical / stochastic scenario libraries.
 - Any automated portfolio construction, security-level investment recommendations, trading, or compensated referrals should remain deferred pending specialist legal, compliance, data, and product review.
 
-These priorities should be revisited after the project's overall first-release scope and simulation approach are decided.
+These priorities should be revisited after the project's overall first-release scope and simulation approach are decided. *(Closed by D12.)*
 
 ## Modeling boundaries and safety controls
 
@@ -237,7 +237,7 @@ These priorities should be revisited after the project's overall first-release s
 - **Keep asset allocation user-directed:** the initial model should compare user-supplied broad asset mixes and hypothetical glidepaths. A personalized allocation suggestion, specific investment recommendation, or trade instruction requires separate legal and regulatory analysis.
 - **Avoid false precision:** round outputs appropriately and explain that portfolio return / inflation forecasts are uncertain. A 90% simulation result is conditional on its model assumptions and is not a 90% guarantee for a specific person.
 
-The project already identifies specialist legal review as necessary for the investment-advice boundary. Category 7 makes that review especially important because withdrawal, asset-allocation, and rebalancing features can move from general education and scenario modeling toward personalized investment recommendations depending on the user experience, marketing, and how the calculations are presented. A disclaimer alone does not determine the regulatory status.
+The project already identifies specialist legal review as necessary for the investment-advice boundary. Category 7 makes that review especially important because withdrawal, asset-allocation, and rebalancing features can move from general education and scenario modeling toward personalized investment recommendations depending on the user experience, marketing, and how the calculations are presented. A disclaimer alone does not determine the regulatory status. *(Timing of the review: see D19.)*
 
 ## Rule concepts (United States)
 
