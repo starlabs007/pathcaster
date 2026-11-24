@@ -28,6 +28,7 @@ session_handoff.md       Compact continuity document
 | Area | Status |
 |---|---|
 | Phase 1 — Domain research | Closed by D18 (November 23, 2026); persona and competitor validation carried forward |
+| Phase 2 — App refinement and PRD | In progress; product decisions are in the [decision log](planning/decisions_and_hypotheses.md); PRD not yet drafted |
 | Category 1 — Accumulation and savings optimization | Working pass complete |
 | Category 2 — Tax optimization | Working pass complete |
 | Category 3 — Retirement timing and transition | Working pass complete |
