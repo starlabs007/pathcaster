@@ -273,21 +273,21 @@ Do not collect account credentials, full account numbers, beneficiary tax identi
 
 The crosswalk from D1–D17 to the open questions is maintained in the disposition table at the end of [`open_questions.md`](open_questions.md). The question register remains authoritative for what is still open.
 
-## 11. Recommended decision sequence
+## 11. Recommended decision sequence — status
 
-1. Owner review: accept, revise, reject or explicitly defer D1–D17. No proposal becomes a confirmed requirement until explicitly accepted; deferrals must state exclusions and revisit conditions.
-2. Scope lock: agree launch journeys, household / account boundary, supported calculations, exclusions and user-entered substitutes.
-3. UX definition: specify baseline creation, fork / inherit / override / undo / compare, and progressive disclosure.
-4. Calculation contract: specify stage order, ownership, tax / ACA / IRMAA feedback, output semantics and non-convergence handling.
-5. Validation: conduct competitor walkthroughs, representative calculations and privacy / security review; defer target-user interviews and specialist legal reviews to a later phase as recorded in D17.
-6. PRD drafting: convert accepted decisions into requirements, user stories, measurable acceptance criteria and explicit non-goals. Defer engineering estimates until the PRD is stable.
+1. Owner review of D1–D17 — **done** November 23, 2026 (D13 deferred; D17 accepted with modifications).
+2. Scope lock: agree launch journeys, household / account boundary, supported calculations, exclusions and user-entered substitutes — **partly done** (D2, D3, D6–D10, D13); the detailed capability and account / plan support matrix remains open.
+3. UX definition: specify baseline creation, fork / inherit / override / undo / compare, and progressive disclosure — **open**; D4 sets the core branch semantics.
+4. Calculation contract: specify stage order, ownership, tax / ACA / IRMAA feedback, output semantics and non-convergence handling — **accepted at PRD level** (D11, D12); solver details belong in TAD / TDD.
+5. Validation: competitor walkthroughs, representative calculations and privacy / security review — **next** (D17); target-user interviews and specialist legal reviews deferred to a later phase.
+6. PRD drafting: convert accepted decisions into requirements, user stories, measurable acceptance criteria and explicit non-goals; defer engineering estimates until the PRD is stable — **pending**.
 
-## 12. Source documents reviewed
+## 12. Source documents reviewed (as of November 21, 2026)
 
 - docs/session_handoff.md and docs/README.md
 - docs/project/product_vision.md
 - docs/project/personas_and_market_observations.md
-- docs/research/strategy_catalog_index.md and docs/research/initial_sources.md
+- docs/research/strategy_catalog_index.md and docs/research/initial_sources.md (the latter since redistributed into the documents that cite its sources)
 - docs/research/competitor_landscape.md
 - docs/research/regulatory_considerations.md
 - Category research files 01–08 under docs/research/categories/

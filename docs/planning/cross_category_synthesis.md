@@ -1,7 +1,6 @@
 # Cross-category synthesis and PRD-readiness review
 
 **Review date:** November 21, 2026  
-**Repository branch reviewed:** `dev`  
 **Status:** Working synthesis. Its PRD decision items have since been dispositioned as D1–D17 (canonical text in [`decisions_and_hypotheses.md`](decisions_and_hypotheses.md)); the lasting content is the integration reference in §2–§4 and §9.2. Recommendations not adopted by a decision are not approved product decisions.  
 **Scope:** U.S. retirement and tax system; eight completed category research passes  
 **Purpose:** Reconcile category boundaries, define shared calculation handoffs, consolidate candidate release scope, and determine what must be settled in the PRD.
@@ -302,13 +301,13 @@ Deferral is acceptable only when the PRD states the capability is out of launch 
 
 Superseded. The current next step is maintained in `docs/session_handoff.md`.
 
-## 11. Source documents reviewed
+## 11. Source documents reviewed (as of November 21, 2026)
 
 - `project/product_vision.md`
 - `project/personas_and_market_observations.md`
 - `research/strategy_catalog_index.md`
 - `research/competitor_landscape.md`
-- `research/initial_sources.md`
+- `research/initial_sources.md` (since redistributed into the documents that cite its sources)
 - `research/regulatory_considerations.md`
 - `research/categories/category_01_accumulation.md` through `category_08_risk_protection_legacy.md`
 - `planning/decisions_and_hypotheses.md`

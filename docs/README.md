@@ -1,6 +1,6 @@
-# Retirement Planning App — Project Knowledge Base
+# PathCaster — Project Knowledge Base
 
-This repository contains the working product definition, U.S. retirement-domain research, cross-category planning decisions, and session continuity notes for a personal retirement-planning application serving conventional pre-retirees and FIRE planners.
+This repository contains the working product definition, U.S. retirement-domain research, cross-category planning decisions, and session continuity notes for PathCaster, a personal retirement-planning application serving conventional pre-retirees and FIRE planners.
 
 ## Start here
 

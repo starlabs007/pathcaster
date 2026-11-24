@@ -1,7 +1,5 @@
 # Initial personas and market observations
 
-## 4. Initial market and persona observations
-
 The personas below are hypotheses for research, not finalized segmentation:
 
 1. **The 5–10-year pre-retiree:** wants to know whether retirement is feasible, when to claim Social Security, how to use the final high-earning years, and how taxes / health care change after work stops.
@@ -12,3 +10,7 @@ The personas below are hypotheses for research, not finalized segmentation:
 6. **The couple with different ages or work plans:** must coordinate two Social Security records, survivor benefits, staggered retirement, health coverage, account ownership, and household spending.
 
 A 2026 Federal Reserve report on 2025 household finances found that 73% of adults aged 55–64 had tax-preferred retirement savings accounts, but only 35% of non-retirees overall said their retirement savings were on track. This suggests both significant existing account participation and substantial perceived planning gaps. It does not by itself prove demand for a new app.
+
+**Source (checked November 14, 2026):**
+
+- Federal Reserve, Report on the Economic Well-Being of U.S. Households in 2025 (May 2026): https://www.federalreserve.gov/publications/2026-economic-well-being-of-us-households-in-2025-savings-investments.htm

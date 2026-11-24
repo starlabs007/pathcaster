@@ -115,7 +115,21 @@ These are proposed product priorities for discussion, not finalized engineering 
 
 The 2027 age-50+ IRA catch-up limit is $1,100. Certain SIMPLE plan limits and catch-up amounts differ from the general 401(k)/403(b)/governmental 457(b) figures. The Roth catch-up wage threshold for 2026 is based on 2025 FICA wages and is $150,000; the threshold used for 2027 is based on 2026 FICA wages and is $155,000. These are examples, not a complete limits table. All statutory limits, income thresholds, plan rules, and effective dates must be maintained as tax-year-specific source data and reverified before use.
 
-**Sources consulted for these examples and rules:** IRS 2027 retirement-plan announcement (November 12, 2026); IRS Notice 2026-66; IRS Notice 2025-67; IRS Revenue Procedure 2025-19 (2026 HSA limits); IRS Revenue Procedure 2026-24 (2027 HSA limits); IRS Instructions for Form 8606; IRS Publications 590-A and 560. Direct URLs are listed in [`initial_sources.md`](../initial_sources.md).
+**Sources consulted for these examples and rules:** IRS 2027 retirement-plan announcement (November 12, 2026); IRS Notice 2026-66; IRS Notice 2025-67; IRS Revenue Procedure 2025-19 (2026 HSA limits); IRS Revenue Procedure 2026-24 (2027 HSA limits); IRS Instructions for Form 8606; IRS Publications 590-A and 560.
+
+**Source URLs (checked November 14, 2026):**
+
+- IRS, 401(k) and profit-sharing plan contribution limits: https://www.irs.gov/retirement-plans/plan-participant-employee/retirement-topics-401k-and-profit-sharing-plan-contribution-limits
+- IRS, 2026 and 2027 cost-of-living adjustments: https://www.irs.gov/retirement-plans/cola-increases-for-dollar-limitations-on-benefits-and-contributions
+- IRS, 2027 401(k) and IRA contribution limit announcement (published November 12, 2026): https://www.irs.gov/newsroom/401k-limit-increases-to-25500-for-2027-ira-limit-remains-7500
+- IRS, Notice 2026-66 (2027 retirement-plan and IRA limits; includes age-60–63 catch-up and 2027 Roth catch-up wage-threshold adjustment): https://www.irs.gov/pub/irs-drop/n-26-66.pdf
+- IRS, Notice 2025-67 (2026 retirement-plan and IRA limits; includes 2026 age-60–63 catch-up and Roth catch-up wage threshold): https://www.irs.gov/pub/irs-drop/n-25-67.pdf
+- IRS, 2026 HSA limits, Revenue Procedure 2025-19: https://www.irs.gov/pub/irs-irbs/irb25-21.pdf
+- IRS, 2027 HSA limits, Revenue Procedure 2026-24: https://www.irs.gov/irb/2026-25_irb
+- IRS, Instructions for Form 8606 (nondeductible IRA contributions, IRA basis, conversions, and distributions): https://www.irs.gov/instructions/i8606
+- IRS, Publication 560 (retirement plans for small business): https://www.irs.gov/publications/p560
+- IRS, Publication 590-A, IRA contributions and Roth IRA eligibility: https://www.irs.gov/publications/p590a
+- IRS, one-participant / Solo 401(k): https://www.irs.gov/retirement-plans/one-participant-401k-plans
 
 ## Category 1 conclusions
 

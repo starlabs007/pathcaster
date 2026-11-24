@@ -1,6 +1,6 @@
 # Initial competitor landscape
 
-## 5. Initial competitor landscape
+> Feature and pricing snapshot checked November 14, 2026. Recheck before using it for a business-model or positioning decision.
 
 | Competitor / category | Current visible strengths | Strategic read |
 |---|---|---|
@@ -13,3 +13,13 @@
 | **FIRECalc and similar FIRE calculators** | Historical-return stress tests and withdrawal-survival analysis; generally narrower than full household financial planning. | A useful benchmark for explaining sequence risk and historical stress scenarios, not a complete competitor to a holistic planner. |
 
 **Early differentiation hypothesis:** visuals and what-if modeling alone are not enough; several existing products offer both. A more distinctive angle may be a strategy-discovery layer that identifies potentially relevant strategies, explains *why* they may apply, shows eligibility gates and trade-offs, links to reputable sources, and lets the user apply the strategy as a reversible scenario. This is a hypothesis to test, not yet a validated market gap.
+
+## Sources (checked November 14, 2026)
+
+- Boldin pricing and features: https://www.boldin.com/retirement/pricing/
+- ProjectionLab pricing and feature set: https://projectionlab.com/pricing
+- MaxiFi pricing and feature set: https://www.maxifi.com/pricing
+- Pralana user manual / key features: https://pralana.online/static/prc_manual/topic_002_key-features.html
+- Empower retirement planner: https://www.empower.com/tools/retirement-planner
+- Fidelity retirement calculators and tools: https://www.fidelity.com/calculators-tools/retirement-calculator
+- FIRECalc: https://firecalc.ai/

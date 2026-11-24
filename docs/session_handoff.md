@@ -1,6 +1,6 @@
 # Session handoff
 
-**Project:** Retirement Planning App
+**Project:** PathCaster
 **Last updated:** November 23, 2026
 **Current phase:** Phase 2 — PRD discovery and product decisions (not yet PRD approval)
 **Working scope:** United States retirement and tax system
