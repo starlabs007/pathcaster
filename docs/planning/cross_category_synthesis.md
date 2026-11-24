@@ -1,39 +1,11 @@
-# Cross-category synthesis and PRD-readiness review
+# Cross-category integration reference
 
-**Review date:** November 21, 2026  
-**Status:** Working synthesis. Its PRD decision items have since been dispositioned as D1–D17 (canonical text in [`decisions_and_hypotheses.md`](decisions_and_hypotheses.md)); the lasting content is the integration reference in §2–§4, the candidate capability boundary in §5.2 and §9.2. Recommendations not adopted by a decision are not approved product decisions.  
-**Scope:** U.S. retirement and tax system; eight completed category research passes  
-**Purpose:** Reconcile category boundaries, define shared calculation handoffs, consolidate candidate release scope, and determine what must be settled in the PRD.
+**First written:** November 21, 2026 (as the cross-category synthesis and PRD-readiness review)  
+**Reorganized:** November 24, 2026  
+**Status:** Current reference for category ownership, calculation dependencies, cross-category seams and candidate release scope. Canonical decision text is in [`decisions_and_hypotheses.md`](decisions_and_hypotheses.md). Recommendations not adopted by a decision are not approved product decisions.  
+**Scope:** U.S. retirement and tax system; eight completed category research passes
 
----
-
-## 1. Executive assessment
-
-The eight category working passes provide broad domain coverage: **76 strategy entries** across accumulation, tax, retirement timing, early access, healthcare, guaranteed income, portfolio withdrawals, and risk / legacy planning. Their repeated boundary sections establish a generally consistent ownership model.
-
-The project is ready to move from category research into **PRD discovery and decision-making**, but it is not yet ready for a finalized PRD or implementation commitment. The remaining work is primarily product integration and scope selection:
-
-1. Define the shared household, person, account, income, expense, and scenario model.
-2. Specify the annual projection sequence and resolve tax / healthcare / withdrawal feedback loops.
-3. Decide which complete user journeys and calculation slices constitute the first release.
-4. Resolve how much couple / survivor capability is required at launch.
-5. Define simulation outputs, temporal precision, source governance, and regulatory boundaries.
-6. Validate personas, user needs, and competitor positioning beyond the current preliminary documents.
-
-**Readiness judgment:** Domain research is sufficiently mature to begin Phase 2 PRD work. The first-release scope, calculation contracts, platform, simulation method, business model, and legal posture remain open. They must be treated as explicit PRD decisions or recorded deferrals, not silently inferred from category priorities.
-
-**Status update (November 23, 2026):** this assessment is the November 21 record. Items 1–5 and the open areas named in the readiness judgment have since been dispositioned as D1–D17. Item 6 is partly accepted and partly deferred by D17: competitor walkthroughs and product / usability evaluation proceed, and formal interviews are deferred to a later phase. D18 then closed Phase 1 with these items carried forward.
-
-### 1.1 Cross-category findings
-
-- The eight category boundaries are broadly coherent and should be retained.
-- Categories are calculation and strategy ownership boundaries, not separate products or independent projection engines.
-- The year-stepped, recursively forkable multi-timeline experience remains the foundational P0 requirement.
-- A shared household projection engine must coordinate category-owned calculations and maintain one authoritative state per person, account, year, and scenario path.
-- Annual display does not remove the need for month/day precision in underlying rules and events.
-- Tax, healthcare, account access, guaranteed income, and portfolio withdrawal calculations must have explicit inputs, outputs, provenance, and effective dates.
-- Category Priority 1 lists are individually sensible but collectively too broad to become an unfiltered first-release scope.
-- The current persona and competitor documents are useful starting hypotheses, not sufficient validation to close Phase 1.
+The November 21 assessment, the market-research readiness review, the PRD decision register and the other history sections are in [`archive/prd_readiness_review_2026-11-21.md`](../archive/prd_readiness_review_2026-11-21.md). The release sequence and scope rules came from the archived [`implementation_priorities.md`](../archive/implementation_priorities.md). Section numbers are kept as they were, so the gaps in numbering are intentional: other documents link to §2–§5.
 
 ---
 
@@ -205,50 +177,31 @@ Moved here on November 24, 2026 from the archived PRD discovery and decision pas
 
 These are scope proposals, not estimates or release commitments. A feature stays out if required inputs, rule coverage, tests or cross-category handoffs cannot be validated. Clearly distinguish app-calculated values from user- or administrator-supplied estimates.
 
-### 5.3 Dependency-driven scope decisions
-
-Three scope dependencies need explicit resolution before the candidate becomes a committed release:
-
-- **First-death capability:** Category 8 places a basic first-death scenario in its proposed Priority 1, while Category 6 places automated survivor benefit scenarios in Priority 2. Either promote a narrow, validated survivor calculation into the initial scope or limit the first release to user-entered survivor benefit assumptions and clearly label the result. Do not imply statutory entitlement calculations exist when they do not. *(Deferred by D13: no first-death / survivor projections in the initial release.)*
-- **RMD / inherited-account coverage:** define which owner types, account types and beneficiary classes are supported. Category 7's basic RMD scope is not sufficient to imply comprehensive inherited-account distribution logic. Category 8 should provide beneficiary context; Category 2 handles tax. *(Bounded by D10: validated original-owner lifetime cases only; the supported-case matrix remains open, see Q44.)*
-- **Tax / healthcare / withdrawal coordination:** an annual projection with withdrawals and income-sensitive healthcare costs is not complete until the feedback loop in Section 3.2 is specified and tested. *(Contract accepted as D11; representative calculation tests remain required.)*
-
 ### 5.4 Cross-category release sequencing
 
-Maintained in [`implementation_priorities.md` §2](implementation_priorities.md#2-cross-category-sequencing-recommendation).
+A product release should deliver coherent end-to-end user journeys, not simply add all eight category Priority 1 lists together.
+
+1. **Foundation:** household / person and account model; year-stepped primary timeline; recursive scenario branching and comparison; deterministic annual cash flow; effective-dated rules and calculation provenance.
+2. **Core retirement path:** Category 3 work-exit scenarios + Category 6 user-entered guaranteed-income streams + Category 5 healthcare costs + Category 2 common federal tax estimates + Category 7 spending gap and portfolio withdrawals.
+3. **Accumulation and access levers:** Category 1 contribution scenarios and Category 4 supported early-access rules, integrated into the same account model and projection.
+4. **Resilience extension:** Category 8 longevity, care and first-death scenarios once survivor data contracts and the required Category 6 / 5 / 2 / 7 handoffs are defined.
+5. **Advanced analysis:** richer guardrails, historical backtesting / Monte Carlo, advanced survivor and benefit calculations, state-specific rules, and external data integrations.
+
+This sequence is a dependency recommendation, not an engineering estimate or a promise to release in separate versions. Under D13, step 4 is deferred to a later release.
+
+### 5.5 Scope interpretation rules
+
+- Category priorities remain provisional. Do not treat Priority 1 as user-approved scope.
+- Strategy catalog inclusion does not imply that the app calculates the strategy in the first release.
+- A strategy can be educational or user-entered in the initial release while its full calculation is deferred; the interface must label that limitation.
+- A shared value has one calculation owner. Other categories consume it through a documented handoff rather than re-implementing the formula.
+- Revisit these rules after PRD decisions and validation. Add estimates and engineering sequencing only during the appropriate planning phase.
 
 ---
 
 ## 6. Simulation and outcome semantics
 
-Settled by **D12**: launch with a deterministic annual projection and a small named library of inspectable stress cases; Monte Carlo, stochastic success probabilities and rolling historical backtests are not launch dependencies. D12 also defines essential- and desired-spending coverage, annual shortfall, after-tax spendable cash, portfolio depletion and ending assets / legacy target as separate measures, with no opaque success score. Any future probability output must disclose its model, assumptions, sample / horizon and success definition. See the decision log for the canonical text.
-
----
-
-## 7. Personas, market, and competitor research readiness
-
-### 7.1 Existing work
-
-The current persona document identifies six plausible segments: 5–10-year pre-retirees, FIRE planners, late starters / catch-up planners, self-employed / small-business owners, analytical DIY optimizers, and couples with different ages or work plans.
-
-The competitor scan names Boldin, ProjectionLab, MaxiFi, Pralana, Empower, provider calculators such as Fidelity, and FIRECalc. It correctly identifies that visuals and what-if planning alone are unlikely to differentiate the product. A possible strategy-discovery layer is recorded as a hypothesis.
-
-### 7.2 Assessment
-
-These documents are **preliminary, not completion evidence** for the Phase 1 market-research requirements. The persona file says its segments are hypotheses; the competitor table is a compact feature / positioning scan and does not establish validated user demand, comparative workflows, accessibility, trust, onboarding, or willingness to pay.
-
-### 7.3 Recommended validation — status
-
-The November 21 recommendations, with their status under the D-decisions:
-
-- Select two primary personas for first-release design — **done by D1** (conventional pre-retirees and FIRE planners); the others remain secondary test cases.
-- Conduct problem / workflow interviews with conventional pre-retirees and FIRE planners, including couples and self-employed / late-start cases — **deferred to a later phase by D17**.
-- Test whether users understand, want and trust recursively forked timelines versus conventional scenario comparisons — **accepted under D17** as product / usability evaluation without formal target-user interviews.
-- Conduct task-based competitor walkthroughs using a common set of retirement questions and scenarios — **accepted under D17**.
-- Recheck competitor features and pricing when the business-model decision is made — **carried forward by D16 and D17**; the current competitor document is a dated snapshot.
-- Test the differentiation hypothesis against real user problems — **open**; depends on the deferred interviews.
-
-Phase 1 was closed by **D18** on November 23, 2026, with these validation items carried forward.
+Set by **D12** in the [decision log](decisions_and_hypotheses.md). Do not restate it here.
 
 ---
 
@@ -273,29 +226,7 @@ The present regulatory note is preliminary product research, not legal advice or
 
 ---
 
-## 9. PRD readiness: decision register
-
-### 9.1 Decisions required during PRD discovery / approval — status
-
-Each decision area from the November 21 register now maps to a recorded decision:
-
-| # | Decision area | Recorded as | Still open |
-|---|---|---|---|
-| 1 | Target user and launch promise | D1, D2 | Cohort validation (deferred interviews, D17) |
-| 2 | Release boundary | D2; per-category limits in D6–D10, D13 | Detailed capability matrix (Q1, Q2) |
-| 3 | Household model | D3; survivor scope deferred by D13 | — |
-| 4 | Timeline semantics | D4 | Rebase / refresh and conflict UX |
-| 5 | Temporal precision | D5 | Event catalog |
-| 6 | Annual calculation orchestration | D11 | Solver parameters (TAD / TDD) |
-| 7 | Account model | D6, D10 | Supported account / plan matrix; RMD case matrix |
-| 8 | Tax scope | D7 | — |
-| 9 | Healthcare scope | D8 | Benchmark data maintenance; source governance |
-| 10 | Guaranteed-income scope | D9; survivor benefits deferred by D13 | Advanced household benefit cases (Q18) |
-| 11 | Simulation and outcomes | D12 | — |
-| 12 | Data strategy | D6, D14 | Technical controls, retention periods, vendors |
-| 13 | Platform and UX | D14 | Progressive disclosure and timeline UX balance (Q6) |
-| 14 | Business model and advice posture | D16, D15 | Business model choice (legal review timing set by D19) |
-| 15 | Validation plan | D17, D19 | Deferred interviews; legal review before public launch (D19) |
+## 9. Work deferred beyond the PRD
 
 ### 9.2 Work that can remain deferred to TAD / TDD or later release planning
 
@@ -310,22 +241,4 @@ Deferral is acceptable only when the PRD states the capability is out of launch 
 
 ---
 
-## 10. Recommended next steps
-
-Superseded. The current next step is maintained in `docs/session_handoff.md`.
-
-## 11. Source documents reviewed (as of November 21, 2026)
-
-- `project/product_vision.md`
-- `project/personas_and_market_observations.md`
-- `research/strategy_catalog_index.md`
-- `research/competitor_landscape.md`
-- `research/initial_sources.md` (since redistributed into the documents that cite its sources)
-- `research/regulatory_considerations.md`
-- `research/categories/category_01_accumulation.md` through `category_08_risk_protection_legacy.md`
-- `planning/decisions_and_hypotheses.md`
-- `planning/implementation_priorities.md`
-- `planning/open_questions.md`
-- `session_handoff.md`
-
-Category documents remain the detailed domain source of truth. This synthesis is the cross-category integration and PRD-readiness layer.
+Category documents remain the detailed domain source of truth. This file is the cross-category integration layer.

@@ -7,11 +7,10 @@ This repository contains the working product definition, U.S. retirement-domain 
 1. [`session_handoff.md`](session_handoff.md) — current status and next work item.
 2. [`project/product_vision.md`](project/product_vision.md) — product vision, P0 UX, project sequence, and initial product hypotheses.
 3. [`research/strategy_catalog_index.md`](research/strategy_catalog_index.md) — eight-category taxonomy and detailed category navigation.
-4. [`planning/cross_category_synthesis.md`](planning/cross_category_synthesis.md) — consolidated category ownership, data dependencies, candidate release scope, and PRD-readiness assessment.
+4. [`planning/cross_category_synthesis.md`](planning/cross_category_synthesis.md) — cross-category integration reference: category ownership, data dependencies, candidate release scope and release sequence.
 5. [`planning/decisions_and_hypotheses.md`](planning/decisions_and_hypotheses.md) — canonical text of accepted and deferred decisions (D1–D17), plus remaining hypotheses.
 6. [`planning/open_questions.md`](planning/open_questions.md) — unresolved product and integration questions.
-7. [`planning/implementation_priorities.md`](planning/implementation_priorities.md) — consolidated candidate priorities (provisional).
-8. [`project/personas_and_market_observations.md`](project/personas_and_market_observations.md), [`research/competitor_landscape.md`](research/competitor_landscape.md) and [`research/regulatory_considerations.md`](research/regulatory_considerations.md) — validation and boundary context.
+7. [`project/personas_and_market_observations.md`](project/personas_and_market_observations.md), [`research/competitor_landscape.md`](research/competitor_landscape.md) and [`research/regulatory_considerations.md`](research/regulatory_considerations.md) — validation and boundary context.
 
 ## Repository map
 
@@ -19,8 +18,8 @@ This repository contains the working product definition, U.S. retirement-domain 
 project/                 Product vision and persona context
 research/                Domain research and category index
   categories/            One detailed file per strategy category
-planning/                Synthesis, decisions, open questions, priorities
-archive/                 Original handoff and archived PRD discovery pass
+planning/                Integration reference, decisions, open questions
+archive/                 History: original handoff, PRD discovery pass, PRD-readiness review, implementation priorities
 session_handoff.md       Compact continuity document
 ```
 
@@ -37,7 +36,7 @@ session_handoff.md       Compact continuity document
 | Category 6 — Social Security and guaranteed income | Working pass complete |
 | Category 7 — Withdrawal and portfolio strategies | Working pass complete |
 | Category 8 — Risk, protection, and legacy | Working pass complete |
-| Cross-category synthesis | Working synthesis added November 21, 2026 |
+| Cross-category synthesis | Added November 21, 2026; reorganized as the integration reference November 24, 2026 |
 | Persona / market validation | Preliminary hypotheses; formal target-user interviews deferred to a later phase by D17 |
 | Competitor landscape | Initial scan complete; deeper workflow and pricing validation needed |
 | PRD discovery / decision pass | Archived November 24, 2026; drafted November 21, 2026; D1–D17 dispositioned November 23, 2026 (D13 deferred; D17 accepted with modifications); accepted validation work pending |
