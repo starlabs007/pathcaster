@@ -282,11 +282,10 @@ Values as checked November 20, 2026. They are snapshots: reverify each value aga
 **Sources consulted for Category 7 (checked November 20, 2026):**
 
 - Internal Revenue Service, *Retirement Topics — Required Minimum Distributions*: https://www.irs.gov/retirement-plans/plan-participant-employee/retirement-topics-required-minimum-distributions-rmds
-- Internal Revenue Service, *Internal Revenue Bulletin 2024-33* (2024 final RMD regulations and proposed clarification that the 1959 birth cohort's applicable age is 73): https://www.irs.gov/irb/2024-33_IRB
+- Internal Revenue Service, *Internal Revenue Bulletin 2024-33* (Required Minimum Distributions — Final Regulations, T.D. 10001, and proposed clarification that the 1959 birth cohort's applicable age is 73): https://www.irs.gov/irb/2024-33_IRB
 - Electronic Code of Federal Regulations, *26 CFR § 1.401(a)(9)-2 — Distributions commencing during an employee's lifetime* (applicable-age rules; the 1959 paragraph is reserved in the final regulation text): https://www.ecfr.gov/current/title-26/section-1.401(a)(9)-2
 - Internal Revenue Service, *Retirement Plan and IRA Required Minimum Distributions FAQs*: https://www.irs.gov/retirement-plans/retirement-plan-and-ira-required-minimum-distributions-faqs
 - Internal Revenue Service, *Publication 590-B — Distributions from Individual Retirement Arrangements*: https://www.irs.gov/publications/p590b
-- Internal Revenue Service, *Required Minimum Distributions — Final Regulations, T.D. 10001*: https://www.irs.gov/irb/2024-33_IRB
 - U.S. Securities and Exchange Commission / Investor.gov, *Beginner's Guide to Asset Allocation, Diversification, and Rebalancing*: https://www.investor.gov/additional-resources/general-resources/publications-research/info-sheets/beginners-guide-asset
 - U.S. Securities and Exchange Commission / Investor.gov, *How Fees and Expenses Affect Your Investment Portfolio — Investor Bulletin* (July 23, 2025): https://www.investor.gov/introduction-investing/general-resources/news-alerts/alerts-bulletins/investor-bulletins/updated
 - Morningstar, *The State of Retirement Income for 2026*: https://www.morningstar.com/business/insights/research/the-state-of-retirement-income
