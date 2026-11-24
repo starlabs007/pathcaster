@@ -1,7 +1,7 @@
 # Cross-category synthesis and PRD-readiness review
 
 **Review date:** November 21, 2026  
-**Status:** Working synthesis. Its PRD decision items have since been dispositioned as D1–D17 (canonical text in [`decisions_and_hypotheses.md`](decisions_and_hypotheses.md)); the lasting content is the integration reference in §2–§4 and §9.2. Recommendations not adopted by a decision are not approved product decisions.  
+**Status:** Working synthesis. Its PRD decision items have since been dispositioned as D1–D17 (canonical text in [`decisions_and_hypotheses.md`](decisions_and_hypotheses.md)); the lasting content is the integration reference in §2–§4, the candidate capability boundary in §5.2 and §9.2. Recommendations not adopted by a decision are not approved product decisions.  
 **Scope:** U.S. retirement and tax system; eight completed category research passes  
 **Purpose:** Reconcile category boundaries, define shared calculation handoffs, consolidate candidate release scope, and determine what must be settled in the PRD.
 
@@ -188,9 +188,22 @@ These are foundational requirements or enabling capabilities, not a final engine
 7. **Projection comparison:** show plan deltas and separate spending adequacy, essential-expense coverage, tax, portfolio depletion / shortfall, and ending-asset outcomes. Do not collapse these into one opaque success score.
 8. **User control:** scenario changes must be reversible and must not silently overwrite the base plan.
 
-### 5.2 Candidate first-release vertical slice
+### 5.2 Candidate first-release capability boundary
 
-Superseded. The current candidate capability boundary by category is maintained in [PRD discovery and decision pass §5](prd_discovery_decision_pass.md#5-candidate-first-release-capability-boundary), which reflects D6–D10 and the D13 deferral of survivor, longevity and care scope. It remains a scope proposal, not an approved release decision.
+Moved here on November 24, 2026 from the archived PRD discovery and decision pass (§5). It reflects D6–D10 and the D13 deferral of survivor, longevity and care scope. It is a scope proposal, not an approved release decision.
+
+| Category | Candidate launch support | Explicit initial exclusions |
+|---|---|---|
+| **1. Accumulation** | Starting balances; user-entered contribution rates; simple future contributions / match; basic savings-rate and Traditional / Roth comparisons when inputs suffice | Complex backdoor / mega-backdoor workflows; defined-benefit plan design; automated plan interpretation |
+| **2. Tax** | Common-case multi-year federal estimate; ordinary and selected preferential income; taxable distributions / benefits; separate AGI, taxable income and program-specific MAGI; common Roth-conversion comparisons if validated | State-by-state tax; tax-return preparation; complex business-sale / entity / trust cases; tax or legal opinions |
+| **3. Timing** | Compare work-exit years; part-time / consulting income; different work-exit dates for two adults; transition-year one-time and recurring cash flows | Automated employer-plan interpretation; employment-law / severance determinations |
+| **4. Early access** | Cash / taxable bridge inputs; bounded Rule-of-55 awareness; governmental 457(b) distinction; basic Roth IRA contribution-basis tracking; rollover warnings | Comprehensive exception adjudication; complex SEPP; unusual rollover histories; generalized legal-availability determination |
+| **5. Healthcare** | Person-specific coverage timeline; user-entered employer / COBRA / Marketplace / Medicare costs; basic federal Marketplace credit estimate only with required inputs; Medicare premium / IRMAA estimate and deadline warnings | Live plan selection / enrollment; network / formulary ingestion; comprehensive state Medicaid / continuation screening; plan recommendations |
+| **6. Guaranteed income** | User-entered SSA statement / official-estimator values at selected dates; common worker-claiming comparisons when dated inputs exist; user-entered administrator pension quotes and payment terms | Full SSA earnings-record / PIA formula; automated pension actuarial calculation; advanced auxiliary / divorced-spouse / survivor engine; live annuity quotes, issuer ranking and product recommendations |
+| **7. Withdrawal** | Spending gap; fixed-real and percentage-of-current-balance methods; user-selected account-order scenarios; account balances / gross withdrawals; supported original-owner RMD; broad user-directed return / inflation / fee / asset-class inputs; deterministic stress cases | Holdings integration; security selection; tax-lot optimizer; personalized allocation; advanced guardrails; broad Monte Carlo / backtesting commitment |
+| **8. Risk / legacy** | Readiness / beneficiary checklist only, if validated as a lightweight educational feature | First-death / survivor scenarios, longevity modeling and care-cost shocks deferred to a later release; statutory survivor entitlement; estate / gift tax engine; legal-document drafting; Medicaid determination; trust / insurance recommendations |
+
+These are scope proposals, not estimates or release commitments. A feature stays out if required inputs, rule coverage, tests or cross-category handoffs cannot be validated. Clearly distinguish app-calculated values from user- or administrator-supplied estimates.
 
 ### 5.3 Dependency-driven scope decisions
 

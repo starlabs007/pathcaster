@@ -1,5 +1,7 @@
 # PRD discovery and decision pass
 
+> **Archived November 24, 2026.** All decisions in this pass (D1–D17) have a disposition. The canonical decision text is in [`decisions_and_hypotheses.md`](../planning/decisions_and_hypotheses.md). The §5 capability boundary now lives in [cross-category synthesis §5.2](../planning/cross_category_synthesis.md#52-candidate-first-release-capability-boundary). This file keeps the original recommendations and rationale for history only. Do not update it.
+
 **Review date:** November 21, 2026  
 **Status:** D1–D12 and D14–D17 accepted in part; D13 deferred to a later release; D17 interviews and specialist legal review deferred  
 **Scope assumption:** U.S. retirement and tax system
@@ -48,7 +50,7 @@ D1–D12 and D14–D17 are accepted project-owner decisions (November 23, 2026),
 
 ### 3.1 Target users and promise (D1)
 
-**Owner disposition — November 23, 2026: accepted as written.** Canonical decision text: D1 in [`decisions_and_hypotheses.md`](decisions_and_hypotheses.md). The text below is the original recommendation and rationale.
+**Owner disposition — November 23, 2026: accepted as written.** Canonical decision text: D1 in [`decisions_and_hypotheses.md`](../planning/decisions_and_hypotheses.md). The text below is the original recommendation and rationale.
 
 Use two primary research cohorts:
 
@@ -63,7 +65,7 @@ This does not establish validated segmentation. Research should test whether the
 
 ### 3.2 Three connected first-release journeys (D2)
 
-**Owner disposition — November 23, 2026: accepted as written.** Canonical decision text: D2 in [`decisions_and_hypotheses.md`](decisions_and_hypotheses.md). The text below is the original recommendation and rationale.
+**Owner disposition — November 23, 2026: accepted as written.** Canonical decision text: D2 in [`decisions_and_hypotheses.md`](../planning/decisions_and_hypotheses.md). The text below is the original recommendation and rationale.
 
 **A — “Can I retire, and when?”** The user enters household members, dates, income, spending, accounts, savings assumptions, coverage costs and available benefit estimates. The app produces a transparent annual baseline and compares alternative work-exit years, phased work and staggered retirement for two adults.
 
@@ -77,7 +79,7 @@ A capability should not be included merely because it appears in a category Prio
 
 ### 4.1 Household and people (D3)
 
-**Owner disposition — November 23, 2026: accepted as written.** Canonical decision text: D3 in [`decisions_and_hypotheses.md`](decisions_and_hypotheses.md). The text below is the original recommendation and rationale.
+**Owner disposition — November 23, 2026: accepted as written.** Canonical decision text: D3 in [`decisions_and_hypotheses.md`](../planning/decisions_and_hypotheses.md). The text below is the original recommendation and rationale.
 
 Support an individual and a household with two adults from the start. Each adult needs independent birth date, work / separation / phased-work dates, benefit commencement, income, coverage, account ownership and planning horizon. Allow limited dependent / tax-family inputs where required for federal tax or Marketplace estimates, but do not imply full child, dependent-benefit or multi-generation planning. Keep dependent data to the minimum needed for supported calculations.
 
@@ -85,7 +87,7 @@ Support individually owned assets and clearly identified joint ownership where t
 
 ### 4.2 Timeline and scenario semantics (D4)
 
-**Owner disposition — November 23, 2026: accepted as written.** Canonical decision text: D4 in [`decisions_and_hypotheses.md`](decisions_and_hypotheses.md). The text below is the original recommendation and rationale.
+**Owner disposition — November 23, 2026: accepted as written.** Canonical decision text: D4 in [`decisions_and_hypotheses.md`](../planning/decisions_and_hypotheses.md). The text below is the original recommendation and rationale.
 
 Preserve the user-designated P0 model: a primary plan with recursively forkable descendants, stepped by calendar year.
 
@@ -104,7 +106,7 @@ Prefer snapshot inheritance and explicit local changes for the first release. De
 
 ### 4.3 Temporal precision (D5)
 
-**Owner disposition — November 23, 2026: accepted as written.** Canonical decision text: D5 in [`decisions_and_hypotheses.md`](decisions_and_hypotheses.md). The text below is the original recommendation and rationale.
+**Owner disposition — November 23, 2026: accepted as written.** Canonical decision text: D5 in [`decisions_and_hypotheses.md`](../planning/decisions_and_hypotheses.md). The text below is the original recommendation and rationale.
 
 Keep the primary interface year-stepped. Store month/day dates or ranges for events whose timing changes eligibility, premiums or benefits: employment separation, coverage end / start, COBRA and Medicare deadlines, Social Security and pension commencement, Roth conversion clocks, RMD deadlines, and first-death / incapacity events. *(Under D13, first-death / incapacity events are not modeled in the initial release; this part of the requirement applies when D13 is revisited, and the date model should not preclude them.)*
 
@@ -129,7 +131,7 @@ These are scope proposals, not estimates or release commitments. A feature stays
 
 ### 6.1 Data entry and account model (D6)
 
-**Owner disposition — November 23, 2026: accepted as written.** Canonical decision text: D6 in [`decisions_and_hypotheses.md`](decisions_and_hypotheses.md). The text below is the original recommendation and rationale.
+**Owner disposition — November 23, 2026: accepted as written.** Canonical decision text: D6 in [`decisions_and_hypotheses.md`](../planning/decisions_and_hypotheses.md). The text below is the original recommendation and rationale.
 
 Recommend manual entry first. Account aggregation, credential handling, transaction import and holdings-level analysis are not launch dependencies.
 
@@ -139,7 +141,7 @@ Treat pensions and annuities as income streams / payment contracts, not intercha
 
 ### 6.2 Tax and jurisdiction (D7)
 
-**Owner disposition — November 23, 2026: accepted as written.** Canonical decision text: D7 in [`decisions_and_hypotheses.md`](decisions_and_hypotheses.md). The text below is the original recommendation and rationale.
+**Owner disposition — November 23, 2026: accepted as written.** Canonical decision text: D7 in [`decisions_and_hypotheses.md`](../planning/decisions_and_hypotheses.md). The text below is the original recommendation and rationale.
 
 Recommend common-case federal income-tax estimates in the initial release, with effective-dated thresholds and distinct taxable income, AGI and program-specific MAGI measures. Do not calculate state income tax initially. State / ZIP may be captured for coverage costs or supported Marketplace inputs, but the product must say state tax and state-specific programs are not modeled. Allow a user-entered state-tax cash-flow assumption rather than silently treating state tax as zero.
 
@@ -147,7 +149,7 @@ Tax projections are not return preparation, filing advice or a tax opinion. Comp
 
 ### 6.3 Healthcare (D8)
 
-**Owner disposition — November 23, 2026: accepted as written.** Canonical decision text: D8 in [`decisions_and_hypotheses.md`](decisions_and_hypotheses.md). The text below is the original recommendation and rationale.
+**Owner disposition — November 23, 2026: accepted as written.** Canonical decision text: D8 in [`decisions_and_hypotheses.md`](../planning/decisions_and_hypotheses.md). The text below is the original recommendation and rationale.
 
 Use user-entered plan premiums and cost-sharing for employer, spouse, COBRA, Marketplace and Medicare scenarios. A federal Marketplace premium-tax-credit estimate may be offered only when household, coverage-year, location, premium, benchmark-premium and Category 2 income inputs are available. Missing benchmark / plan data must be labelled incomplete, not filled with invented local values.
 
@@ -155,7 +157,7 @@ Model Medicare eligibility, key enrollment windows, dated base premiums and IRMA
 
 ### 6.4 Social Security, pension and annuity income (D9)
 
-**Owner disposition — November 23, 2026: accepted as written.** Canonical decision text: D9 in [`decisions_and_hypotheses.md`](decisions_and_hypotheses.md). The text below is the original recommendation and rationale.
+**Owner disposition — November 23, 2026: accepted as written.** Canonical decision text: D9 in [`decisions_and_hypotheses.md`](../planning/decisions_and_hypotheses.md). The text below is the original recommendation and rationale.
 
 Use user-entered SSA statement / official-estimator figures for relevant claiming dates, recording estimate date and future-earnings assumptions. Compare common worker claiming paths only where dated amounts are available; do not implement the full SSA earnings-record / PIA formula initially.
 
@@ -163,7 +165,7 @@ Use administrator pension quotes as user-entered facts. Preserve start date, gro
 
 ### 6.5 Withdrawals and RMD scope (D10)
 
-**Owner disposition — November 23, 2026: accepted as written.** Canonical decision text: D10 in [`decisions_and_hypotheses.md`](decisions_and_hypotheses.md). The text below is the original recommendation and rationale.
+**Owner disposition — November 23, 2026: accepted as written.** Canonical decision text: D10 in [`decisions_and_hypotheses.md`](../planning/decisions_and_hypotheses.md). The text below is the original recommendation and rationale.
 
 Support user-selected policies, not an app-selected “best” strategy. Compare fixed-real and percentage-of-current-balance withdrawals. Allow transparent account-order scenarios, but do not claim one order is universally optimal or automatically optimize tax outcomes.
 
@@ -171,7 +173,7 @@ Limit calculated RMDs to validated original-owner lifetime cases for explicitly 
 
 ### 6.6 Annual projection orchestration (D11)
 
-**Owner disposition — November 23, 2026: accepted as written.** Canonical decision text: D11 in [`decisions_and_hypotheses.md`](decisions_and_hypotheses.md). The text below is the original recommendation and rationale.
+**Owner disposition — November 23, 2026: accepted as written.** Canonical decision text: D11 in [`decisions_and_hypotheses.md`](../planning/decisions_and_hypotheses.md). The text below is the original recommendation and rationale.
 
 The shared projection layer—not individual category modules—must coordinate the circular dependency among gross withdrawals, federal tax, Marketplace / IRMAA income measures, healthcare premiums / subsidies and the portfolio-funded spending gap.
 
@@ -192,7 +194,7 @@ Numerical tolerance, iteration cap, solver choice, rounding and payment ordering
 
 ### 6.7 Simulation and outcome semantics (D12)
 
-**Owner disposition — November 23, 2026: accepted as written.** Canonical decision text: D12 in [`decisions_and_hypotheses.md`](decisions_and_hypotheses.md). The text below is the original recommendation and rationale.
+**Owner disposition — November 23, 2026: accepted as written.** Canonical decision text: D12 in [`decisions_and_hypotheses.md`](../planning/decisions_and_hypotheses.md). The text below is the original recommendation and rationale.
 
 Launch with a deterministic annual projection and a small named library of inspectable stress cases, such as an adverse early-retirement return sequence and an inflation shock. Show which years and assumptions changed. Do not make Monte Carlo, stochastic success probabilities or rolling historical backtests a launch dependency.
 
@@ -219,7 +221,7 @@ Revisit D13 after the initial release has been validated with users and the team
 
 ### 7.2 Investment, tax, insurance and legal posture (D15)
 
-**Owner disposition — November 23, 2026: accepted as written.** Canonical decision text: D15 in [`decisions_and_hypotheses.md`](decisions_and_hypotheses.md). The text below is the original recommendation and rationale.
+**Owner disposition — November 23, 2026: accepted as written.** Canonical decision text: D15 in [`decisions_and_hypotheses.md`](../planning/decisions_and_hypotheses.md). The text below is the original recommendation and rationale.
 
 Users choose broad asset-class assumptions and compare hypothetical outcomes. Do not select securities, produce personalized investment allocations, give buy / sell recommendations, manage accounts, execute trades or custody assets. Do not automatically choose account sources or strategy actions as if the app knows the user's best decision. Do not prepare tax returns, provide tax / legal opinions, recommend insurance / annuity products, submit coverage applications, draft legal documents, change beneficiaries / titles or adjudicate Medicaid eligibility.
 
@@ -271,7 +273,7 @@ Do not collect account credentials, full account numbers, beneficiary tax identi
 
 ## 10. Open-question crosswalk
 
-The crosswalk from D1–D17 to the open questions is maintained in the disposition table at the end of [`open_questions.md`](open_questions.md). The question register remains authoritative for what is still open.
+The crosswalk from D1–D17 to the open questions is maintained in the disposition table at the end of [`open_questions.md`](../planning/open_questions.md). The question register remains authoritative for what is still open.
 
 ## 11. Recommended decision sequence — status
 
