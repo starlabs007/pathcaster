@@ -40,9 +40,9 @@ This is more than a conventional single-plan calculator with a few side-by-side 
 
 ## 2. Agreed project sequence
 
-### Phase 1 — Domain research
+This section defines the phases. Current phase status is in [`session_handoff.md`](../session_handoff.md) and the [README status table](../README.md#research-and-planning-status).
 
-**Status (November 23, 2026):** working passes are complete for all eight strategy categories. Persona and competitor work is preliminary; D17 defers formal target-user interviews to a later phase. **Closed by D18** (November 23, 2026), with competitor walkthroughs and the deferred interviews carried forward.
+### Phase 1 — Domain research
 
 - Build a practical taxonomy of retirement and FIRE strategies.
 - Explain when each strategy is relevant, its eligibility gates, potential benefits, trade-offs, and interactions with other strategies.
@@ -51,8 +51,6 @@ This is more than a conventional single-plan calculator with a few side-by-side 
 - Identify gaps and product opportunities without assuming that every competitor weakness is a market opportunity.
 
 ### Phase 2 — App refinement and PRD
-
-**Status (November 23, 2026):** in progress. The Phase 2 product decisions are recorded in the [decision log](../planning/decisions_and_hypotheses.md); the PRD itself is not yet drafted.
 
 - Refine the product owner's existing product ideas.
 - Define personas, user journeys, scope, features, and non-functional requirements. *(Cohorts set by D1 and journeys by D2; detailed scope and requirements still open.)*
