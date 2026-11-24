@@ -52,11 +52,7 @@ This log is the canonical text of each decision. Other documents should referenc
 
 ## Confirmed project requirements / constraints documented in the handoff
 
-- **P0 core UX:** a year-stepped, multi-timeline view with a primary timeline and recursively forkable scenario paths. Users can apply strategies at points along a timeline and compare projected outcomes across paths.
-- **Three product pillars:** visuals-first; approachable without sacrificing analytical depth; fast what-if loop.
-- **Two overlapping target audiences:** people approximately 5–10 years from conventional retirement and people pursuing FIRE.
-- **U.S. scope assumption:** U.S. retirement and tax system unless the project owner changes this.
-- **Regulatory constraint:** avoid inadvertently becoming a regulated investment-advisory service; obtain specialist legal review. Disclaimers and product labels alone do not determine regulatory status.
+The user-designated requirements (P0 multi-timeline UX, the three product pillars, the two target audiences, U.S. scope and the regulatory constraint) are in [product vision §1](../project/product_vision.md#1-product-brief).
 
 ## Working hypotheses / recommendations (not final decisions)
 
@@ -77,32 +73,10 @@ Since adopted or deferred by a recorded decision (kept for traceability):
 
 ## Cross-category working recommendations — November 21, 2026
 
-The following recommendations were recorded for PRD discovery. Each item notes its status against D1–D17; items not adopted by a decision are **not approved release scope or final product decisions**:
-
-- Treat the eight category boundaries as calculation ownership boundaries within one shared household projection model, not as independent planning engines. *(Adopted for the tax / healthcare / withdrawal loop by D11; the full ownership matrix in the synthesis remains a working recommendation.)*
-- Give every cross-category calculation value an explicit owner, person / account / timeline context, effective period, unit, gross / taxable / net meaning, provenance, rule version and confidence / verification status. *(Open — see Q49. D6 and D14 adopt provenance and value-source distinctions for inputs.)*
-- Preserve the P0 annual, recursively forkable timeline while supporting date-precise event and eligibility rules behind the annual display. *(Adopted by D4 and D5.)*
-- Coordinate Category 2 tax, Category 5 income-sensitive healthcare premiums / subsidies, and Category 7 gross withdrawals through one annual orchestration / bounded-solving process; do not let separate categories duplicate tax gross-ups. *(Adopted by D11.)*
-- Treat the current consolidated first-release vertical slice as a hypothesis to validate against user journeys, calculation quality, delivery constraints and specialist legal review. *(D2 accepts the journey structure; the capability slice itself remains a hypothesis. Specialist legal review timing is set by D19.)*
-- Distinguish completed category domain passes from still-incomplete persona / market validation. Phase 2 PRD discovery may proceed, but the PRD should not be approved until key launch decisions and validation gates are resolved or explicitly deferred. *(D1–D17 are now dispositioned. D17 defers formal interviews and specialist legal review, so they are not PRD-approval gates. Phase 1 was closed by D18, with the incomplete validation items carried forward.)*
-
-See [cross-category synthesis and PRD-readiness review](cross_category_synthesis.md) for the detailed ownership matrix, calculation flow, candidate release scope and decision register.
+These recommendations are in the [cross-category integration reference](cross_category_synthesis.md): category ownership (§2), annual orchestration and data contracts (§3), date precision (§4.1) and the candidate first-release scope (§5). Recommendations that no decision adopts are not approved scope. Their earlier status notes are in the git history of this file (before November 24, 2026).
 
 ## Deferred decisions
 
 - **D13 — Survivor and care scope (deferred by project owner — November 23, 2026):** Defer first-death / survivor scenario projections, survivor-benefit and pension-survivor calculations, modeled longevity scenarios, and care-cost shocks to a later release. Do not partially implement these cross-category calculations in the initial release or imply that income, taxes, healthcare coverage, account access or withdrawals adjust after death / incapacity events. A lightweight educational readiness / beneficiary checklist may be considered only if it does not imply legal conclusions. Revisit after initial-release user validation and when the team can define and test the cross-category contract across Categories 8, 6, 5, 2 and 7, with representative survivor / care cases and specialist legal / elder-care review.
 
-Items originally listed as deferred in the November 14, 2026 handoff, with current status:
-
-| Item | Current status |
-|---|---|
-| Business model | Choice deferred by **D16**; no model selected |
-| First-release scope and calculation depth by category | Journeys set by **D2**; per-category boundaries set by D6–D10 and D13; detailed capability matrix still open (Q1, Q2) |
-| Web, desktop, and mobile strategy | Resolved by **D14** |
-| Simulation approach, including whether Monte Carlo is required initially | Resolved by **D12** |
-| Account aggregation versus manual entry | Resolved by **D6** (manual entry first) |
-| Federal-only versus federal-plus-state tax modeling | Resolved by **D7** (federal only initially) |
-| Investment-assumption scope and portfolio-modeling boundary | Direction set by **D10** and **D15**; standardized capital-market assumptions still open (Q26) |
-| Household / couple representation, survivor cases, and multiple retirement dates | Household structure resolved by **D3**; survivor cases deferred by **D13** |
-| Legal boundary for personalized strategy discovery | Product direction set by **D15**; specialist legal review timing set by **D19** |
-| How timeline UX balances guided discovery, clarity, and analytical inspection | Open (Q6) |
+The items listed as deferred in the November 14, 2026 handoff are now closed by decisions or tracked in [open questions](open_questions.md). The earlier status table is in the git history of this file (before November 24, 2026).
