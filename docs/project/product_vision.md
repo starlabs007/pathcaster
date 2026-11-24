@@ -23,7 +23,7 @@ Product goals:
 - Explain retirement concepts in plain language and link to reputable primary or educational sources.
 - Support flexible planning and experimentation rather than producing a single static retirement number.
 
-Business model: the choice between open source / free and monetized models is deferred by **D16**; no model is selected. A core constraint is to avoid turning the product into a regulated investment-advisory service, particularly one involving SEC registration. **D15** sets the accepted advice boundary; specialist legal review is still required (its timing is set by D15 and D17). Product labels and disclaimers alone do not determine regulatory status.
+Business model: the choice between open source / free and monetized models is deferred by **D16**; no model is selected. A core constraint is to avoid turning the product into a regulated investment-advisory service, particularly one involving SEC registration. **D15** sets the accepted advice boundary; specialist legal review is still required before public launch, marketing, monetization or compensation / referral arrangements (**D19**). Product labels and disclaimers alone do not determine regulatory status.
 
 ### 1.1 P0 product experience — multi-timeline, branchable planning paths
 
@@ -42,7 +42,7 @@ This is more than a conventional single-plan calculator with a few side-by-side 
 
 ### Phase 1 — Domain research
 
-**Status (November 23, 2026):** working passes are complete for all eight strategy categories. Persona and competitor work is preliminary; D17 defers formal target-user interviews to a later phase, and whether Phase 1 is formally closed is an open owner question.
+**Status (November 23, 2026):** working passes are complete for all eight strategy categories. Persona and competitor work is preliminary; D17 defers formal target-user interviews to a later phase. **Closed by D18** (November 23, 2026), with competitor walkthroughs and the deferred interviews carried forward.
 
 - Build a practical taxonomy of retirement and FIRE strategies.
 - Explain when each strategy is relevant, its eligibility gates, potential benefits, trade-offs, and interactions with other strategies.

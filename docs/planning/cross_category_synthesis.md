@@ -22,7 +22,7 @@ The project is ready to move from category research into **PRD discovery and dec
 
 **Readiness judgment:** Domain research is sufficiently mature to begin Phase 2 PRD work. The first-release scope, calculation contracts, platform, simulation method, business model, and legal posture remain open. They must be treated as explicit PRD decisions or recorded deferrals, not silently inferred from category priorities.
 
-**Status update (November 23, 2026):** this assessment is the November 21 record. Items 1–5 and the open areas named in the readiness judgment have since been dispositioned as D1–D17. Item 6 is partly accepted and partly deferred by D17: competitor walkthroughs and product / usability evaluation proceed, and formal interviews are deferred to a later phase.
+**Status update (November 23, 2026):** this assessment is the November 21 record. Items 1–5 and the open areas named in the readiness judgment have since been dispositioned as D1–D17. Item 6 is partly accepted and partly deferred by D17: competitor walkthroughs and product / usability evaluation proceed, and formal interviews are deferred to a later phase. D18 then closed Phase 1 with these items carried forward.
 
 ### 1.1 Cross-category findings
 
@@ -235,13 +235,13 @@ The November 21 recommendations, with their status under the D-decisions:
 - Recheck competitor features and pricing when the business-model decision is made — **carried forward by D16 and D17**; the current competitor document is a dated snapshot.
 - Test the differentiation hypothesis against real user problems — **open**; depends on the deferred interviews.
 
-Whether Phase 1 is formally closed given the D17 deferrals is an open owner question.
+Phase 1 was closed by **D18** on November 23, 2026, with these validation items carried forward.
 
 ---
 
 ## 8. Product, regulatory, privacy, and rule-maintenance gates
 
-**Status:** D15 sets the advice and strategy-discovery boundary and D14 the privacy / data requirements. D17 defers specialist legal review to a later phase (revisit before expanding functionality, making claims, establishing compensation / referral arrangements or engaging in activities requiring legal clearance); D15 separately describes specialist review as a pre-launch gate. The list below is kept as the cross-category gate checklist.
+**Status:** D15 sets the advice and strategy-discovery boundary and D14 the privacy / data requirements. D17 defers specialist legal review to a later phase (revisit before expanding functionality, making claims, establishing compensation / referral arrangements or engaging in activities requiring legal clearance); D15 separately describes specialist review as a pre-launch gate; **D19** resolves the timing (required before public launch, marketing / public claims, monetization or compensation / referral arrangements). The list below is kept as the cross-category gate checklist.
 
 The PRD should carry forward the preliminary boundary in `research/regulatory_considerations.md` and category-specific safety constraints:
 
@@ -281,8 +281,8 @@ Each decision area from the November 21 register now maps to a recorded decision
 | 11 | Simulation and outcomes | D12 | — |
 | 12 | Data strategy | D6, D14 | Technical controls, retention periods, vendors |
 | 13 | Platform and UX | D14 | Progressive disclosure and timeline UX balance (Q6) |
-| 14 | Business model and advice posture | D16, D15 | Business model choice; legal review timing (D17) |
-| 15 | Validation plan | D17 | Deferred interviews and legal review |
+| 14 | Business model and advice posture | D16, D15 | Business model choice (legal review timing set by D19) |
+| 15 | Validation plan | D17, D19 | Deferred interviews; legal review before public launch (D19) |
 
 ### 9.2 Work that can remain deferred to TAD / TDD or later release planning
 

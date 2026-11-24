@@ -40,7 +40,7 @@ D1–D12 and D14–D17 are accepted project-owner decisions (November 23, 2026),
 | D12 | Simulation and outputs | Deterministic baseline plus explicit stress sequences; define spending and shortfall measures separately | **Accepted by project owner — November 23, 2026** |
 | D13 | Survivor / care | First-death / survivor scenarios, longevity modeling and care-cost shocks | **Deferred to a later release by project owner — November 23, 2026**; excluded from initial release |
 | D14 | Platform and privacy | Responsive web, desktop-optimized; manual entry, data minimization, export / deletion and security controls | **Accepted by project owner — November 23, 2026**; security / privacy implementation gates remain |
-| D15 | Advice and strategy discovery | User-directed education and scenario comparison; contextual eligibility / trade-off explanations; no security selection, personalized allocation, legal / insurance determinations or transactions | **Accepted by project owner — November 23, 2026**; specialist counsel review remains a pre-launch gate |
+| D15 | Advice and strategy discovery | User-directed education and scenario comparison; contextual eligibility / trade-off explanations; no security selection, personalized allocation, legal / insurance determinations or transactions | **Accepted by project owner — November 23, 2026**; specialist counsel review timing set by D19 |
 | D16 | Business model | Defer monetization decision until problem, trust and willingness-to-pay research is stronger; keep portability and trust independent of monetization | **Accepted by project owner — November 23, 2026**; no model selected |
 | D17 | Validation and release gates | Test journeys, competitor workflows, representative calculations and privacy / security controls; interview cohorts and obtain specialist legal review later | **Accepted with modifications by project owner — November 23, 2026**; user interviews and specialist legal reviews deferred |
 
@@ -106,7 +106,7 @@ Prefer snapshot inheritance and explicit local changes for the first release. De
 
 **Owner disposition — November 23, 2026: accepted as written.** Canonical decision text: D5 in [`decisions_and_hypotheses.md`](decisions_and_hypotheses.md). The text below is the original recommendation and rationale.
 
-Keep the primary interface year-stepped. Store month/day dates or ranges for events whose timing changes eligibility, premiums or benefits: employment separation, coverage end / start, COBRA and Medicare deadlines, Social Security and pension commencement, Roth conversion clocks, RMD deadlines, and first-death / incapacity events.
+Keep the primary interface year-stepped. Store month/day dates or ranges for events whose timing changes eligibility, premiums or benefits: employment separation, coverage end / start, COBRA and Medicare deadlines, Social Security and pension commencement, Roth conversion clocks, RMD deadlines, and first-death / incapacity events. *(Under D13, first-death / incapacity events are not modeled in the initial release; this part of the requirement applies when D13 is revisited, and the date model should not preclude them.)*
 
 Use annual projection rows by default. Permit month-level treatment within a transition year when needed to avoid materially misleading results, but do not require a full monthly timeline or monthly cash-flow engine at launch.
 
@@ -179,7 +179,7 @@ The PRD should define this observable contract:
 
 1. Resolve timeline state, inherited assumptions, dated events and rule versions.
 2. Apply work income, contributions and selected guaranteed-income streams.
-3. Resolve coverage and healthcare costs; apply separate user-selected custodial-care shocks.
+3. Resolve coverage and healthcare costs; apply separate user-selected custodial-care shocks. *(Under D13, the custodial-care-shock stage is inactive in the initial release; the stage stays in the contract so a later release can enable it without changing the stage order.)*
 4. Determine account availability and supported mandatory distributions.
 5. Calculate tax and program-specific income measures, respecting coverage-year / tax-year and Medicare lookback timing.
 6. Calculate candidate gross withdrawals and account-type sourcing.
@@ -223,7 +223,7 @@ Revisit D13 after the initial release has been validated with users and the team
 
 Users choose broad asset-class assumptions and compare hypothetical outcomes. Do not select securities, produce personalized investment allocations, give buy / sell recommendations, manage accounts, execute trades or custody assets. Do not automatically choose account sources or strategy actions as if the app knows the user's best decision. Do not prepare tax returns, provide tax / legal opinions, recommend insurance / annuity products, submit coverage applications, draft legal documents, change beneficiaries / titles or adjudicate Medicaid eligibility.
 
-Strategy discovery explains why a strategy may be relevant, its eligibility gates, missing facts, risks, trade-offs, timing and sources; the user chooses whether to apply it. Specialist securities / investment, tax, insurance and elder-law review of actual functionality, marketing, compensation and referrals is a pre-launch gate. Disclaimers alone do not settle regulatory status.
+Strategy discovery explains why a strategy may be relevant, its eligibility gates, missing facts, risks, trade-offs, timing and sources; the user chooses whether to apply it. Specialist securities / investment, tax, insurance and elder-law review of actual functionality, marketing, compensation and referrals is a pre-launch gate. Disclaimers alone do not settle regulatory status. *(Timing now set by D19: required before public launch, marketing / public claims, monetization or compensation / referral arrangements; not required for building, internal testing or a limited non-public beta without real customer data.)*
 
 ### 7.3 Strategy-discovery workflow
 
@@ -252,7 +252,7 @@ Do not collect account credentials, full account numbers, beneficiary tax identi
 **Deferred to a later phase**
 
 - Interview conventional pre-retirees and FIRE planners about concrete recent retirement decisions; include couples with different ages / work plans. Include late-starter or self-employed cases as later scope stress tests.
-- Complete specialist legal review of investment / tax / insurance / elder-law boundaries, functionality, marketing, compensation and referrals. Revisit before expanding functionality, making claims, establishing compensation / referral arrangements, or engaging in activities that require legal clearance.
+- Complete specialist legal review of investment / tax / insurance / elder-law boundaries, functionality, marketing, compensation and referrals. *(D19: required before public launch, marketing / public claims, monetization or compensation / referral arrangements.)* Revisit before expanding functionality, making claims, establishing compensation / referral arrangements, or engaging in activities that require legal clearance.
 
 **Accepted validation and release work**
 
