@@ -1,7 +1,7 @@
 # Strategy catalog index
 
 **Scope:** United States retirement and tax system unless changed by the project owner.
-**Status as of November 20, 2026:** Categories 1–8 have working passes; initial category taxonomy research is complete.
+**Status as of November 24, 2026:** Categories 1–8 have working passes; initial category taxonomy research is complete.
 
 This file is a navigation index, not a substitute for the detailed category documents. Categories are navigation homes, not exclusive silos; cross-tag and link strategies where they affect multiple planning areas.
 
