@@ -27,6 +27,22 @@ Cross-category ownership and handoffs are maintained in one place: the [ownershi
 
 Each strategy should be represented as a structured, versioned record with applicable eligibility conditions, effective date / tax year, required inputs, potential effects, risks and limitations, dependencies, calculation capability, and primary references. Use cross-tags rather than duplicate strategy records. Distinguish catalog coverage from first-release calculation depth.
 
+## Key ages
+
+A cross-category view of rules that change at an age. This table does not hold values: each value, its year and its source are in the parameter row it links to. An age alone is not enough; the rule trigger also depends on facts such as birth year, plan rules, account type and coverage.
+
+| Age | What changes | Parameter ID |
+|---|---|---|
+| 50 | Catch-up contributions may become available for IRAs and for employer plans that permit them | [C1-P02](categories/category_01_accumulation.md#parameters-united-states), [C1-P05](categories/category_01_accumulation.md#parameters-united-states) |
+| 55 | Separation-from-service exception (Rule of 55) for an eligible employer plan, if separation is in or after the year the person reaches 55. Generally not an IRA exception | [C4-P03](categories/category_04_early_retirement.md#parameters-united-states) |
+| 59½ | The 10% additional tax on early distributions generally stops. Income tax can still apply | [C4-P02](categories/category_04_early_retirement.md#parameters-united-states) |
+| 60–63 | Higher catch-up limit for eligible participants in many 401(k), 403(b) and governmental 457(b) plans. SIMPLE plans differ, and plan provisions matter | [C1-P03](categories/category_01_accumulation.md#parameters-united-states) |
+| 62 | Earliest Social Security retirement claim for many people. A claim before full retirement age permanently reduces the benefit. Not a general "retirement eligibility" age | [C6-P01](categories/category_06_social_security_guaranteed_income.md#parameters-united-states), [C6-P02](categories/category_06_social_security_guaranteed_income.md#parameters-united-states) |
+| 65 | Medicare eligibility for most people. Enrollment timing depends on current coverage. HSA contributions must stop when Medicare coverage applies (retroactive Part A can cause problems) | [C5-P01](categories/category_05_healthcare_planning.md#parameters-united-states) |
+| 70 | Social Security delayed retirement credits stop | [C6-P03](categories/category_06_social_security_guaranteed_income.md#parameters-united-states) |
+| 70½ | Qualified charitable distributions (QCDs) from an eligible IRA become possible | [C2-P13](categories/category_02_tax_optimization.md#parameters-united-states) |
+| By birth year | Required minimum distributions (RMDs) start at the applicable age for the birth year. Calculate from birth year and applicable law; do not hard-code one age | [C7-P01](categories/category_07_withdrawal_portfolio_strategies.md#parameters-united-states) |
+
 ## Trigger types
 
 Each category's "Trigger and timing classification" section uses its own detailed labels. Each label maps to one or more of these base types. A strategy may have more than one trigger type. The types support strategy discovery along the user's year-stepped planning paths; they do not prescribe the detailed timeline UI or implementation.

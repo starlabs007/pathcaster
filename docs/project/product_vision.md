@@ -1,6 +1,6 @@
 # Product vision and foundational requirements
 
-> Extracted from the November 14, 2026 handoff, which predates the product name PathCaster. Since then: the handoff's session header was removed, Section 3.3 was replaced by a pointer to the strategy index, source URLs for Section 3.2 were moved here from the former `research/initial_sources.md`, and dated status notes link superseded statements to decisions D1–D17 in [`decisions_and_hypotheses.md`](../planning/decisions_and_hypotheses.md). See `archive/source_handoff_through_category_4.md` for the complete original.
+> Extracted from the November 14, 2026 handoff, which predates the product name PathCaster. Since then: the handoff's session header was removed, Section 3.3 was replaced by a pointer to the strategy index, the Section 3.2 examples were moved to the Key ages table in `research/strategy_catalog_index.md`, and dated status notes link superseded statements to decisions D1–D17 in [`decisions_and_hypotheses.md`](../planning/decisions_and_hypotheses.md). See `archive/source_handoff_through_category_4.md` for the complete original.
 
 **Scope assumption:** United States retirement and tax system unless the project owner changes this.
 
@@ -91,29 +91,9 @@ Working product hypothesis: use one underlying household/financial model, with c
 
 ### 3.2 Useful age- and condition-based examples
 
-The app's strategy layer should distinguish the rule trigger from the user's age alone. Examples:
-
-- **Age 50:** catch-up contributions may become available for eligible IRAs and employer plans that permit them.
-- **Ages 60–63:** eligible participants in many 401(k)/403(b)/governmental 457(b) plans have a higher catch-up limit. It is $11,250 for 2026 and $11,750 for 2027; SIMPLE-plan limits differ, and plan provisions still matter.
-- **Age 55:** the separation-from-service exception may permit penalty-free withdrawals from an eligible employer plan when separation occurs in or after the year the person turns 55. It generally is not an IRA exception, and details matter.
-- **Age 59½:** the usual 10% additional tax on early distributions no longer applies to qualified retirement plans and IRAs, though income-tax treatment still matters.
-- **Age 62:** earliest Social Security retirement claiming age for many people; claiming early permanently reduces the monthly benefit relative to full retirement age. Age 62 is not a universal "retirement eligibility" switch.
-- **Age 65:** Medicare eligibility generally begins, but enrollment timing depends on current coverage and other factors. HSA contributions must stop once Medicare coverage applies; retroactive Part A coverage can create complications.
-- **Age 70:** Social Security delayed retirement credits stop increasing the retirement benefit after this age.
-- **Age 70½:** QCDs may be made from an eligible IRA directly to an eligible charity, subject to applicable rules.
-- **Age 73:** current general RMD start age for many traditional retirement accounts; future birth cohorts can be subject to age 75 under SECURE 2.0. The app must calculate by birth year and applicable law, not simply hard-code age 73.
+The app's strategy layer should distinguish the rule trigger from the user's age alone. The age-based rule examples (catch-up contributions, Rule of 55, age 59½, Social Security claiming ages, Medicare, QCDs and RMDs) are in the [Key ages table](../research/strategy_catalog_index.md#key-ages). Each row links to the parameter ID that holds the value, year and source.
 
 These are examples, not a complete eligibility specification. The app will need to account for birth date, tax year, filing status, plan rules, account type, employment/separation status, household income, state, and other facts.
-
-**Sources for these examples (checked November 14, 2026):** the 2026 / 2027 catch-up amounts come from IRS Notices 2025-67 and 2026-66, listed in [Category 1](../research/categories/category_01_accumulation.md#parameters-united-states).
-
-- IRS, significant ages for retirement plan participants: https://www.irs.gov/retirement-plans/retirement-topics-significant-ages-for-retirement-plan-participants
-- IRS, required minimum distribution FAQs: https://www.irs.gov/retirement-plans/retirement-plan-and-ira-required-minimum-distributions-faqs
-- IRS, substantially equal periodic payments (72(t)): https://www.irs.gov/retirement-plans/substantially-equal-periodic-payments
-- Social Security Administration, benefits before full retirement age: https://www.ssa.gov/benefits/retirement/planner/applying2.html
-- Social Security Administration, delayed retirement credits: https://www.ssa.gov/benefits/retirement/planner/delayret.html
-- Medicare.gov, enrollment timing: https://www.medicare.gov/basics/get-started-with-medicare/sign-up/when-can-i-sign-up-for-medicare
-- HealthCare.gov, health coverage for retirees: https://www.healthcare.gov/retirees/
 
 In addition, the app should allow the user to introduce other scenarios, such as sequence of returns risk at specific age(s) for example.
 
