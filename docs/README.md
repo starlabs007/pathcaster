@@ -8,8 +8,8 @@ This repository contains the working product definition, U.S. retirement-domain 
 2. [`project/product_vision.md`](project/product_vision.md) — product vision, P0 UX, project sequence, and initial product hypotheses.
 3. [`research/strategy_catalog_index.md`](research/strategy_catalog_index.md) — eight-category taxonomy and detailed category navigation.
 4. [`planning/cross_category_synthesis.md`](planning/cross_category_synthesis.md) — consolidated category ownership, data dependencies, candidate release scope, and PRD-readiness assessment.
-5. [`planning/prd_discovery_decision_pass.md`](planning/prd_discovery_decision_pass.md) — proposed product defaults, launch journeys, scope boundaries, and PRD approval gates (pending owner review).
-6. [`planning/decisions_and_hypotheses.md`](planning/decisions_and_hypotheses.md) — confirmed requirements versus hypotheses and deferred decisions.
+5. [`planning/prd_discovery_decision_pass.md`](planning/prd_discovery_decision_pass.md) — rationale for decisions D1–D17, launch journeys, scope boundaries, and validation gates (dispositioned November 23, 2026).
+6. [`planning/decisions_and_hypotheses.md`](planning/decisions_and_hypotheses.md) — canonical text of accepted and deferred decisions (D1–D17), plus remaining hypotheses.
 7. [`planning/open_questions.md`](planning/open_questions.md) — unresolved product and integration questions.
 8. [`planning/implementation_priorities.md`](planning/implementation_priorities.md) — consolidated candidate priorities (provisional).
 
@@ -37,9 +37,9 @@ session_handoff.md       Compact continuity document
 | Category 7 — Withdrawal and portfolio strategies | Working pass complete |
 | Category 8 — Risk, protection, and legacy | Working pass complete |
 | Cross-category synthesis | Working synthesis added November 21, 2026 |
-| Persona / market validation | Preliminary hypotheses; further validation needed |
+| Persona / market validation | Preliminary hypotheses; formal target-user interviews deferred to a later phase by D17 |
 | Competitor landscape | Initial scan complete; deeper workflow and pricing validation needed |
-| PRD discovery / decision pass | Working recommendations drafted November 21, 2026; owner acceptance and validation pending |
+| PRD discovery / decision pass | Drafted November 21, 2026; D1–D17 dispositioned November 23, 2026 (D13 deferred; D17 accepted with modifications); accepted validation work pending |
 | PRD | Not yet approved or implementation-ready |
 
 The eight category catalogs contain **76 strategy entries**. Catalog inclusion does not imply first-release calculation support.

@@ -2,6 +2,8 @@
 
 This log separates user-designated requirements from working hypotheses and recommendations. It is intentionally conservative: an exploratory recommendation is not treated as an accepted decision.
 
+This log is the canonical text of each decision. Other documents should reference decisions by ID (D1–D17) rather than restate them. The rationale behind D1–D17 is in the [PRD discovery and decision pass](prd_discovery_decision_pass.md). Transfer an item into confirmed decisions only after the project owner explicitly accepts it; record deferrals with rationale and a revisit condition.
+
 ## Confirmed product decisions — November 23, 2026
 
 - **D17 — Validation and release gates (accepted with modifications):** Proceed with competitor workflow walkthroughs; product / usability evaluation of baseline creation and recursive fork / compare tasks; representative calculation reference cases; formula / boundary validation against dated primary sources and documented fixtures; regression tests for effective-date and annual tax / benefit / premium changes; explicit handling of unsupported cases; approval of launch journeys, branch semantics and support matrix; approval of annual calculation orchestration and outcome definitions; and privacy / security, export / deletion and retention controls before real household data is used. Defer formal interviews with conventional pre-retirees and FIRE planners (including couples with different ages / work plans and later late-starter / self-employed stress cases) and specialist legal reviews of investment / tax / insurance / elder-law boundaries, functionality, marketing, compensation and referrals to a later phase. These deferrals are not current PRD-approval / initial-release gates under this decision; revisit legal review before expanding functionality, making claims, establishing compensation / referral arrangements or engaging in activities requiring legal clearance. D17 acceptance does not waive privacy / security gates or alter D15's prohibited-activity boundaries.
@@ -46,58 +48,49 @@ This log separates user-designated requirements from working hypotheses and reco
 
 ## Working hypotheses / recommendations (not final decisions)
 
-- One underlying household / financial model may serve conventional pre-retirees and FIRE users, with context-sensitive strategy discovery and potentially different onboarding or dashboard paths. Validate through user research.
-- A strategy-discovery layer that explains why a strategy may apply, its eligibility gates, trade-offs, sources, and reversible scenario effects may be a differentiator. This is unvalidated.
+Still open:
+
+- A strategy-discovery layer that explains why a strategy may apply, its eligibility gates, trade-offs, sources, and reversible scenario effects may be a differentiator. D15 sets the product direction for strategy discovery; its value as a differentiator remains unvalidated.
 - Use progressive disclosure: visual summary first, then assumptions, annual cash flows, tax detail, and calculation explanations.
-- Store rules and thresholds as versioned, effective-dated data rather than constants embedded in calculation code.
-- Keep scenarios separate from the base plan and compare deltas across timelines.
-- Distinguish deterministic projections, historical backtests, and Monte Carlo simulations; avoid an unexplained single success score.
 - Proposed category-level Priority 1/2/3 lists are working implementation discussions, not engineering commitments. See each category file.
-- **Category 7 working recommendation:** begin portfolio modeling with user-directed broad asset classes and transparent return, inflation, and fee assumptions; compare withdrawal policies and stress scenarios without selecting securities, recommending personalized allocations, or generating trades. This remains a hypothesis pending overall scope and specialist legal review.
-- **Category 8 working recommendation:** treat protection / legacy planning as an event-and-readiness layer: users select longevity, care, incapacity, first-death, and transfer scenarios; the app exposes cross-category effects and document / beneficiary checklists. Keep legal document drafting, insurance product recommendations, Medicaid eligibility determinations, and estate / gift tax calculations outside Category 8. This remains a hypothesis pending product scope, data-privacy design, and specialist legal / insurance review.
+
+Since adopted or deferred by a recorded decision (kept for traceability):
+
+- One underlying household / financial model for conventional pre-retirees and FIRE users, with context-sensitive discovery or onboarding — adopted as product direction by **D1**; user-research validation remains open.
+- Store rules and thresholds as versioned, effective-dated data rather than constants embedded in calculation code — adopted through **D7** and **D11** (effective-dated thresholds and rule versions).
+- Keep scenarios separate from the base plan and compare deltas across timelines — adopted by **D4**.
+- Distinguish deterministic projections, historical backtests, and Monte Carlo simulations; avoid an unexplained single success score — adopted by **D12**.
+- Category 7 working recommendation (user-directed broad asset classes; compare withdrawal policies and stress scenarios; no security selection, personalized allocation or trades) — adopted by **D10**, **D12** and **D15**.
+- Category 8 working recommendation (event-and-readiness layer for longevity, care, incapacity, first-death and transfer scenarios) — modeled survivor, longevity and care scenarios deferred by **D13**; prohibited legal / insurance / Medicaid activities set by **D15**. A lightweight educational readiness / beneficiary checklist remains possible under D13.
 
 ## Cross-category working recommendations — November 21, 2026
 
-The following recommendations are recorded for PRD discovery. They are **not approved release scope or final product decisions**:
+The following recommendations were recorded for PRD discovery. Each item notes its status against D1–D17; items not adopted by a decision are **not approved release scope or final product decisions**:
 
-- Treat the eight category boundaries as calculation ownership boundaries within one shared household projection model, not as independent planning engines.
-- Give every cross-category calculation value an explicit owner, person / account / timeline context, effective period, unit, gross / taxable / net meaning, provenance, rule version and confidence / verification status.
-- Preserve the P0 annual, recursively forkable timeline while supporting date-precise event and eligibility rules behind the annual display.
-- Coordinate Category 2 tax, Category 5 income-sensitive healthcare premiums / subsidies, and Category 7 gross withdrawals through one annual orchestration / bounded-solving process; do not let separate categories duplicate tax gross-ups.
-- Treat the current consolidated first-release vertical slice as a hypothesis to validate against user journeys, calculation quality, delivery constraints and specialist legal review.
-- Distinguish completed category domain passes from still-incomplete persona / market validation. Phase 2 PRD discovery may proceed, but the PRD should not be approved until key launch decisions and validation gates are resolved or explicitly deferred.
+- Treat the eight category boundaries as calculation ownership boundaries within one shared household projection model, not as independent planning engines. *(Adopted for the tax / healthcare / withdrawal loop by D11; the full ownership matrix in the synthesis remains a working recommendation.)*
+- Give every cross-category calculation value an explicit owner, person / account / timeline context, effective period, unit, gross / taxable / net meaning, provenance, rule version and confidence / verification status. *(Open — see Q49. D6 and D14 adopt provenance and value-source distinctions for inputs.)*
+- Preserve the P0 annual, recursively forkable timeline while supporting date-precise event and eligibility rules behind the annual display. *(Adopted by D4 and D5.)*
+- Coordinate Category 2 tax, Category 5 income-sensitive healthcare premiums / subsidies, and Category 7 gross withdrawals through one annual orchestration / bounded-solving process; do not let separate categories duplicate tax gross-ups. *(Adopted by D11.)*
+- Treat the current consolidated first-release vertical slice as a hypothesis to validate against user journeys, calculation quality, delivery constraints and specialist legal review. *(D2 accepts the journey structure; the capability slice itself remains a hypothesis. Specialist legal review is deferred by D17.)*
+- Distinguish completed category domain passes from still-incomplete persona / market validation. Phase 2 PRD discovery may proceed, but the PRD should not be approved until key launch decisions and validation gates are resolved or explicitly deferred. *(D1–D17 are now dispositioned. D17 defers formal interviews and specialist legal review, so they are not PRD-approval gates. Whether Phase 1 is formally closed remains an open owner question.)*
 
 See [cross-category synthesis and PRD-readiness review](cross_category_synthesis.md) for the detailed ownership matrix, calculation flow, candidate release scope and decision register.
-
 
 ## Deferred decisions
 
 - **D13 — Survivor and care scope (deferred by project owner — November 23, 2026):** Defer first-death / survivor scenario projections, survivor-benefit and pension-survivor calculations, modeled longevity scenarios, and care-cost shocks to a later release. Do not partially implement these cross-category calculations in the initial release or imply that income, taxes, healthcare coverage, account access or withdrawals adjust after death / incapacity events. A lightweight educational readiness / beneficiary checklist may be considered only if it does not imply legal conclusions. Revisit after initial-release user validation and when the team can define and test the cross-category contract across Categories 8, 6, 5, 2 and 7, with representative survivor / care cases and specialist legal / elder-care review.
 
+Items originally listed as deferred in the November 14, 2026 handoff, with current status:
 
-- Business model: open source / free, subscription, freemium, or another approach.
-- First-release scope and calculation depth by category.
-- Web, desktop, and mobile strategy.
-- Simulation approach, including whether Monte Carlo is required initially.
-- Account aggregation versus manual entry.
-- Federal-only versus federal-plus-state tax modeling.
-- Investment-assumption scope and portfolio-modeling boundary.
-- Household / couple representation, survivor cases, and multiple retirement dates.
-- Legal boundary for personalized strategy discovery.
-- How timeline UX balances guided discovery, clarity, and analytical inspection.
-
-
-## PRD discovery recommendation snapshot — November 21, 2026
-
-A focused recommendation pass is recorded in [PRD discovery and decision pass](prd_discovery_decision_pass.md). Its D1–D17 items have been reviewed in sequence; D1–D12 and D14–D16 are accepted, D13 is explicitly deferred, and D17 remains pending. Remaining recommendation for discussion:
-
-- Prioritize conventional pre-retirees and FIRE planners as research cohorts, with one shared household model.
-- Build around baseline readiness, retirement-path comparison, and portfolio-funded spending / stress-test journeys.
-- Support an individual or two-adult household; use recursive scenario snapshots with explicit local overrides and no silent propagation from parent edits.
-- Keep the visible projection annual while storing date-precise events where rules require them.
-- Start with manual entry, common-case federal tax estimates, user-entered SSA / pension values, bounded healthcare estimates, user-selected withdrawals and a limited original-owner RMD scope.
-- Coordinate taxes, income-sensitive healthcare premiums / credits and gross withdrawals through one shared annual projection process.
-- Use deterministic projections and explicit stress scenarios at launch; defer Monte Carlo / historical backtesting unless research establishes them as essential.
-- Keep investment, tax, insurance, legal, privacy and data-handling boundaries subject to specialist review before launch.
-
-No open question is closed by the recommendation pass. Transfer an item into confirmed requirements only after the project owner explicitly accepts it; record deferrals with rationale and a revisit condition.
+| Item | Current status |
+|---|---|
+| Business model | Choice deferred by **D16**; no model selected |
+| First-release scope and calculation depth by category | Journeys set by **D2**; per-category boundaries set by D6–D10 and D13; detailed capability matrix still open (Q1, Q2) |
+| Web, desktop, and mobile strategy | Resolved by **D14** |
+| Simulation approach, including whether Monte Carlo is required initially | Resolved by **D12** |
+| Account aggregation versus manual entry | Resolved by **D6** (manual entry first) |
+| Federal-only versus federal-plus-state tax modeling | Resolved by **D7** (federal only initially) |
+| Investment-assumption scope and portfolio-modeling boundary | Direction set by **D10** and **D15**; standardized capital-market assumptions still open (Q26) |
+| Household / couple representation, survivor cases, and multiple retirement dates | Household structure resolved by **D3**; survivor cases deferred by **D13** |
+| Legal boundary for personalized strategy discovery | Product direction set by **D15**; specialist legal review deferred by **D17** |
+| How timeline UX balances guided discovery, clarity, and analytical inspection | Open (Q6) |
