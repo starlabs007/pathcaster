@@ -46,16 +46,20 @@ The following table is the proposed single source of truth for calculation owner
 
 ### 3.1 Proposed annual projection flow
 
-**Status:** D11 is the accepted annual projection contract; its canonical stage order and non-convergence rules are in [`decisions_and_hypotheses.md`](decisions_and_hypotheses.md). The list below is kept because it maps each stage to its category owners. Under D13, the Category 8 care-cost shock (step 3) and survivor / household events (step 8) are deferred to a later release.
+**Status:** D11 is the accepted annual projection contract; its canonical text and non-convergence rules are in [`decisions_and_hypotheses.md`](decisions_and_hypotheses.md). This table uses the D11 stage numbers and order, and maps each stage to its category owners. Stage numbers here and in D11 mean the same thing.
 
-1. **Resolve scenario state and dates.** Load the household and person state for the selected timeline and year; apply inherited assumptions, branch overrides, scheduled events, and effective-dated rules.
-2. **Resolve work and other income.** Apply Category 3 employment / transition events and Category 6 selected guaranteed-income streams. Include any Category 1 contribution / accumulation effects while the person is working.
-3. **Resolve coverage and care costs.** Apply Category 5 coverage status, premiums, cost sharing, HSA-funded qualified costs, and Medicare transition; apply Category 8's user-selected care-cost shock separately from ordinary medical costs.
-4. **Resolve account availability and mandatory distributions.** Apply Category 4 access constraints and Category 7 RMD requirements for supported account types. Keep gross distribution requirements distinct from planned spending withdrawals.
-5. **Calculate taxes and income-sensitive program effects.** Category 2 calculates relevant taxable income, AGI and program-specific income measures; Category 5 applies Marketplace / IRMAA rules and returns premium / subsidy results; Category 2 handles tax-side reconciliation and tax liability.
-6. **Solve the portfolio-funded spending need.** Category 7 applies the selected withdrawal policy, account sourcing, and any required gross-up for taxes to meet the defined spending need, subject to Category 4 availability and Category 2 tax results.
-7. **Update balances and outcome measures.** Post contributions, market returns / fees, HSA / healthcare spending, withdrawals, mandatory distributions and other cash flows. Calculate ending balances, spending shortfalls and other outcome measures.
-8. **Apply household events and prepare the next year.** Update survivor / ownership / household assumptions for the next period using Category 8 event definitions and Category 6 survivor payment streams. Ensure a death or incapacity event is not treated as the same event.
+| D11 stage | What happens | Category owners |
+|---|---|---|
+| 1 | Resolve scenario state and dates: household and person state for the selected timeline and year, inherited assumptions, branch overrides, scheduled and dated events, effective-dated rule versions. | Shared projection layer; event definitions from each category |
+| 2 | Apply work income, contributions and selected guaranteed-income streams. | 3 (employment / transition), 1 (contributions while working), 6 (guaranteed income) |
+| 3 | Resolve coverage and healthcare costs: coverage status, premiums, cost sharing, HSA-funded qualified costs, Medicare transition; user-selected custodial-care shock kept separate from ordinary medical costs. | 5; 8 (care shock, inactive under D13) |
+| 4 | Determine account availability and supported mandatory distributions. Keep gross required distributions distinct from planned spending withdrawals. | 4 (access), 7 (RMDs) |
+| 5 | Calculate tax and program-specific income measures, with coverage-year / tax-year and Medicare lookback timing. | 2 (taxable income, AGI, tax liability, reconciliation), 5 (Marketplace / IRMAA results) |
+| 6 | Calculate candidate gross withdrawals and account-type sourcing for the defined spending need under the selected withdrawal policy. | 7, subject to 4 (availability) |
+| 7 | Recalculate tax and income-sensitive healthcare effects when withdrawals change relevant income; repeat until the stability tolerance or the iteration limit is reached. | 2, 5, 7 through the shared layer (no category runs its own gross-up loop) |
+| 8 | Post balances and outcomes: contributions, market returns / fees, HSA / healthcare spending, withdrawals, mandatory distributions; ending balances, spending shortfalls and other outcome measures; calculation status. | 7 (balances, outcomes); shared layer (status) |
+
+**Household events:** survivor, ownership and other household changes (Category 8 event definitions, Category 6 survivor payment streams) are not a separate D11 stage. They enter the next year as dated events in stage 1. A death event and an incapacity event must stay separate events. Under D13, these events and the stage 3 care shock are deferred to a later release.
 
 This is a logical ownership and dependency sequence, not a finalized technical architecture. Solver choice and numerical parameters are deferred to TAD / TDD by D11.
 
