@@ -34,6 +34,7 @@ Each meaning is one line and describes the concept only. Values (limits, thresho
 | Roth conversion | Moving pre-tax retirement money into a Roth account; the converted amount is taxable income in the year of the conversion. | [Cat 2](categories/category_02_tax_optimization.md), [Cat 4](categories/category_04_early_retirement.md) | [IRS Publication 590-A](https://www.irs.gov/publications/p590a) |
 | Rule of 55 | Exception to the 10% additional tax for distributions from an employer plan after separation in or after the year the employee reaches 55. | [Cat 4](categories/category_04_early_retirement.md) | [IRS Topic 558](https://www.irs.gov/taxtopics/tc558) |
 | SEPP / 72(t) | Substantially equal periodic payments: a series of withdrawals, under Internal Revenue Code section 72(t), that avoids the 10% additional tax before age 59½ if the rules are followed. | [Cat 4](categories/category_04_early_retirement.md) | [IRS SEPP FAQs](https://www.irs.gov/retirement-plans/substantially-equal-periodic-payments) |
+| SORR (sequence-of-returns risk) | The risk that poor investment returns early in retirement, while withdrawals are taken, reduce how long a portfolio lasts more than the same returns later would. | [Cat 7](categories/category_07_withdrawal_portfolio_strategies.md) | [Pfau, The Four Approaches to Managing Retirement Income Risk](https://papers.ssrn.com/sol3/papers.cfm?abstract_id=3501673) |
 
 ## Project terms
 
