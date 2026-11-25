@@ -128,16 +128,27 @@ Do not make the PRD assume all entities need a single exhaustive schema for laun
 
 ### 4.1 Temporal precision: annual timeline, date-precise rules
 
-The user-visible timeline should remain year-stepped, as required by P0. The underlying model nevertheless needs month/day dates or date ranges for rules where the exact date changes eligibility or cost. Examples include:
+The user-visible timeline should remain year-stepped, as required by P0. The underlying model nevertheless needs month/day dates or date ranges for rules where the exact date changes eligibility or cost.
 
-- Employer separation and Rule-of-55 eligibility year.
-- Pension vesting, bonus, equity and plan-election dates.
-- COBRA election / payment windows and active-employment coverage end.
-- Medicare initial and special enrollment periods; retroactive Part A and HSA contribution eligibility.
-- Social Security benefit commencement month and earnings-test period.
-- Roth conversion five-tax-year access clocks and qualified-distribution clocks.
-- RMD deadlines / account-specific required distribution periods.
-- First-death, incapacity, inheritance and policy effective dates.
+This table is the working event catalog for open question Q45. "D5" means the event type is named in decision D5. "Proposed" means it is a working recommendation, not a decision. The catalog still needs validation by domain before the PRD approves it.
+
+| Event | Why the date matters | Owner category | Source |
+|---|---|---|---|
+| Employment separation date | Ends wages and employer coverage; starts coverage-transition windows | 3 | D5 |
+| Rule-of-55 separation year | Access depends on the calendar year of separation (C4-P03) | 4 | Proposed |
+| Health coverage start / end (employer, COBRA, Marketplace) | Sets coverage gaps, premium months and subsidy months | 5 | D5 |
+| COBRA election and payment windows | The right to COBRA depends on these deadlines | 5 | D5 |
+| Medicare initial and special enrollment periods | Enrollment timing affects coverage start and possible late-enrollment penalties | 5 | D5 |
+| Retroactive Part A and HSA contribution eligibility | HSA contributions must stop when Medicare coverage applies | 5 | Proposed |
+| Social Security benefit start month | The start month sets the reduction or the delayed retirement credits | 6 | D5 |
+| Social Security earnings-test period | Withholding depends on earnings in the months before FRA | 6 | Proposed |
+| Pension commencement date | Sets the benefit amount and payment form | 6 | D5 |
+| Pension vesting and plan-election dates | Separation before a vesting date can lose benefits; election windows are time-limited | 3, 6 | Proposed |
+| Bonus and equity vesting dates | Often paid only to employees who are active on the date | 3 | Proposed |
+| Roth conversion and qualified-distribution clocks | Each conversion has its own five-tax-year period (C4-P06, C4-P07) | 4 | D5 |
+| RMD deadlines and account-specific distribution periods | The deadline year and account type decide the required amount and timing (C7-P01) | 7 | D5 |
+| First death and incapacity | Change filing status, income, coverage and legal authority | 8 | D5 |
+| Inheritance and policy effective dates | Inherited-account rules and insurance coverage start on these dates | 8 (7 for inherited accounts) | Proposed |
 
 The PRD should specify a date-precise calculation layer with annual projections / display, rather than either reducing all rules to age-only flags or expanding the main UX into a monthly timeline.
 
