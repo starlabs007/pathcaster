@@ -13,6 +13,7 @@
 - `docs/planning/open_questions.md` holds questions 1–52. It groups them into open / partly open and closed; status tags name the closing decisions.
 - Domain category research is sufficiently complete for Phase 2 PRD discovery. Persona / market validation and deeper competitor workflow research remain incomplete. D18 closes Phase 1 and carries these items forward: competitor walkthroughs continue under D17, and formal interviews stay deferred.
 - The launch journeys are accepted (D2). The candidate first-release capability scope (synthesis §5.2, moved there from the archived PRD pass §5) is still a working baseline, not an approved decision.
+- The November 24, 2026 docs cleanup review is complete (November 25, 2026). New reference tables: key ages, trigger types and the category file template in `docs/research/strategy_catalog_index.md`; the working event catalog in `docs/planning/cross_category_synthesis.md` §4.1; and `docs/research/glossary.md`.
 
 ## Context to preserve
 
@@ -24,12 +25,11 @@
 
 ## Recommended files for the next session
 
-Follow the reading order in `docs/README.md` ("Start here"). For the D17 validation work, the most relevant are the decision log, open questions and the cross-category synthesis. Use `docs/archive/` only when source-preservation or historical context is needed.
+Follow the reading order in `docs/README.md` ("Start here"). For the D17 validation work, the most relevant are the decision log, open questions and the cross-category synthesis. Use `docs/research/glossary.md` for finance terms. Use `docs/archive/` only when source-preservation or historical context is needed.
 
 ## Next step
 
-1. Finish the open findings from the November 24, 2026 docs cleanup review: #21, #16, #14, #27 and #29. #16 (event catalog) and #14 (calculation stage numbers) are PRD inputs.
-2. Do the D17 work that comes before the PRD: competitor workflow walkthroughs and representative calculation reference cases.
-3. Draft the PRD, including the approvals that D17 lists (launch journeys, branch semantics, support matrix, annual orchestration, outcome definitions). The other D17 items (usability evaluation, regression tests and fixtures, privacy / security controls) stay as later gates.
+1. Do the D17 work that comes before the PRD: competitor workflow walkthroughs and representative calculation reference cases.
+2. Draft the PRD, including the approvals that D17 lists (launch journeys, branch semantics, support matrix, annual orchestration, outcome definitions). The other D17 items (usability evaluation, regression tests and fixtures, privacy / security controls) stay as later gates.
 
 Specialist legal review timing: D19. Record only explicitly accepted decisions in `docs/planning/decisions_and_hypotheses.md`; keep unresolved questions in `docs/planning/open_questions.md`. Do not begin detailed implementation planning or treat provisional category priorities as committed scope.
