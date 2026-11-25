@@ -1,7 +1,7 @@
 # Session handoff
 
 **Project:** PathCaster
-**Last updated:** November 23, 2026
+**Last updated:** November 25, 2026
 **Current phase:** Phase 2 — PRD discovery and product decisions (not yet PRD approval); Phase 1 closed by D18
 **Working scope:** United States retirement and tax system
 
@@ -16,12 +16,10 @@
 
 ## Context to preserve
 
-- The P0 experience is a year-stepped, recursively forkable multi-timeline planning model. Users can apply strategies at a year along a path, fork scenarios, and compare outcomes. Keep the base plan distinct from scenario descendants and make scenario changes reversible.
-- The three pillars remain visuals-first, approachable without sacrificing analytical depth, and a fast what-if loop. Proposed category priorities are working recommendations, not approved release scope.
-- Category ownership and cross-category handoffs live in `docs/planning/cross_category_synthesis.md` §2 and §4; check them before assigning a calculation to a category. One shared annual projection layer coordinates tax, income-sensitive healthcare effects and gross withdrawals (D11); no category may run its own gross-up loop.
-- Annual display does not mean annual-only date precision. Use month/day dates behind the timeline where eligibility, coverage, plan or tax rules require them.
-- Medicaid LTSS and estate recovery are state-administered and fact-sensitive. The app must not suggest asset transfers, trust arrangements, or other actions to qualify for public benefits without individualized elder-law advice.
-- Beneficiary designations and asset ownership may control transfers independently of a will. Category 8 can provide a user-maintained inventory / review checklist, but must not make or change designations or infer legal outcomes.
+- P0 experience and the three pillars: `docs/project/product_vision.md` §1 and §1.1. Category priorities are working recommendations, not approved release scope.
+- Category ownership and handoffs: `docs/planning/cross_category_synthesis.md` §2 and §4. Check them before you assign a calculation to a category.
+- Annual calculation coordination: D11. Date precision behind the annual timeline: D5.
+- Advice boundary, including Medicaid, legal and beneficiary limits: D15 and the Category 8 "Modeling boundaries and safety controls" section.
 - Preserve the distinction between verified facts, product recommendations, open hypotheses, and deferred decisions. Keep dated source URLs in category documents. Tax, benefit, insurance, Medicaid, and state-law assumptions require re-verification before user-facing calculations.
 
 ## Recommended files for the next session
@@ -30,6 +28,8 @@ Follow the reading order in `docs/README.md` ("Start here"). For the D17 validat
 
 ## Next step
 
-Next, carry out the validation and release work accepted in D17: competitor workflow walkthroughs; product / usability evaluation of baseline creation and recursive fork / compare; representative calculation reference cases; formula / boundary validation against dated primary sources and documented fixtures; regression tests; explicit unsupported-case handling; approval of launch journeys, branch semantics and support matrix; approval of annual calculation orchestration and outcome definitions; and privacy / security, export / deletion and retention controls before real household data is used. Formal interviews are deferred (D17). Specialist legal review is not needed for building, internal testing or a limited non-public beta without real customer data, but is required before public launch, marketing / public claims, monetization or compensation / referral arrangements (D19). D15's prohibited-activity boundary remains in force.
+1. Finish the open findings from the November 24, 2026 docs cleanup review: #21, #16, #14, #27 and #29. #16 (event catalog) and #14 (calculation stage numbers) are PRD inputs.
+2. Do the D17 work that comes before the PRD: competitor workflow walkthroughs and representative calculation reference cases.
+3. Draft the PRD, including the approvals that D17 lists (launch journeys, branch semantics, support matrix, annual orchestration, outcome definitions). The other D17 items (usability evaluation, regression tests and fixtures, privacy / security controls) stay as later gates.
 
-Record only explicitly accepted decisions in `docs/planning/decisions_and_hypotheses.md`; keep unresolved scope and evidence questions in `docs/planning/open_questions.md`. Under D17, competitor walkthroughs, representative calculation validation, usability evaluation and privacy / security controls are required, while formal interviews are deferred and specialist legal review follows D19; neither is a PRD-approval gate. Do not begin detailed implementation planning or treat provisional category priorities as committed scope.
+Specialist legal review timing: D19. Record only explicitly accepted decisions in `docs/planning/decisions_and_hypotheses.md`; keep unresolved questions in `docs/planning/open_questions.md`. Do not begin detailed implementation planning or treat provisional category priorities as committed scope.
