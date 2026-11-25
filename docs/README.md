@@ -11,12 +11,13 @@ This repository contains the working product definition, U.S. retirement-domain 
 5. [`planning/decisions_and_hypotheses.md`](planning/decisions_and_hypotheses.md) — canonical text of all accepted and deferred decisions, plus remaining hypotheses.
 6. [`planning/open_questions.md`](planning/open_questions.md) — unresolved product and integration questions.
 7. [`research/personas_and_market_observations.md`](research/personas_and_market_observations.md), [`research/competitor_landscape.md`](research/competitor_landscape.md) and [`research/regulatory_considerations.md`](research/regulatory_considerations.md) — validation and boundary context.
+8. [`research/glossary.md`](research/glossary.md) — short definitions of the finance and project terms, with owner categories and sources.
 
 ## Repository map
 
 ```text
-project/                 Product vision and persona context
-research/                Domain research and category index
+project/                 Product vision
+research/                Domain research, market research, category index and glossary
   categories/            One detailed file per strategy category
 planning/                Integration reference, decisions, open questions
 archive/                 History: original handoff, PRD discovery pass, PRD-readiness review, implementation priorities
