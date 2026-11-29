@@ -270,11 +270,13 @@ Values as checked November 20, 2026. They are snapshots: reverify each value aga
 | C7-P04 | Research benchmark: flexible-method starting withdrawal rates | Up to about 5.7% in Morningstar's tested configurations (2025 study used in its 2026 update) | 2026 | [Morningstar boosting starting withdrawal rates](https://www.morningstar.com/retirement/best-strategies-boosting-starting-withdrawal-rates-retirement); [Morningstar state of retirement income 2026](https://www.morningstar.com/business/insights/research/the-state-of-retirement-income) | Annual |
 | C7-P05 | Research illustration: dynamic-spending caps | Annual increases capped at 5% and decreases capped at 2.5% (Vanguard hypothetical policy) | 2026 | [Vanguard principles for retirement income 2026](https://corporate.vanguard.com/content/dam/corp/research/pdf/vanguard_principles_retirement_income.pdf) | Annual |
 | C7-P06 | Research illustration: cash spending fund | About 12 months of planned portfolio withdrawals (Vanguard example) | 2026 | [Vanguard principles for retirement income 2026](https://corporate.vanguard.com/content/dam/corp/research/pdf/vanguard_principles_retirement_income.pdf) | Annual |
+| C7-P07 | Uniform Lifetime Table distribution periods (extract) | Age 72: 27.4; 73: 26.5; 74: 25.5; 75: 24.6; 76: 23.7; 77: 22.9; 78: 22.0; 79: 21.1; 80: 20.2 (full table in source) | Current regulation (eCFR as of August 13, 2026) | [26 CFR 1.401(a)(9)-9(c)](https://www.ecfr.gov/current/title-26/chapter-I/subchapter-A/part-1/subject-group-ECFR6f8c3724b50e44d/section-1.401(a)(9)-9) | Stable |
 
 ### Concept notes for these parameters
 
 - *Annual* for C7-P03 to C7-P06 means the research is republished each year, not that the law changes.
 - C7-P03 to C7-P06 are research benchmarks and illustrations. They are not IRS rules, guarantees, recommended defaults or FIRE defaults. Show each study's assumptions and its definition of success.
+- C7-P07 is an extract for the reference cases, checked November 29, 2026. Treasury can update the life-expectancy tables by regulation, so store the table version with each calculation. The applicability paragraph of the regulation (from which year this table applies) was not read for this extract.
 - Do not compare a flexible starting rate (C7-P04) with a fixed-real rate (C7-P03) as though both give the same year-by-year spending stability.
 - "The 4% rule" stays in the prose as the name of a historical rule of thumb.
 - The applicable age (C7-P01) depends on birth date and the rule version in effect. Required beginning dates also depend on account / plan type, retirement status and exceptions.

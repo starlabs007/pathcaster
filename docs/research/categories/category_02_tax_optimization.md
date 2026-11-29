@@ -172,7 +172,7 @@ Values as checked November 14, 2026. They are snapshots: reverify each value aga
 | C2-P09 | QCD annual aggregate exclusion limit — 2027 | $114,000 | 2027 | [IRS Notice 2026-66](https://www.irs.gov/pub/irs-drop/n-26-66.pdf) | Annual |
 | C2-P10 | NIIT rate | 3.8% | 2026 | [IRS NIIT](https://www.irs.gov/individuals/net-investment-income-tax) | Stable |
 | C2-P11 | NIIT MAGI thresholds | $200,000 single / HOH; $250,000 MFJ / qualifying surviving spouse; $125,000 MFS (not indexed) | 2026 | [IRS NIIT](https://www.irs.gov/individuals/net-investment-income-tax) | Stable |
-| C2-P12 | Annual capital-gain / ordinary-income bands | Not yet recorded | — | — | Annual |
+| C2-P12 | Long-term capital gain / qualified dividend rate bands (taxable-income maximums) | MFJ: 0% to $98,900; 15% to $613,700; 20% above. Single: 0% to $49,450; 15% to $545,500; 20% above | 2026 | [IRS Rev. Proc. 2025-32](https://www.irs.gov/pub/irs-drop/rp-25-32.pdf) §4.03 | Annual |
 | C2-P13 | QCD minimum age on the distribution date | 70½ | 2026 | [IRS Pub 590-B](https://www.irs.gov/publications/p590b) | Stable |
 | C2-P14 | Long-term holding period | More than 1 year | 2026 | [IRS Pub 550](https://www.irs.gov/publications/p550) | Stable |
 | C2-P15 | Net capital-loss deduction against ordinary income | $3,000 per year ($1,500 MFS) | 2026 | [IRS Pub 550](https://www.irs.gov/publications/p550) | Stable |
@@ -185,6 +185,9 @@ Values as checked November 14, 2026. They are snapshots: reverify each value aga
 | C2-P22 | Estimated-tax safe harbors | Smaller of 90% of current-year tax or 100% of prior-year tax; 110% of prior-year tax for higher-income taxpayers | 2026 | [IRS Pub 505](https://www.irs.gov/publications/p505) | Stable |
 | C2-P23 | IRA basis pool valuation date (pro rata rule) | December 31 of the distribution / conversion year, plus outstanding rollovers | 2025 instructions | [IRS i8606](https://www.irs.gov/instructions/i8606) (line 6) | Stable |
 | C2-P24 | Conversion of after-tax IRA money (backdoor Roth) | Allowed under current law; a 2021 House proposal to stop it (H.R. 5376 §138311) was not enacted | 2026 | [CRS IF11963](https://www.congress.gov/crs_external_products/IF/PDF/IF11963/IF11963.2.pdf) | Pending |
+| C2-P25 | Ordinary income tax brackets (taxable income) | MFJ: 10% to $24,800; 12% to $100,800; 22% to $211,400; 24% to $403,550; 32% to $512,450; 35% to $768,700; 37% above. Single: 10% to $12,400; 12% to $50,400; 22% to $105,700; 24% to $201,775; 32% to $256,225; 35% to $640,600; 37% above | 2026 | [IRS Rev. Proc. 2025-32](https://www.irs.gov/pub/irs-drop/rp-25-32.pdf) §4.01 | Annual |
+| C2-P26 | Additional standard deduction for age 65+ or blindness (per condition, per person) | $1,650 (married); $2,050 (unmarried and not a surviving spouse) | 2026 | [IRS Rev. Proc. 2025-32](https://www.irs.gov/pub/irs-drop/rp-25-32.pdf) §4.14(3) | Annual |
+| C2-P27 | Social Security taxation base and adjusted base amounts (provisional-income test) | Base: $25,000 (single), $32,000 (MFJ), $0 (MFS living together). Adjusted base: $34,000, $44,000, $0 (not indexed) | Statutory | [26 U.S.C. §86(c)](https://www.law.cornell.edu/uscode/text/26/86); [IRS Pub 915](https://www.irs.gov/publications/p915) | Stable |
 
 ### Concept notes for these parameters
 
@@ -192,6 +195,8 @@ Values as checked November 14, 2026. They are snapshots: reverify each value aga
 - The charitable floor (C2-P07) applies together with the other charitable-contribution limitations.
 - IRMAA (C2-P20): SSA allows exceptions and a process for certain life-changing events. Category 5 owns the healthcare-premium estimate and the IRMAA thresholds and schedule (C5-P09, C5-P10); Category 2 supplies modeled income / MAGI. C2-P19 is a stub: the ID is permanent.
 - NIIT (C2-P10, C2-P11): the tax applies to the lesser of net investment income or the amount by which MAGI exceeds the threshold.
+- Tax brackets and bands (C2-P12, C2-P25): long-term gains and qualified dividends stack on top of ordinary taxable income; the bands apply to total taxable income. Worked examples are in [calculation reference cases](../../planning/calculation_reference_cases.md).
+- Social Security (C2-P17, C2-P27): the base amounts are set in the statute and are not indexed for inflation, so more benefits become taxable over time.
 - The pro rata rule (C2-P23, C2-P24) is explained in [IRA basis and the pro rata rule](#ira-basis-and-the-pro-rata-rule). C2-P24 records a legal status, not a number; recheck it each tax year.
 - Capital-gain rate bands, ordinary-income brackets, deduction limits, QCD limits and other thresholds must be stored as effective-dated tax-year data. Do not hard-code current values in calculation logic.
 
