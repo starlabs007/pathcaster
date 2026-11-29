@@ -10,7 +10,7 @@ This repository contains the working product definition, U.S. retirement-domain 
 4. [`planning/cross_category_synthesis.md`](planning/cross_category_synthesis.md) — cross-category integration reference: category ownership, data dependencies, candidate release scope and release sequence.
 5. [`planning/decisions_and_hypotheses.md`](planning/decisions_and_hypotheses.md) — canonical text of all accepted and deferred decisions, plus remaining hypotheses.
 6. [`planning/open_questions.md`](planning/open_questions.md) — unresolved product and integration questions.
-   Also in `planning/`: [`calculation_reference_cases.md`](planning/calculation_reference_cases.md) — hand-checked D17 calculation reference cases (tax year 2026).
+   Also in `planning/`: [`calculation_reference_cases.md`](planning/calculation_reference_cases.md) — hand-checked D17 calculation reference cases (2026 values): rule cases and household-year cases.
 7. [`research/personas_and_market_observations.md`](research/personas_and_market_observations.md), [`research/competitor_landscape.md`](research/competitor_landscape.md) and [`research/regulatory_considerations.md`](research/regulatory_considerations.md) — validation and boundary context.
 8. [`research/glossary.md`](research/glossary.md) — short definitions of the finance and project terms, with owner categories and sources.
 

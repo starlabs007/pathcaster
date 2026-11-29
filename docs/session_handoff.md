@@ -29,7 +29,7 @@ Follow the reading order in `docs/README.md` ("Start here"). For the D17 validat
 
 ## Next step
 
-1. Do the D17 work that comes before the PRD: competitor workflow walkthroughs (**done** November 29, 2026: `research/competitor_walkthroughs.md`) and representative calculation reference cases (in progress: part 1, single-rule cases R01–R07 including the Category 2 pro rata examples, is in `planning/calculation_reference_cases.md`; part 2, household-year cases from the walkthrough test household H1, is next; close the assumption items A1–A7 in that file before the PRD treats the cases as final).
+1. Do the D17 work that comes before the PRD: competitor workflow walkthroughs (**done** November 29, 2026: `research/competitor_walkthroughs.md`) and representative calculation reference cases (**done** November 29, 2026: `planning/calculation_reference_cases.md`, rule cases R01–R07 and household-year cases HY1–HY7 from H1; close the assumption items A1–A12 in that file before the PRD treats the cases as final).
 2. Draft the PRD, including the approvals that D17 lists (launch journeys, branch semantics, support matrix, annual orchestration, outcome definitions). The other D17 items (usability evaluation, regression tests and fixtures, privacy / security controls) stay as later gates.
 
 Specialist legal review timing: D19. Record only explicitly accepted decisions in `docs/planning/decisions_and_hypotheses.md`; keep unresolved questions in `docs/planning/open_questions.md`. Do not begin detailed implementation planning or treat provisional category priorities as committed scope.

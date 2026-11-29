@@ -1,15 +1,15 @@
 # Calculation reference cases
 
-Status: **Part 1 of 2: single-rule cases.** Part 2 (household-year cases, built from these cases and the H1 test household) follows in a separate change.
+Status: **Parts 1 and 2 complete.** Part 1: single-rule cases R01–R07. Part 2: household-year cases HY1–HY7, built from the Part 1 rules and the H1 test household.
 Last updated: November 29, 2026.
 
 ## Purpose
 
-D17 needs hand-checked reference cases before the PRD. Each case here tests **one rule** with fixed inputs and an expected result. Engineering can use the cases as unit-test fixtures. Reviewers can check each case by hand from the cited parameters.
+D17 needs hand-checked reference cases before the PRD. Each Part 1 case tests **one rule** with fixed inputs and an expected result. Each Part 2 case combines the rules in one household year. Engineering can use the cases as unit-test fixtures. Reviewers can check each case by hand from the cited parameters.
 
 Rules for this document:
 
-- Tax year **2026** for all cases. The 2027 values are for the later regression gate (D17), not for these cases.
+- Tax year **2026** for all Part 1 cases. Part 2 uses the 2026 values for later years (see Part 2 rules). The 2027 values are for the later regression gate (D17), not for these cases.
 - Each case names the parameter IDs it uses. Values live in the category parameter tables; this document repeats only the numbers that are inputs or results.
 - A case shows what the rule calculates. No case says that one choice is better than another (D15).
 - Amounts are US dollars. Results are not rounded unless the case states a rounding rule.
@@ -183,6 +183,170 @@ RMD = prior December 31 balance ÷ Uniform Lifetime Table period for the owner's
   - C7-P01 is *Pending* for the 1959 birth year. Add a 1959 case when the final regulations are out.
   - See A5 for the first-year deadline.
 
+## Part 2: household-year cases
+
+Each case is **one calendar year** for the H1 test household from the [competitor walkthroughs](../research/competitor_walkthroughs.md) (or a stated variant). The cases combine the Part 1 rules in one year, as the D11 shared annual layer must do.
+
+### Rules for Part 2
+
+- **Law and values (choice 1A, approved November 29, 2026):** every year uses the 2026 values from the category tables without change. Only end dates already in law apply. So the enhanced senior deduction (C2-P04) is not available after 2028, and the 2026 poverty guidelines (C5-P21) and premiums (C5-P07, C5-P10) are used for later years. The results are test fixtures, not forecasts.
+- **Spending and benefits:** H1 spending ($85,000) and Social Security amounts are used as nominal amounts in each case year, with no inflation and no cost-of-living increase.
+- **Balances:** start-of-year balances are given as inputs when a case needs them. No case depends on investment growth.
+- **Withdrawals (choice 2C, approved November 29, 2026):** gross withdrawals are fixed inputs. One pass calculates tax, premiums and the cash result. Case HY2-S also solves for the withdrawal that pays spending, tax and premiums.
+- **No investment income** (interest, dividends) unless a case states it. Federal income tax only: payroll tax is a given input where wages exist, and no state tax.
+- **Health premiums:** the Marketplace plan chosen costs the same as the benchmark plan, and the advance credit equals the final credit. Medicare cases include Part B and the IRMAA amounts, not Part D plan premiums.
+
+**Cash result** = cash in (wages after payroll deductions, Social Security, all withdrawals) − cash out (spending, federal income tax, health premiums after the credit). A positive result is a surplus; a negative result is a shortfall that the D11 loop must fill. A Roth conversion is not cash in.
+
+### Step order (assumption for these cases)
+
+D11 defers ordering and tolerance to the TAD. These cases use this order:
+
+1. Fixed inputs: wages, Social Security, coverage status, withdrawals and conversions.
+2. Gross income items: wages, ordinary withdrawals and conversions, realized gains (proceeds × (1 − basis ratio)).
+3. Taxable Social Security (R03 rule), with other income = all other income in step 2.
+4. Deductions and federal income tax (R01, R02 rules).
+5. MAGI and the Marketplace credit for the coverage year (R05 rule); IRMAA from the MAGI two years earlier (R06 rule).
+6. Cash result.
+
+H1 taxable account basis ratio: $120,000 ÷ $200,000 = 60%. So a sale with proceeds P realizes a long-term gain of 0.4 × P. The cases assume all gains are long-term.
+
+### Added assumptions and unverified items
+
+| # | Item | What the cases assume | Used in |
+|---|---|---|---|
+| A8 | Coverage months and claim months | Given as inputs (for example, "Medicare for all 12 months"). The cases do not derive them from birth dates or enrollment rules | HY4, HY5, HY6 |
+| A9 | Marketplace credit when one spouse has Medicare | Household income and family size still include both spouses. Only the Marketplace-enrolled spouse's benchmark premium counts | HY4 |
+| A10 | RMD from a 401(k) | A's plan RMD uses the same Uniform Lifetime Table, is due for the year A reaches 75 (A is retired), and must come from the plan. Not verified from an opened source | HY6 |
+| A11 | Roth IRA withdrawals | Qualified distributions: not income and not in MAGI | HY6 |
+| A12 | Age 59½ rule | No withdrawal in these cases is before age 59½, so no additional tax applies. The additional-tax rule is not in the parameter tables | All |
+
+### Case summary
+
+| ID | Year | Filing | What it tests | Expected federal tax | Expected credit / IRMAA | Expected cash result |
+|---|---|---|---|---|---|---|
+| HY1 | 2030 | MFJ | Staggered retirement: wages + 401(k) withdrawal | 8,840.00 | Employer coverage | +3,275.00 |
+| HY2 | 2032 | MFJ | Pre-Medicare gap year: three account types, 0% gains band, credit for 2 | 467.50 | Credit 19,537.35 | +1,944.85 |
+| HY2-S | 2032 | MFJ | HY2 with a solved IRA withdrawal (D11 loop) | 2,198.99 | Credit 17,009.08 | 0.00 |
+| HY3 | 2032 | MFJ | HY2 + $40,000 Roth conversion | 4,865.00 | Credit 0 (above 400% FPL) | −21,990.00 |
+| HY4 | 2033 | MFJ | A on Medicare, B on the Marketplace; IRMAA lookback | 302.50 | Credit 7,537.35; IRMAA tier 1 for A | −6,473.35 |
+| HY5 | 2038 | MFJ | Both on Social Security and Medicare | 1,597.00 | No IRMAA | +4,933.40 |
+| HY5-b | 2038 | MFJ | HY5 + $10,000 more 401(k) withdrawal | 3,640.40 | No IRMAA | +12,890.00 |
+| HY6 | 2043 | MFJ | A's first RMD | 147.00 | No IRMAA | +24,383.40 |
+| HY7 | 2031 | Single | Individual, pre-Medicare, credit for 1 | 2,494.00 | Credit 7,323.78 | +11,779.78 |
+
+### HY1: staggered retirement year (2030)
+
+- **Inputs:** A (62) stopped work before 2030 and has no wages. B (59) works all year: Form W-2 wages $90,000; payroll tax and other payroll deductions $6,885 (input, not a parameter). Family coverage through B's employer: $6,000 employee premium, paid after tax (input). A's 401(k) withdrawal $20,000. No other withdrawals.
+- **Steps:**
+  1. Ordinary income = 90,000 + 20,000 = 110,000. Both under 65: deduction 32,200.
+  2. Taxable income 77,800. Tax = 2,480 + 12% × 53,000 = 8,840.
+  3. Cash in = 90,000 − 6,885 + 20,000 = 103,115. Cash out = 85,000 + 8,840 + 6,000 = 99,840.
+- **Expected:** Tax $8,840.00. Cash result +$3,275.00.
+- **Parameters:** C2-P01, C2-P25.
+
+### HY2: pre-Medicare gap year (2032)
+
+- **Inputs:** Both retired: A 64, B 61. No Social Security. Marketplace coverage for both all year; household of 2; benchmark premium $24,000. Withdrawals: cash $15,000; taxable account sale, proceeds $40,000; B's traditional IRA $36,875 (no basis).
+- **Steps:**
+  1. Gain = 0.4 × 40,000 = 16,000. Ordinary income = 36,875.
+  2. Ordinary taxable = 36,875 − 32,200 = 4,675. Tax = 10% × 4,675 = 467.50. Gains fill taxable income from 4,675 to 20,675: all at 0%.
+  3. MAGI = 36,875 + 16,000 = 52,875 = 250% of 21,150. Applicable % = 8.44. Required contribution = 4,462.65. Credit = 24,000 − 4,462.65 = 19,537.35.
+  4. Cash in = 15,000 + 40,000 + 36,875 = 91,875. Cash out = 85,000 + 467.50 + 4,462.65 (premium after credit) = 89,930.15.
+- **Expected:** Tax $467.50. Credit $19,537.35. Cash result +$1,944.85.
+- **Parameters:** C2-P01, C2-P12, C2-P25, C5-P17, C5-P18, C5-P21.
+- **Notes:** MAGI is exactly at a band edge (250%). Both bands give 8.44% there, so the engine must give the same result from either side.
+
+### HY2-S: solved withdrawal (2032)
+
+- **Inputs:** As HY2, but no cash withdrawal. The taxable sale ($40,000 proceeds) is fixed. B's IRA withdrawal W is solved so that the cash result is zero. Order assumption: the IRA fills the remaining need.
+- **Steps:**
+  1. Need: 85,000 + tax(W) + contribution(W) = 40,000 + W.
+  2. In the solution range, tax(W) = 10% × (W − 32,200) and MAGI = W + 16,000 is between 300% and 400% FPL, so contribution(W) = 9.96% × (W + 16,000).
+  3. So 85,000 − 3,220 + 1,593.60 − 40,000 = W × (1 − 0.10 − 0.0996). W = 43,373.60 ÷ 0.8004 = 54,189.905…
+  4. Round W to the cent: 54,189.91. Check: MAGI 70,189.91 is 331.9% FPL (in the flat band); ordinary taxable 21,989.91 is in the 10% bracket. Tax 2,198.99; contribution 6,990.92; credit 17,009.08. Cash in 94,189.91 = cash out 94,189.91.
+- **Expected:** W = $54,189.91. Tax $2,198.99. Credit $17,009.08. Cash result $0.00.
+- **Fixed-point check** (start W = 45,000; next W = 45,000 + tax + contribution):
+
+  | Iteration | W in | Tax | Contribution | W out |
+  |---|---|---|---|---|
+  | 1 | 45,000.00 | 1,280.00 | 5,860.79 | 52,140.79 |
+  | 2 | 52,140.79 | 1,994.08 | 6,786.82 | 53,780.90 |
+  | 3 | 53,780.90 | 2,158.09 | 6,950.18 | 54,108.27 |
+  | 4 | 54,108.27 | 2,190.83 | 6,982.78 | 54,173.61 |
+  | 5 | 54,173.61 | 2,197.36 | 6,989.29 | 54,186.65 |
+
+  The loop converges toward 54,189.91. Each pass closes about 80% of the remaining gap. The tolerance and the iteration cap are for the TAD (D11); this table only checks the direction and the end value.
+- **Parameters:** as HY2.
+- **Notes:** In iteration 1, MAGI is 61,000 (288% FPL, sloped band). From iteration 2 it is in the flat band. An engine that uses the band from the first pass only gives a wrong result.
+
+### HY3: Roth conversion in the gap year (2032)
+
+- **Inputs:** As HY2, plus a $40,000 conversion from B's traditional IRA to a Roth IRA. B has no IRA basis, so the pro rata ratio is 0 and all of the conversion is taxable (R04 rule).
+- **Steps:**
+  1. Ordinary income = 36,875 + 40,000 = 76,875. Ordinary taxable = 44,675. Tax = 2,480 + 12% × 19,875 = 4,865. Gains: taxable income 60,675 is below 98,900, so 0%.
+  2. MAGI = 92,875 = 439% FPL. Above 400%: credit 0. Premium paid = 24,000.
+  3. Cash in = 91,875 (the conversion is not cash). Cash out = 85,000 + 4,865 + 24,000 = 113,865.
+- **Expected:** Tax $4,865.00. Credit $0. Cash result −$21,990.00.
+- **Difference from HY2:** tax +$4,397.50; credit −$19,537.35; total +$23,934.85 for the year.
+- **Parameters:** C2-P01, C2-P12, C2-P23, C2-P25, C5-P17, C5-P18, C5-P19, C5-P21.
+- **Notes:** The case shows the cost in the conversion year only. It does not show later-year effects and does not say whether the conversion is a good choice (D15). A later household-projection case (not in this document) is necessary for multi-year effects.
+
+### HY4: one spouse on Medicare (2033)
+
+- **Inputs:** A (65) has Medicare Parts A, B and D for all 12 months (A8). B (62) has Marketplace coverage all year; B's benchmark premium $12,000 (input). Household of 2 for the credit (A9). MAGI for 2031 (input, the year B stopped work): $225,000. Withdrawals: cash $10,000; taxable sale proceeds $40,000; B's IRA $36,875.
+- **Steps:**
+  1. Deduction = 32,200 + 1,650 (A only is 65+; the enhanced senior deduction ended after 2028) = 33,850.
+  2. Ordinary taxable = 36,875 − 33,850 = 3,025. Tax = 302.50. Gain 16,000 at 0%.
+  3. MAGI 2033 = 52,875 = 250% FPL. Contribution = 4,462.65. Credit = 12,000 − 4,462.65 = 7,537.35.
+  4. IRMAA for A uses 2031 MAGI $225,000: tier 1. A's Part B = 284.10 × 12 = 3,409.20. Part D adjustment = 14.50 × 12 = 174.00.
+  5. Cash in = 86,875. Cash out = 85,000 + 302.50 + 4,462.65 + 3,409.20 + 174.00 = 93,348.35.
+- **Expected:** Tax $302.50. Credit $7,537.35. A's IRMAA: tier 1 ($81.20 Part B + $14.50 Part D a month). Cash result −$6,473.35.
+- **Parameters:** C2-P01, C2-P04, C2-P20, C2-P25, C2-P26, C5-P07, C5-P10, C5-P17, C5-P21.
+- **Notes:** IRMAA comes from a work year, not from 2033 income. A life-changing-event appeal (work stoppage) can change this. Not modeled.
+
+### HY5: both on Social Security and Medicare (2038)
+
+- **Inputs:** A (70) receives $2,800 a month and B (67) receives $1,900 a month, all 12 months (A8). Total benefits $56,400. Both have Medicare all year. MAGI for 2036 (input): $150,000. Withdrawals: A's 401(k) $30,000; taxable sale proceeds $10,000 (gain 4,000).
+- **Steps:**
+  1. Other income = 30,000 + 4,000 = 34,000. Provisional income = 34,000 + 28,200 = 62,200. Tier 1 = min(28,200, 15,100) = 15,100. Taxable benefits = min(85% × 18,200 + min(15,100, 6,000), 47,940) = 15,470 + 6,000 = 21,470.
+  2. Deduction = 32,200 + 2 × 1,650 = 35,500. Ordinary income = 30,000 + 21,470 = 51,470. Ordinary taxable = 15,970. Tax = 10% × 15,970 = 1,597 (all in the 10% bracket). Gain 4,000 at 0%.
+  3. No IRMAA (2036 MAGI below 218,000). Part B = 2 × 202.90 × 12 = 4,869.60.
+  4. Cash in = 56,400 + 30,000 + 10,000 = 96,400. Cash out = 85,000 + 1,597 + 4,869.60 = 91,466.60.
+- **Expected:** Taxable benefits $21,470. Tax $1,597.00. Cash result +$4,933.40.
+- **Parameters:** C2-P01, C2-P12, C2-P17, C2-P25, C2-P26, C2-P27, C5-P07, C5-P10.
+
+### HY5-b: one more withdrawal in the same year (2038)
+
+- **Inputs:** As HY5, but A's 401(k) withdrawal is $40,000.
+- **Steps:** Provisional income 72,200. Taxable benefits = 85% × 28,200 + 6,000 = 29,970 (below the 47,940 cap). Ordinary taxable = 40,000 + 29,970 − 35,500 = 34,470. Tax = 2,480 + 12% × 9,670 = 3,640.40.
+- **Expected:** Taxable benefits $29,970. Tax $3,640.40. Cash result +$12,890.00.
+- **Difference from HY5:** the extra $10,000 withdrawal adds $8,500 of taxable benefits and $2,043.40 of tax (20.43% of the extra withdrawal, in the 10% and 12% brackets).
+- **Notes:** This tests that the engine recalculates taxable benefits when a withdrawal changes. The case does not say which withdrawal amount to use (D15).
+
+### HY6: first RMD year (2043)
+
+- **Inputs:** A (75) and B (72): Social Security and Medicare as in HY5. MAGI for 2041 (input): $100,000. A's 401(k) balance on December 31, 2042: $590,400. Planned withdrawals: Roth IRA $34,000 (A11). B was born in 1971, so B's applicable age is 75 and B has no RMD in 2043. B is 3 years younger than A, so the Uniform Lifetime Table applies (C7-P02).
+- **Steps:**
+  1. RMD = 590,400 ÷ 24.6 = 24,000 (A10).
+  2. Provisional income = 24,000 + 28,200 = 52,200. Tier 1 = min(28,200, 10,100) = 10,100. Taxable benefits = 85% × 8,200 + min(10,100, 6,000) = 6,970 + 6,000 = 12,970.
+  3. Ordinary taxable = 24,000 + 12,970 − 35,500 = 1,470. Tax = 147.
+  4. Part B = 4,869.60 (no IRMAA).
+  5. Cash in = 56,400 + 34,000 + 24,000 = 114,400. Cash out = 85,000 + 147 + 4,869.60 = 90,016.60. The surplus goes to the taxable account (cost basis = amount added).
+- **Expected:** RMD $24,000.00. Tax $147.00. Cash result +$24,383.40, added to the taxable account.
+- **Difference from the same year without the RMD:** provisional income 28,200 is below 32,000, so taxable benefits would be 0 and tax 0. The RMD adds $12,970 of taxable benefits and $147 of tax.
+- **Parameters:** C2-P01, C2-P17, C2-P25, C2-P26, C2-P27, C5-P07, C7-P01, C7-P02, C7-P07.
+
+### HY7: individual, pre-Medicare (2031)
+
+- **Inputs:** Variant H1-S: one adult, born 1968 (63), single filer, retired in 2030. No Social Security. Marketplace coverage all year; household of 1; benchmark premium $12,000 (input). Spending $50,000 (input). Withdrawals: cash $10,000; taxable sale proceeds $20,000 (basis ratio 60%, gain 8,000); 401(k) $38,950.
+- **Steps:**
+  1. Ordinary taxable = 38,950 − 16,100 = 22,850. Tax = 1,240 + 12% × 10,450 = 2,494. Taxable income 30,850 is below 49,450, so the gain is at 0%.
+  2. MAGI = 46,950 = 300% of 15,650. Applicable % = 9.96. Contribution = 4,676.22. Credit = 12,000 − 4,676.22 = 7,323.78.
+  3. Cash in = 10,000 + 20,000 + 38,950 = 68,950. Cash out = 50,000 + 2,494 + 4,676.22 = 57,170.22.
+- **Expected:** Tax $2,494.00. Credit $7,323.78. Cash result +$11,779.78.
+- **Parameters:** C2-P02, C2-P12, C2-P25, C5-P17, C5-P18, C5-P21.
+
 ## Sources
 
 Opened for this document (values in the category tables):
@@ -196,5 +360,7 @@ Opened for this document (values in the category tables):
 - IRS Pub 915 (base amounts only; the web page was cut off): https://www.irs.gov/publications/p915
 
 Opened but not usable for the needed text: IRS Pub 590-B web page (the 2025 edition loaded in part only; see A5). Not opened: the IRS RMD worksheet PDF (fetch failed).
+
+Part 2 uses no new sources; the H1 inputs are test data from the competitor walkthroughs.
 
 All arithmetic in this document was checked with a script on November 29, 2026.
