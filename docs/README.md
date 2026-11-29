@@ -40,7 +40,7 @@ session_handoff.md       Compact continuity document
 | Category 8 — Risk, protection, and legacy | Working pass complete |
 | Cross-category synthesis | Added November 21, 2026; reorganized as the integration reference November 24, 2026 |
 | Persona / market validation | Preliminary hypotheses; formal target-user interviews deferred to a later phase by D17 |
-| Competitor landscape | Initial scan complete; deeper workflow and pricing validation needed |
+| Competitor landscape | Initial scan complete; D17 walkthroughs (desk review of 8 products, 3 hands-on runs) in `research/competitor_walkthroughs.md` (November 29, 2026) |
 | PRD discovery / decision pass | Archived November 24, 2026; drafted November 21, 2026. Decision status is in the [decision log](planning/decisions_and_hypotheses.md); accepted validation work pending |
 | PRD | Not yet approved or implementation-ready |
 

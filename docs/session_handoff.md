@@ -1,7 +1,7 @@
 # Session handoff
 
 **Project:** PathCaster
-**Last updated:** November 25, 2026
+**Last updated:** November 29, 2026
 **Current phase:** Phase 2 — PRD discovery and product decisions (not yet PRD approval); Phase 1 closed by D18
 **Working scope:** United States retirement and tax system
 
@@ -29,7 +29,7 @@ Follow the reading order in `docs/README.md` ("Start here"). For the D17 validat
 
 ## Next step
 
-1. Do the D17 work that comes before the PRD: competitor workflow walkthroughs and representative calculation reference cases.
+1. Do the D17 work that comes before the PRD: competitor workflow walkthroughs (**done** November 29, 2026: `research/competitor_walkthroughs.md`) and representative calculation reference cases (next; start from the walkthrough test household H1 and include the deferred Category 2 pro rata worked examples).
 2. Draft the PRD, including the approvals that D17 lists (launch journeys, branch semantics, support matrix, annual orchestration, outcome definitions). The other D17 items (usability evaluation, regression tests and fixtures, privacy / security controls) stay as later gates.
 
 Specialist legal review timing: D19. Record only explicitly accepted decisions in `docs/planning/decisions_and_hypotheses.md`; keep unresolved questions in `docs/planning/open_questions.md`. Do not begin detailed implementation planning or treat provisional category priorities as committed scope.
