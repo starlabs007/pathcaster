@@ -51,7 +51,7 @@ Retain the following 10 strategies in the broad catalog. This is catalog coverag
 
 1. **Multi-year tax-bracket and income smoothing:** Build a year-by-year estimate of ordinary income, preferentially taxed income, deductions, credits, and taxes. Include wages, self-employment income, pensions, Social Security, interest, dividends, capital gains, retirement distributions, and planned Roth conversions. Allow the user to compare filling a selected marginal bracket, deferring income, or realizing income earlier. Do not assume that the lowest current-year tax is the lowest lifetime-tax outcome. Future tax rates, spending needs, account returns, and legislative changes remain uncertain.
 
-2. **Roth conversion timing and sizing:** Model conversions of existing Traditional, SEP, and SIMPLE IRA assets to Roth, and explain that the taxable portion is generally included in ordinary income for the conversion year. The model must capture nondeductible basis and the aggregation/pro-rata rules rather than assume the user can select only pre-tax IRA dollars for conversion. Required minimum distributions for the year are not eligible for rollover/conversion treatment and must be handled separately. Conversions made on or after the recharacterization cutoff date (C2-P18) generally cannot be recharacterized. Inputs include account type and balance, IRA basis, other aggregated IRA balances, current-year income, filing status, state, age, tax year, planned conversion amount, and whether the user expects to pay the tax from outside funds. Compare current tax cost with projected future tax, RMD exposure, qualified Roth distribution treatment, and household after-tax assets. A simple conversion calculator is feasible for an initial release; complex employer-plan conversions and unusual basis situations should be clearly limited or referred to a tax professional.
+2. **Roth conversion timing and sizing:** Model conversions of existing Traditional, SEP, and SIMPLE IRA assets to Roth, and explain that the taxable portion is generally included in ordinary income for the conversion year. The model must capture nondeductible basis and the aggregation/pro-rata rules rather than assume the user can select only pre-tax IRA dollars for conversion (see [IRA basis and the pro rata rule](#ira-basis-and-the-pro-rata-rule)). Required minimum distributions for the year are not eligible for rollover/conversion treatment and must be handled separately. Conversions made on or after the recharacterization cutoff date (C2-P18) generally cannot be recharacterized. Inputs include account type and balance, IRA basis, other aggregated IRA balances, current-year income, filing status, state, age, tax year, planned conversion amount, and whether the user expects to pay the tax from outside funds. Compare current tax cost with projected future tax, RMD exposure, qualified Roth distribution treatment, and household after-tax assets. A simple conversion calculator is feasible for an initial release; complex employer-plan conversions and unusual basis situations should be clearly limited or referred to a tax professional.
 
 3. **Capital-gain realization and gain harvesting:** Model realized short- and long-term gains separately. Investment property held longer than the long-term holding period (C2-P14) generally produces long-term gain; property held for that period or less generally produces short-term gain, which is ordinarily taxed at regular income-tax rates. Long-term gains and qualified dividends use preferential rate bands, including a 0% band for qualifying taxable income. The band thresholds are C2-P12, which is not yet recorded; add it before calculation work. Those bands stack above ordinary taxable income, so the available 0% space is not simply the headline threshold minus the gain. Capture cost basis, acquisition date, planned sale amount, filing status, other income, capital-loss carryforwards, and tax year. Show federal tax and relevant MAGI side effects, including potential NIIT, ACA, and IRMAA effects. Do not turn the feature into a recommendation to sell or buy a particular security.
 
@@ -88,7 +88,7 @@ The same action may be continuous and threshold-triggered. For example, a Roth c
 **Core household and tax inputs:**
 - Tax year, date of birth, filing status, household composition, state of residence, and planned residency changes.
 - Wages, self-employment income, pensions, Social Security benefits, interest, dividends, realized gains/losses, rental/business income, and retirement distributions.
-- Account types and balances, IRA basis, planned conversion amounts, RMD estimates, taxable-account cost basis / holding periods, and capital-loss carryforwards.
+- Account types and balances, IRA basis (per person: prior-year total basis and the December 31 value of all traditional, SEP and SIMPLE IRAs; see [IRA basis and the pro rata rule](#ira-basis-and-the-pro-rata-rule)), planned conversion amounts, RMD estimates, taxable-account cost basis / holding periods, and capital-loss carryforwards.
 - Standard or itemized deduction assumptions, charitable giving, other deductions/credits, tax-exempt interest, and estimated payments/withholding.
 - Medicare status and premium year for IRMAA cross-linking; ACA coverage and household assumptions for Category 5.
 - Business entity, sale structure, tax basis, depreciation, price allocation, and payment terms only for the advanced business-exit workflow.
@@ -131,6 +131,28 @@ These are proposed priorities, not finalized engineering estimates. The product 
 
 The project already identifies legal review as necessary for the investment-advice boundary. Category 2 adds a separate need to review the tax-advice / tax-preparation boundary, marketing language, and any feature that could be understood as a personalized tax recommendation. A disclaimer alone does not resolve that question. *(Timing of the review: see D19.)*
 
+## Rule concepts (United States)
+
+How the rules work, without values. Values are in the Parameters table below.
+
+### IRA basis and the pro rata rule
+
+Category 2 owns this rule. Categories 1 (backdoor Roth), 4 (conversion ladder) and 7 (withdrawals) use its result: the taxable and tax-free parts of each IRA distribution or conversion.
+
+- **IRA basis.** Basis is the after-tax money in a person's traditional IRAs: nondeductible contributions plus nontaxable amounts rolled in. It is not taxed again when it comes out. Form 8606 records it; line 14 carries the total basis to the next year. Employer contributions to SEP and SIMPLE IRAs are not basis. ([i8606](https://www.irs.gov/instructions/i8606))
+- **One pool.** For basis, all of one person's traditional IRAs are one pool. "Traditional IRA" includes SEP and SIMPLE IRAs. A user cannot convert or withdraw only the pre-tax dollars, or only the basis, even from a separate account. Every distribution and conversion in the year is partly tax-free and partly taxable. ([IRC §408(d)(2)](https://uscode.house.gov/view.xhtml?req=granuleid:USC-prelim-title26-section408); [i8606](https://www.irs.gov/instructions/i8606))
+- **Formula (Form 8606 Part I, lines 6–10).** Tax-free share = total basis ÷ (pool value at the valuation date (C2-P23) + distributions in the year + net conversions in the year). The tax-free part of a conversion or distribution = its amount × that share. The rest is ordinary income. ([Form 8606](https://www.irs.gov/pub/irs-pdf/f8606.pdf))
+- **Not in the pool:** Roth IRAs; employer plans (401(k), 403(b), 457(b)); inherited IRAs, which use a separate Form 8606 for each decedent, with basis that cannot be combined with the owner's own basis; and the spouse's IRAs, because each spouse has a separate pool and a separate Form 8606. ([i8606](https://www.irs.gov/instructions/i8606); [Pub 590-B](https://www.irs.gov/publications/p590b))
+- **Year-end effect.** The pool is valued at year-end, not on the conversion date. A rollover from an employer plan into an IRA later in the same year makes the pool larger. This makes an earlier conversion in that year more taxable. Calculations must use the projected year-end balance and all IRA events in the year.
+- **Workaround: reverse rollover.** If an employer plan accepts roll-ins, a person can move pre-tax IRA money into the plan. Only the taxable part of an IRA can go into an employer plan, so the basis stays in the IRA. A smaller pool gives a larger tax-free share. This depends on the plan's terms, which the user must confirm. ([IRC §408(d)(3)(A)(ii)](https://uscode.house.gov/view.xhtml?req=granuleid:USC-prelim-title26-section408); [Pub 590-A](https://www.irs.gov/publications/p590a))
+- **QCDs.** A QCD is not a distribution on Form 8606 line 7. The law treats it as coming from the taxable part first, so it does not use basis. ([i8606](https://www.irs.gov/instructions/i8606); [IRC §408(d)(8)(D)](https://uscode.house.gov/view.xhtml?req=granuleid:USC-prelim-title26-section408))
+- **After-tax money in employer plans (mega backdoor Roth)** uses a different rule. IRS Notice 2014-54 lets one plan distribution send pre-tax and after-tax amounts to different destinations. Category 1 strategy 7 owns that route. ([IRS Notice 2014-54](https://www.irs.gov/pub/irs-drop/n-14-54.pdf))
+- **Expert views and change risk.** The IRS has not given formal guidance on whether the "step-transaction" doctrine can apply to a contribution that is converted soon after (backdoor Roth). Practitioners often cite the 2017 tax act conference report, which describes the route as allowed. Some advisers still suggest a wait between the two steps; others see no need. In 2021, a House bill proposed to stop conversions of after-tax IRA money; it did not become law. Status: C2-P24 (*Pending*). ([H. Rept. 115-466](https://www.congress.gov/congressional-report/115th-congress/house-report/466); [H.R. 5376 (117th)](https://www.congress.gov/bill/117th-congress/house-bill/5376))
+
+**Data inputs (per person):** prior-year total basis (last Form 8606 line 14); nondeductible contributions this year; projected December 31 value of each traditional, SEP and SIMPLE IRA; planned distributions and conversions; planned rollovers into or out of IRAs in the same year; and, for the workaround, whether the employer plan accepts roll-ins (user-entered). If basis is unknown, the model must show that it assumes zero basis (this overstates tax) and ask the user for records. It must not estimate basis from balances.
+
+**Advice boundary:** The app can explain the rule and show the math for a user-entered scenario. A statement that the user should do a backdoor Roth, a reverse rollover or a specific conversion amount is a personalized tax recommendation (D15; see Modeling boundaries and safety controls). Complex basis reconstruction stays on the **Defer or refer** list.
+
 ## Parameters (United States)
 
 Values as checked November 14, 2026. They are snapshots: reverify each value against its source before product use. Parameter IDs are permanent; other documents refer to them.
@@ -161,6 +183,8 @@ Values as checked November 14, 2026. They are snapshots: reverify each value aga
 | C2-P20 | IRMAA income lookback | Tax return from 2 years before the premium year (2024 data for 2026 premiums) | 2026 | [SSA POMS HI 01101.010](https://secure.ssa.gov/POMS.NSF/LNX/0601101010) | Stable |
 | C2-P21 | Estimated-tax minimum expected balance due | $1,000 | 2026 | [IRS Pub 505](https://www.irs.gov/publications/p505) | Stable |
 | C2-P22 | Estimated-tax safe harbors | Smaller of 90% of current-year tax or 100% of prior-year tax; 110% of prior-year tax for higher-income taxpayers | 2026 | [IRS Pub 505](https://www.irs.gov/publications/p505) | Stable |
+| C2-P23 | IRA basis pool valuation date (pro rata rule) | December 31 of the distribution / conversion year, plus outstanding rollovers | 2025 instructions | [IRS i8606](https://www.irs.gov/instructions/i8606) (line 6) | Stable |
+| C2-P24 | Conversion of after-tax IRA money (backdoor Roth) | Allowed under current law; a 2021 House proposal to stop it was not enacted | 2026 | [H.R. 5376 (117th)](https://www.congress.gov/bill/117th-congress/house-bill/5376) | Pending |
 
 ### Concept notes for these parameters
 
@@ -168,6 +192,7 @@ Values as checked November 14, 2026. They are snapshots: reverify each value aga
 - The charitable floor (C2-P07) applies together with the other charitable-contribution limitations.
 - IRMAA (C2-P20): SSA allows exceptions and a process for certain life-changing events. Category 5 owns the healthcare-premium estimate and the IRMAA thresholds and schedule (C5-P09, C5-P10); Category 2 supplies modeled income / MAGI. C2-P19 is a stub: the ID is permanent.
 - NIIT (C2-P10, C2-P11): the tax applies to the lesser of net investment income or the amount by which MAGI exceeds the threshold.
+- The pro rata rule (C2-P23, C2-P24) is explained in [IRA basis and the pro rata rule](#ira-basis-and-the-pro-rata-rule). C2-P24 records a legal status, not a number; recheck it each tax year.
 - Capital-gain rate bands, ordinary-income brackets, deduction limits, QCD limits and other thresholds must be stored as effective-dated tax-year data. Do not hard-code current values in calculation logic.
 
 These are selected parameters, not a complete tax specification. Rules, forms, thresholds and state treatment must be reverified for each tax year before the app presents them as current.
@@ -179,6 +204,11 @@ These are selected parameters, not a complete tax specification. Rules, forms, t
 - IRS, Notice 2026-66 (2027 retirement-plan/IRA limits, including QCD limit): https://www.irs.gov/pub/irs-drop/n-26-66.pdf
 - IRS, Retirement Plans FAQs regarding IRAs (Roth conversions and recharacterization): https://www.irs.gov/retirement-plans/retirement-plans-faqs-regarding-iras
 - IRS, Instructions for Form 8606 (IRA basis and conversions): https://www.irs.gov/instructions/i8606
+- IRS, Form 8606 (Part I lines 6–10, nontaxable share; checked November 29, 2026): https://www.irs.gov/pub/irs-pdf/f8606.pdf
+- 26 U.S.C. §408(d)(2), (d)(3)(A)(ii), (d)(8)(D) (aggregation, rollovers to employer plans, QCD ordering; checked November 29, 2026): https://uscode.house.gov/view.xhtml?req=granuleid:USC-prelim-title26-section408
+- IRS, Notice 2014-54 (allocation of pre-tax and after-tax amounts in plan distributions): https://www.irs.gov/pub/irs-drop/n-14-54.pdf
+- U.S. House, H. Rept. 115-466 (2017 tax act conference report): https://www.congress.gov/congressional-report/115th-congress/house-report/466
+- U.S. Congress, H.R. 5376 (117th Congress), proposal on after-tax IRA conversions (not enacted): https://www.congress.gov/bill/117th-congress/house-bill/5376
 - IRS, Publication 590-A (IRA contributions and conversions): https://www.irs.gov/publications/p590a
 - IRS, Publication 590-B (IRA distributions, RMDs, and QCDs): https://www.irs.gov/publications/p590b
 - IRS, Publication 550 (investment income, holding periods, wash sales, capital losses): https://www.irs.gov/publications/p550

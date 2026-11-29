@@ -53,7 +53,7 @@ Retain the following 12 strategies in the broad catalog. This is catalog coverag
 
 5. **IRA contribution optimization:** Distinguish contribution eligibility from deductibility. Evaluate compensation, filing status, household income, workplace-plan coverage, and the rules for spousal contributions. Direct Roth IRA contribution eligibility and Traditional IRA deductibility are separate determinations.
 
-6. **Backdoor Roth IRA:** Model the nondeductible contribution and conversion path, but explicitly capture existing Traditional, SEP, and SIMPLE IRA balances and after-tax basis. The pro-rata calculation and Form 8606 reporting are central; this is not simply a generic “contribute then convert” workflow.
+6. **Backdoor Roth IRA:** Model the nondeductible contribution and conversion path, but explicitly capture existing Traditional, SEP, and SIMPLE IRA balances and after-tax basis. The pro-rata calculation and Form 8606 reporting are central (Category 2 owns the rule: [IRA basis and the pro rata rule](category_02_tax_optimization.md#ira-basis-and-the-pro-rata-rule)); this is not simply a generic “contribute then convert” workflow.
 
 7. **Mega backdoor Roth:** Treat this as plan-feature-dependent. Required plan questions include whether after-tax employee contributions are permitted and whether in-plan Roth conversions or in-service distributions are allowed. Respect annual additions limits and potential taxation of earnings before conversion.
 
