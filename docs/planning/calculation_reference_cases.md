@@ -30,11 +30,11 @@ Rules for this document:
 
 ## Assumptions and unverified items
 
-These items are in the cases but are not verified from an opened primary source. Each one is a gate item before the PRD treats the case as final.
+These items are in the cases but are not verified from an opened primary source. Each one is a gate item before the PRD treats the case as final. An item marked **Verified** is closed; its sources are in the Sources section.
 
 | # | Item | What the cases assume | Used in |
 |---|---|---|---|
-| A1 | Poverty guideline year for the 2026 premium tax credit | The 2025 guidelines (published in the year before the coverage year) | R05 |
+| A1 | Poverty guideline year for the 2026 premium tax credit | **Verified November 30, 2026.** The credit uses the guidelines in effect on the first day of the open enrollment period before the coverage year (26 CFR 1.36B-1(h)). Open enrollment for 2026 coverage started November 1, 2025, so the 2025 guidelines (C5-P21) apply | R05 |
 | A2 | Rounding of the applicable percentage and the required contribution | No rounding until the final cent | R05 |
 | A3 | Benchmark (second-lowest-cost silver) premium | A fixed input of $24,000 a year. Real values depend on the rating area and ages | R05 |
 | A4 | MAGI definition for IRMAA and for the premium tax credit | Given directly as an input. The cases do not build MAGI from AGI | R05, R06 |
@@ -189,7 +189,7 @@ Each case is **one calendar year** for the H1 test household from the [competito
 
 ### Rules for Part 2
 
-- **Law and values (choice 1A, approved November 29, 2026):** every year uses the 2026 values from the category tables without change. Only end dates already in law apply. So the enhanced senior deduction (C2-P04) is not available after 2028, and the 2026 poverty guidelines (C5-P21) and premiums (C5-P07, C5-P10) are used for later years. The results are test fixtures, not forecasts.
+- **Law and values (choice 1A, approved November 29, 2026):** every year uses the 2026 values from the category tables without change. Only end dates already in law apply. So the enhanced senior deduction (C2-P04) is not available after 2028, and the poverty guidelines for 2026 coverage (the 2025 guidelines, C5-P21) and the 2026 premiums (C5-P07, C5-P10) are used for later years. The results are test fixtures, not forecasts.
 - **Spending and benefits:** H1 spending ($85,000) and Social Security amounts are used as nominal amounts in each case year, with no inflation and no cost-of-living increase.
 - **Balances:** start-of-year balances are given as inputs when a case needs them. No case depends on investment growth.
 - **Withdrawals (choice 2C, approved November 29, 2026):** gross withdrawals are fixed inputs. One pass calculates tax, premiums and the cash result. Case HY2-S also solves for the withdrawal that pays spending, tax and premiums.
@@ -354,6 +354,9 @@ Opened for this document (values in the category tables):
 - IRS Rev. Proc. 2025-32 (2026 inflation adjustments), §4.01, §4.03, §4.14: https://www.irs.gov/pub/irs-drop/rp-25-32.pdf
 - IRS Rev. Proc. 2025-25 (2026 applicable percentage table), §3.01 and §3.02: https://www.irs.gov/pub/irs-drop/rp-25-25.pdf
 - HHS ASPE 2025 poverty guidelines: https://aspe.hhs.gov/sites/default/files/documents/dd73d4f00d8a819d10b2fdb70d254f7b/detailed-guidelines-2025.pdf
+- 26 CFR 1.36B-1(h), federal poverty line definition (Cornell LII mirror; the eCFR page blocks automated reading; opened November 30, 2026, for A1): https://www.law.cornell.edu/cfr/text/26/1.36B-1
+- CMS, Plan Year 2026 Marketplace Plans and Prices fact sheet (open enrollment November 1, 2025 – January 15, 2026; opened November 30, 2026, for A1): https://www.cms.gov/newsroom/fact-sheets/plan-year-2026-marketplace-plans-prices-fact-sheet
+- Federal Register, 2025 HHS poverty guidelines, 90 FR 5917 (January 17, 2025; opened November 30, 2026, for A1): https://www.govinfo.gov/content/pkg/FR-2025-01-17/html/2025-01377.htm
 - CMS 2026 Medicare Parts A & B premiums and deductibles fact sheet: https://www.cms.gov/newsroom/fact-sheets/2026-medicare-parts-b-premiums-deductibles
 - 26 U.S.C. §86 (Cornell LII): https://www.law.cornell.edu/uscode/text/26/86
 - 26 CFR 1.401(a)(9)-9(c), Uniform Lifetime Table (eCFR): https://www.ecfr.gov/current/title-26/chapter-I/subchapter-A/part-1/subject-group-ECFR6f8c3724b50e44d/section-1.401(a)(9)-9
