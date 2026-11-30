@@ -276,7 +276,7 @@ Values as checked November 20, 2026. They are snapshots: reverify each value aga
 
 - *Annual* for C7-P03 to C7-P06 means the research is republished each year, not that the law changes.
 - C7-P03 to C7-P06 are research benchmarks and illustrations. They are not IRS rules, guarantees, recommended defaults or FIRE defaults. Show each study's assumptions and its definition of success.
-- C7-P07 is an extract for the reference cases, checked November 29, 2026. Treasury can update the life-expectancy tables by regulation, so store the table version with each calculation. The applicability paragraph of the regulation (from which year this table applies) was not read for this extract.
+- C7-P07 is an extract for the reference cases, checked November 29, 2026. Treasury can update the life-expectancy tables by regulation, so store the table version with each calculation. The table applies to distribution calendar years beginning on or after January 1, 2022 ([T.D. 9930, 85 FR 72472](https://www.govinfo.gov/content/pkg/FR-2020-11-12/html/2020-24723.htm); verified November 30, 2026). Change risk stays Stable: the regulation has no automatic updates, but the agencies plan to review the tables at the earlier of 10 years or a new mortality study, so expect a review by about 2030.
 - Do not compare a flexible starting rate (C7-P04) with a fixed-real rate (C7-P03) as though both give the same year-by-year spending stability.
 - "The 4% rule" stays in the prose as the name of a historical rule of thumb.
 - The applicable age (C7-P01) depends on birth date and the rule version in effect. Required beginning dates also depend on account / plan type, retirement status and exceptions.
