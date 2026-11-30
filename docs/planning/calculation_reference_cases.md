@@ -1,6 +1,6 @@
 # Calculation reference cases
 
-Status: **Parts 1 and 2 complete.** Part 1: single-rule cases R01–R10 (R01-d, R07-d, R08, R09 and R10 added November 30, 2026). Part 2: household-year cases HY1–HY7, built from the Part 1 rules and the H1 test household.
+Status: **Parts 1 and 2 complete.** Part 1: single-rule cases R01–R11 (R01-d, R07-d, R08–R11 added November 30, 2026). Part 2: household-year cases HY1–HY7, built from the Part 1 rules and the H1 test household.
 Last updated: November 29, 2026.
 
 ## Purpose
@@ -245,6 +245,17 @@ Tests how the engine derives months from dates. Inputs are test data.
 - **Parameters:** C2-P02, C2-P25, C4-P01, C4-P02, C4-P03, C4-P06, C4-P07.
 - **Notes:** The engine shows the additional tax as a separate line, not as income tax. It must not suggest a different withdrawal order to avoid the tax (D15). Governmental 457(b) withdrawals are not in this case; amounts rolled into a 457(b) from other plans stay subject to the additional tax.
 
+## R11: Net investment income tax (2026)
+
+- **Inputs:** MFJ. Realized long-term gains $60,000. Roth conversion from a traditional IRA $220,000 (no basis). No other income. No foreign income.
+- **Steps:**
+  1. Net investment income (NII) = gains 60,000. The conversion is not NII (IRS NIIT Q&A #9), but it is in AGI.
+  2. NIIT MAGI = AGI = 220,000 + 60,000 = 280,000. Excess over the MFJ threshold (C2-P11) = 30,000.
+  3. NIIT = 3.8% (C2-P10) × lesser of (60,000, 30,000) = 3.8% × 30,000.
+- **Expected:** NIIT MAGI $280,000. NIIT **$1,140**.
+- **Parameters:** C2-P10, C2-P11.
+- **Notes:** Launch scope (support matrix 3a): NII = interest + dividends + realized gains, with no expense allocation; rental, royalty and passive income are out of scope and shown as a warning. NIIT MAGI is a fourth MAGI measure (AGI + foreign earned income exclusion adjustments). The thresholds are not indexed. Without the conversion, MAGI is $60,000 and NIIT is $0; the case does not say whether the conversion is a good choice (D15).
+
 ## Part 2: household-year cases
 
 Each case is **one calendar year** for the H1 test household from the [competitor walkthroughs](../research/competitor_walkthroughs.md) (or a stated variant). The cases combine the Part 1 rules in one year, as the D11 shared annual layer must do.
@@ -435,6 +446,7 @@ Opened for this document (values in the category tables):
 - 26 CFR 1.36B-2(c)(2) and 1.36B-3(b), (c), (f) (Cornell LII mirror; opened November 30, 2026, for A9): https://www.law.cornell.edu/cfr/text/26/1.36B-2 and https://www.law.cornell.edu/cfr/text/26/1.36B-3
 - 26 U.S.C. §408A(d), Roth IRA distribution rules (Cornell LII mirror; opened November 30, 2026, for A11): https://www.law.cornell.edu/uscode/text/26/408A
 - IRS Topic 558, Additional tax on early distributions from retirement plans other than IRAs (updated November 9, 2026; opened November 30, 2026, for A12): https://www.irs.gov/taxtopics/tc558
+- IRS, Net Investment Income Tax (updated July 1, 2026) and Questions and Answers on the NIIT (updated September 14, 2026), opened November 30, 2026, for R11: https://www.irs.gov/individuals/net-investment-income-tax and https://www.irs.gov/newsroom/questions-and-answers-on-the-net-investment-income-tax
 - CMS 2026 Medicare Parts A & B premiums and deductibles fact sheet: https://www.cms.gov/newsroom/fact-sheets/2026-medicare-parts-b-premiums-deductibles
 - 26 U.S.C. §86 (Cornell LII): https://www.law.cornell.edu/uscode/text/26/86
 - 26 CFR 1.401(a)(9)-9(c), Uniform Lifetime Table (eCFR): https://www.ecfr.gov/current/title-26/chapter-I/subchapter-A/part-1/subject-group-ECFR6f8c3724b50e44d/section-1.401(a)(9)-9
@@ -444,4 +456,4 @@ Opened but not usable for the needed text: IRS Pub 590-B web page (the 2025 edit
 
 Part 2 uses no new sources; the H1 inputs are test data from the competitor walkthroughs.
 
-All arithmetic in this document was checked with a script on November 29, 2026. The premium-tax-credit results were recalculated with the Form 8962 method (A2), and R01-d, R07-d, R08, R09 and R10 were added; all were checked with a script on November 30, 2026.
+All arithmetic in this document was checked with a script on November 29, 2026. The premium-tax-credit results were recalculated with the Form 8962 method (A2), and R01-d, R07-d and R08–R11 were added; all were checked with a script on November 30, 2026.
