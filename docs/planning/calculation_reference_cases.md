@@ -266,7 +266,7 @@ H1 taxable account basis ratio: $120,000 ÷ $200,000 = 60%. So a sale with proce
 | A8 | Coverage months and claim months | **Closed November 30, 2026 (engine derives; user can override).** The engine derives default benefit and coverage months from the birth date and the chosen start dates (C6-P22, C5-P22), and counts Social Security cash and taxable benefits by the month paid. The user can override the months for a year. HY4–HY6 keep full-year inputs; R09 tests the derivation | HY4, HY5, HY6, R09 |
 | A9 | Marketplace credit when one spouse has Medicare | **Verified November 30, 2026.** Family size and household income use the tax family (both spouses on a joint return), whatever their coverage (26 CFR 1.36B-1(d), (e)). The benchmark covers only the coverage family: members enrolled in a Marketplace plan and not eligible for other minimum essential coverage for the full month (26 CFR 1.36B-3(b)(2), (c)(1), (f)). Medicare is minimum essential coverage (26 CFR 1.36B-2(c)(2)). **Engine (approved):** a person's credit months end at their first full month of Medicare eligibility, even if not enrolled, with a warning if they keep the Marketplace plan | HY4 |
 | A10 | RMD from a 401(k) | **Verified November 30, 2026.** Plans use the same Uniform Lifetime Table; each plan's RMD must come from that plan (403(b)s and IRAs can be added together within their own type). A plan may let a non-5% owner who still works there wait until retirement; A is retired, so the age rule applies (IRS RMD topics page; IRS RMD comparison chart). **Engine (approved):** no "still working" delay at launch. If a person has wages from a plan employer past the applicable age, the engine warns and lets the user enter the plan's actual RMD as a labelled user-entered distribution (D10). The delay is a Later candidate | HY6 |
-| A11 | Roth IRA withdrawals | Qualified distributions: not income and not in MAGI | HY6 |
+| A11 | Roth IRA withdrawals | **Verified November 30, 2026 (26 U.S.C. §408A(d)).** Qualified distributions are not in gross income, so not in AGI or any MAGI. Qualified = age 59½, death, disability or first-home purchase, and after the 5-year period from the first Roth contribution year (C4-P07). Non-qualified: ordering (contributions, then conversions first-in first-out with the taxable part first, then earnings); a conversion withdrawn within its own 5 years gets the additional tax (C4-P01, C4-P06). **Engine (approved):** full ordering with both clocks. HY6 assumes A's 5-year period is met. R10 tests the ordering | HY6, R10 |
 | A12 | Age 59½ rule | No withdrawal in these cases is before age 59½, so no additional tax applies. The additional-tax rule is not in the parameter tables | All |
 
 ### Case summary
@@ -374,7 +374,7 @@ H1 taxable account basis ratio: $120,000 ÷ $200,000 = 60%. So a sale with proce
 
 ### HY6: first RMD year (2043)
 
-- **Inputs:** A (75) and B (72): Social Security and Medicare as in HY5. MAGI for 2041 (input): $100,000. A's 401(k) balance on December 31, 2042: $590,400. Planned withdrawals: Roth IRA $34,000 (A11). B was born in 1971, so B's applicable age is 75 and B has no RMD in 2043. B is 3 years younger than A, so the Uniform Lifetime Table applies (C7-P02).
+- **Inputs:** A (75) and B (72): Social Security and Medicare as in HY5. MAGI for 2041 (input): $100,000. A's 401(k) balance on December 31, 2042: $590,400. Planned withdrawals: Roth IRA $34,000 (A11: qualified, because A is over 59½ and A's first Roth contribution year was more than 5 years earlier). B was born in 1971, so B's applicable age is 75 and B has no RMD in 2043. B is 3 years younger than A, so the Uniform Lifetime Table applies (C7-P02).
 - **Steps:**
   1. RMD = 590,400 ÷ 24.6 = 24,000 (A10).
   2. Provisional income = 24,000 + 28,200 = 52,200. Tier 1 = min(28,200, 10,100) = 10,100. Taxable benefits = 85% × 8,200 + min(10,100, 6,000) = 6,970 + 6,000 = 12,970.
@@ -419,6 +419,7 @@ Opened for this document (values in the category tables):
 - SSA blog, Get your Social Security benefit statement (SSA-1099) (January 30, 2025; opened November 30, 2026, for A8): https://www.ssa.gov/blog/en/posts/2025-01-30.html
 - Medicare.gov, When does Medicare coverage start? (opened November 30, 2026, for A8): https://www.medicare.gov/basics/get-started-with-medicare/sign-up/when-does-medicare-coverage-start
 - 26 CFR 1.36B-2(c)(2) and 1.36B-3(b), (c), (f) (Cornell LII mirror; opened November 30, 2026, for A9): https://www.law.cornell.edu/cfr/text/26/1.36B-2 and https://www.law.cornell.edu/cfr/text/26/1.36B-3
+- 26 U.S.C. §408A(d), Roth IRA distribution rules (Cornell LII mirror; opened November 30, 2026, for A11): https://www.law.cornell.edu/uscode/text/26/408A
 - CMS 2026 Medicare Parts A & B premiums and deductibles fact sheet: https://www.cms.gov/newsroom/fact-sheets/2026-medicare-parts-b-premiums-deductibles
 - 26 U.S.C. §86 (Cornell LII): https://www.law.cornell.edu/uscode/text/26/86
 - 26 CFR 1.401(a)(9)-9(c), Uniform Lifetime Table (eCFR): https://www.ecfr.gov/current/title-26/chapter-I/subchapter-A/part-1/subject-group-ECFR6f8c3724b50e44d/section-1.401(a)(9)-9
