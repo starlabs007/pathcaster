@@ -38,7 +38,7 @@ These items are in the cases but are not verified from an opened primary source.
 | A2 | Rounding of the applicable percentage and the required contribution | **Verified November 30, 2026 (method approved: Form 8962).** % FPL drops the digits after the decimal point; the applicable figure has 4 decimals for that whole %; the required contribution is rounded to the nearest whole dollar (Form 8962 instructions, Worksheet 2 and lines 5, 7, 8a). The 2026 Table 2 is not yet published: until it is, the figure is the straight-line value at the whole % rounded to 4 decimals, which is how the 2025 table reads. Check against the published 2026 table | R05, HY2, HY2-S, HY4, HY7 |
 | A3 | Benchmark (second-lowest-cost silver) premium | **Closed November 30, 2026: input by design (D8).** The benchmark is a user-entered input at launch; with no value, the app gives no credit estimate and shows the missing input. The cases use fixed test inputs ($24,000 for 2 people, $12,000 for 1). Real values depend on the rating area, ages and year. An app data source for benchmark premiums is a Later candidate in the PRD | R05, HY2, HY4, HY7 |
 | A4 | MAGI definition for IRMAA and for the premium tax credit | **Closed November 30, 2026 (engine builds both).** Credit MAGI = AGI + tax-exempt interest + non-taxable Social Security + excluded foreign earned income (HealthCare.gov; IRS MAGI page). IRMAA MAGI = AGI + tax-exempt interest + the other tax-exempt items in 20 CFR 418.1010(b)(6), not non-taxable Social Security. Launch supports AGI, tax-exempt interest and non-taxable Social Security; foreign, U.S. territory and savings-bond tuition items, and dependents who must file, are unsupported and shown as a warning. R08 tests the difference. R05 and R06 still take MAGI as an input to test one rule each | R05, R06, R08 |
-| A5 | First RMD deadline (required beginning date) | The first RMD is for the year the owner reaches the applicable age. The April 1 deadline of the next year changes the payment date, not the RMD year. Not verified from the current Pub 590-B | R07 |
+| A5 | First RMD deadline (required beginning date) | **Verified November 30, 2026.** The first RMD is for the year the owner reaches the applicable age and may be paid by April 1 of the next year; that next year then has two RMDs, each taxed in the year paid (IRS RMD topics page). **Engine (approved):** pay the first RMD in its own year by default; the user can choose to delay it to April 1. R07-d tests the delay | R07 |
 | A6 | Uniform Lifetime Table applicability | The current eCFR table applies to 2026 and later distribution years | R07 |
 | A7 | Enhanced senior deduction phaseout rate | Not used. R01-b keeps MAGI below the phaseout start (C2-P05) | R01 |
 
@@ -182,6 +182,13 @@ RMD = prior December 31 balance ÷ Uniform Lifetime Table period for the owner's
   - R07-b and R07-c use the current table for a future year (A6). Store the table version with each result.
   - C7-P01 is *Pending* for the 1959 birth year. Add a 1959 case when the final regulations are out.
   - See A5 for the first-year deadline.
+
+### R07-d: First RMD delayed to April 1 (A5)
+
+- **Inputs:** As R07-a (born 1953, first RMD year 2026, RMD $18,867.92). The user chooses to delay the first RMD to April 1, 2027. December 31, 2026 balance (input; it includes the unpaid first RMD): $520,000. Period at age 74: 25.5 (C7-P07).
+- **Steps:** 2027 RMD = 520,000 ÷ 25.5 = 20,392.16. RMD income in 2026 = 0. RMD income in 2027 = 18,867.92 + 20,392.16.
+- **Expected:** 2026 RMD income **$0**. 2027 RMD income **$39,260.08** (two distributions).
+- **Notes:** The case gives the December 31, 2026 balance as an input, so it does not depend on investment growth. The engine must keep the RMD year (2026) and the payment and tax year (2027) as two fields. It must not say which choice is better (D15).
 
 ## R08: Two MAGI measures in one year (2026)
 
@@ -377,6 +384,8 @@ Opened for this document (values in the category tables):
 - SSA, 20 CFR 418.1010(b)(6), IRMAA MAGI (reviewed August 20, 2026; opened November 30, 2026, for A4): https://www.ssa.gov/OP_Home/cfr20/418/418-1010.htm
 - HealthCare.gov, Modified Adjusted Gross Income (MAGI) (opened November 30, 2026, for A4): https://www.healthcare.gov/glossary/modified-adjusted-gross-income-magi/
 - IRS, Modified adjusted gross income (updated November 27, 2026; opened November 30, 2026, for A4): https://www.irs.gov/credits-deductions/modified-adjusted-gross-income
+- IRS, Retirement topics: Required minimum distributions (updated April 8, 2026; opened November 30, 2026, for A5): https://www.irs.gov/retirement-plans/plan-participant-employee/retirement-topics-required-minimum-distributions-rmds
+- IRS, RMD comparison chart: IRAs vs. defined contribution plans (marked historical; updated November 13, 2026; opened November 30, 2026, for A5 and A10): https://www.irs.gov/retirement-plans/rmd-comparison-chart-iras-vs-defined-contribution-plans
 - CMS 2026 Medicare Parts A & B premiums and deductibles fact sheet: https://www.cms.gov/newsroom/fact-sheets/2026-medicare-parts-b-premiums-deductibles
 - 26 U.S.C. §86 (Cornell LII): https://www.law.cornell.edu/uscode/text/26/86
 - 26 CFR 1.401(a)(9)-9(c), Uniform Lifetime Table (eCFR): https://www.ecfr.gov/current/title-26/chapter-I/subchapter-A/part-1/subject-group-ECFR6f8c3724b50e44d/section-1.401(a)(9)-9
