@@ -35,7 +35,7 @@ These items are in the cases but are not verified from an opened primary source.
 | # | Item | What the cases assume | Used in |
 |---|---|---|---|
 | A1 | Poverty guideline year for the 2026 premium tax credit | **Verified November 30, 2026.** The credit uses the guidelines in effect on the first day of the open enrollment period before the coverage year (26 CFR 1.36B-1(h)). Open enrollment for 2026 coverage started November 1, 2025, so the 2025 guidelines (C5-P21) apply | R05 |
-| A2 | Rounding of the applicable percentage and the required contribution | No rounding until the final cent | R05 |
+| A2 | Rounding of the applicable percentage and the required contribution | **Verified November 30, 2026 (method approved: Form 8962).** % FPL drops the digits after the decimal point; the applicable figure has 4 decimals for that whole %; the required contribution is rounded to the nearest whole dollar (Form 8962 instructions, Worksheet 2 and lines 5, 7, 8a). The 2026 Table 2 is not yet published: until it is, the figure is the straight-line value at the whole % rounded to 4 decimals, which is how the 2025 table reads. Check against the published 2026 table | R05, HY2, HY2-S, HY4, HY7 |
 | A3 | Benchmark (second-lowest-cost silver) premium | A fixed input of $24,000 a year. Real values depend on the rating area and ages | R05 |
 | A4 | MAGI definition for IRMAA and for the premium tax credit | Given directly as an input. The cases do not build MAGI from AGI | R05, R06 |
 | A5 | First RMD deadline (required beginning date) | The first RMD is for the year the owner reaches the applicable age. The April 1 deadline of the next year changes the payment date, not the RMD year. Not verified from the current Pub 590-B | R07 |
@@ -136,19 +136,19 @@ All cases are for one person. The ratios are exact, so the Form 8606 rounding ru
 
 Household of 2. Poverty line $21,150 (C5-P21, see A1). Benchmark premium $24,000 a year (A3). MAGI is an input (A4).
 
-Steps: % FPL = MAGI ÷ 21,150. Applicable % = initial % + (final % − initial %) × (position in the band). Required contribution = applicable % × MAGI. Credit = benchmark premium − required contribution, not less than zero.
+Steps (Form 8962 method, A2): % FPL = MAGI ÷ 21,150 × 100, digits after the decimal point dropped. Applicable figure = initial % + (final % − initial %) × (position in the band), at that whole %, to 4 decimals. Required contribution = applicable figure × MAGI, rounded to the nearest whole dollar. Credit = benchmark premium − required contribution, not less than zero.
 
 | ID | MAGI | % FPL | Applicable % | Required contribution | Expected credit |
 |---|---|---|---|---|---|
-| R05-a | 58,162.50 | 275% | 8.44 + (9.96 − 8.44) × 0.5 = 9.20% | 5,350.95 | **$18,649.05** |
-| R05-b | 84,600.00 | 400% | 9.96% | 8,426.16 | **$15,573.84** |
+| R05-a | 58,162.50 | 275% | 8.44 + (9.96 − 8.44) × 0.5 = 9.20% (0.0920) | 5,351 (5,350.95 rounded) | **$18,649** |
+| R05-b | 84,600.00 | 400% | 9.96% (0.0996) | 8,426 (8,426.16 rounded) | **$15,574** |
 | R05-c | 84,601.00 | above 400% | Not eligible | — | **$0** |
 
 - **Parameters:** C5-P17, C5-P18, C5-P19, C5-P21.
 - **Notes:**
-  - R05-b and R05-c show the cliff: $1 more MAGI removes $15,573.84 of credit. The engine must show this effect. It must not suggest a way to reduce MAGI (D15).
+  - R05-b and R05-c show the cliff: $1 more MAGI removes $15,574 of credit. The engine must show this effect. It must not suggest a way to reduce MAGI (D15).
   - With no repayment cap (C5-P19), the full advance credit is repaid if final MAGI is above 400%.
-  - See A2 for rounding.
+  - Rounding follows A2 (Form 8962 method).
 
 ## R06: Medicare IRMAA (2026 premiums)
 
@@ -226,14 +226,14 @@ H1 taxable account basis ratio: $120,000 ÷ $200,000 = 60%. So a sale with proce
 | ID | Year | Filing | What it tests | Expected federal tax | Expected credit / IRMAA | Expected cash result |
 |---|---|---|---|---|---|---|
 | HY1 | 2030 | MFJ | Staggered retirement: wages + 401(k) withdrawal | 8,840.00 | Employer coverage | +3,275.00 |
-| HY2 | 2032 | MFJ | Pre-Medicare gap year: three account types, 0% gains band, credit for 2 | 467.50 | Credit 19,537.35 | +1,944.85 |
-| HY2-S | 2032 | MFJ | HY2 with a solved IRA withdrawal (D11 loop) | 2,198.99 | Credit 17,009.08 | 0.00 |
+| HY2 | 2032 | MFJ | Pre-Medicare gap year: three account types, 0% gains band, credit for 2 | 467.50 | Credit 19,537 | +1,944.50 |
+| HY2-S | 2032 | MFJ | HY2 with a solved IRA withdrawal (D11 loop) | 2,199.00 | Credit 17,009 | 0.00 |
 | HY3 | 2032 | MFJ | HY2 + $40,000 Roth conversion | 4,865.00 | Credit 0 (above 400% FPL) | −21,990.00 |
-| HY4 | 2033 | MFJ | A on Medicare, B on the Marketplace; IRMAA lookback | 302.50 | Credit 7,537.35; IRMAA tier 1 for A | −6,473.35 |
+| HY4 | 2033 | MFJ | A on Medicare, B on the Marketplace; IRMAA lookback | 302.50 | Credit 7,537; IRMAA tier 1 for A | −6,473.70 |
 | HY5 | 2038 | MFJ | Both on Social Security and Medicare | 1,597.00 | No IRMAA | +4,933.40 |
 | HY5-b | 2038 | MFJ | HY5 + $10,000 more 401(k) withdrawal | 3,640.40 | No IRMAA | +12,890.00 |
 | HY6 | 2043 | MFJ | A's first RMD | 147.00 | No IRMAA | +24,383.40 |
-| HY7 | 2031 | Single | Individual, pre-Medicare, credit for 1 | 2,494.00 | Credit 7,323.78 | +11,779.78 |
+| HY7 | 2031 | Single | Individual, pre-Medicare, credit for 1 | 2,494.00 | Credit 7,324 | +11,780.00 |
 
 ### HY1: staggered retirement year (2030)
 
@@ -251,9 +251,9 @@ H1 taxable account basis ratio: $120,000 ÷ $200,000 = 60%. So a sale with proce
 - **Steps:**
   1. Gain = 0.4 × 40,000 = 16,000. Ordinary income = 36,875.
   2. Ordinary taxable = 36,875 − 32,200 = 4,675. Tax = 10% × 4,675 = 467.50. Gains fill taxable income from 4,675 to 20,675: all at 0%.
-  3. MAGI = 36,875 + 16,000 = 52,875 = 250% of 21,150. Applicable % = 8.44. Required contribution = 4,462.65. Credit = 24,000 − 4,462.65 = 19,537.35.
-  4. Cash in = 15,000 + 40,000 + 36,875 = 91,875. Cash out = 85,000 + 467.50 + 4,462.65 (premium after credit) = 89,930.15.
-- **Expected:** Tax $467.50. Credit $19,537.35. Cash result +$1,944.85.
+  3. MAGI = 36,875 + 16,000 = 52,875 = 250% of 21,150. Applicable figure 0.0844. Required contribution = 4,462.65, rounded to 4,463 (A2). Credit = 24,000 − 4,463 = 19,537.
+  4. Cash in = 15,000 + 40,000 + 36,875 = 91,875. Cash out = 85,000 + 467.50 + 4,463 (premium after credit) = 89,930.50.
+- **Expected:** Tax $467.50. Credit $19,537. Cash result +$1,944.50.
 - **Parameters:** C2-P01, C2-P12, C2-P25, C5-P17, C5-P18, C5-P21.
 - **Notes:** MAGI is exactly at a band edge (250%). Both bands give 8.44% there, so the engine must give the same result from either side.
 
@@ -262,21 +262,21 @@ H1 taxable account basis ratio: $120,000 ÷ $200,000 = 60%. So a sale with proce
 - **Inputs:** As HY2, but no cash withdrawal. The taxable sale ($40,000 proceeds) is fixed. B's IRA withdrawal W is solved so that the cash result is zero. Order assumption: the IRA fills the remaining need.
 - **Steps:**
   1. Need: 85,000 + tax(W) + contribution(W) = 40,000 + W.
-  2. In the solution range, tax(W) = 10% × (W − 32,200) and MAGI = W + 16,000 is between 300% and 400% FPL, so contribution(W) = 9.96% × (W + 16,000).
-  3. So 85,000 − 3,220 + 1,593.60 − 40,000 = W × (1 − 0.10 − 0.0996). W = 43,373.60 ÷ 0.8004 = 54,189.905…
-  4. Round W to the cent: 54,189.91. Check: MAGI 70,189.91 is 331.9% FPL (in the flat band); ordinary taxable 21,989.91 is in the 10% bracket. Tax 2,198.99; contribution 6,990.92; credit 17,009.08. Cash in 94,189.91 = cash out 94,189.91.
-- **Expected:** W = $54,189.91. Tax $2,198.99. Credit $17,009.08. Cash result $0.00.
+  2. In the solution range, tax(W) = 10% × (W − 32,200) and MAGI = W + 16,000 is between 300% and 400% FPL, so contribution(W) = 0.0996 × (W + 16,000), rounded to the nearest whole dollar (A2).
+  3. Without the rounding: 85,000 − 3,220 + 1,593.60 − 40,000 = W × (1 − 0.10 − 0.0996). W = 43,373.60 ÷ 0.8004 = 54,189.905…
+  4. With the rounding, the smallest W to the cent that gives a cash result of zero or more is 54,190.00. Check: MAGI 70,190.00 is 331% FPL (in the flat band); ordinary taxable 21,990.00 is in the 10% bracket. Tax 2,199.00; contribution 6,990.92, rounded to 6,991; credit 17,009. Cash in 94,190.00 = cash out 94,190.00. At W = 54,189.99 the result is −$0.01.
+- **Expected:** W = $54,190.00. Tax $2,199.00. Credit $17,009. Cash result $0.00.
 - **Fixed-point check** (start W = 45,000; next W = 45,000 + tax + contribution):
 
   | Iteration | W in | Tax | Contribution | W out |
   |---|---|---|---|---|
-  | 1 | 45,000.00 | 1,280.00 | 5,860.79 | 52,140.79 |
-  | 2 | 52,140.79 | 1,994.08 | 6,786.82 | 53,780.90 |
-  | 3 | 53,780.90 | 2,158.09 | 6,950.18 | 54,108.27 |
-  | 4 | 54,108.27 | 2,190.83 | 6,982.78 | 54,173.61 |
-  | 5 | 54,173.61 | 2,197.36 | 6,989.29 | 54,186.65 |
+  | 1 | 45,000.00 | 1,280.00 | 5,856 | 52,136.00 |
+  | 2 | 52,136.00 | 1,993.60 | 6,786 | 53,779.60 |
+  | 3 | 53,779.60 | 2,157.96 | 6,950 | 54,107.96 |
+  | 4 | 54,107.96 | 2,190.80 | 6,983 | 54,173.80 |
+  | 5 | 54,173.80 | 2,197.38 | 6,989 | 54,186.38 |
 
-  The loop converges toward 54,189.91. Each pass closes about 80% of the remaining gap. The tolerance and the iteration cap are for the TAD (D11); this table only checks the direction and the end value.
+  The loop reaches 54,190.00 at iteration 8 and stays there. In iteration 1, % FPL is 288 and the applicable figure is 0.0960 (A2). Each pass closes about 80% of the remaining gap. The tolerance and the iteration cap are for the TAD (D11); this table only checks the direction and the end value.
 - **Parameters:** as HY2.
 - **Notes:** In iteration 1, MAGI is 61,000 (288% FPL, sloped band). From iteration 2 it is in the flat band. An engine that uses the band from the first pass only gives a wrong result.
 
@@ -288,7 +288,7 @@ H1 taxable account basis ratio: $120,000 ÷ $200,000 = 60%. So a sale with proce
   2. MAGI = 92,875 = 439% FPL. Above 400%: credit 0. Premium paid = 24,000.
   3. Cash in = 91,875 (the conversion is not cash). Cash out = 85,000 + 4,865 + 24,000 = 113,865.
 - **Expected:** Tax $4,865.00. Credit $0. Cash result −$21,990.00.
-- **Difference from HY2:** tax +$4,397.50; credit −$19,537.35; total +$23,934.85 for the year.
+- **Difference from HY2:** tax +$4,397.50; credit −$19,537; total +$23,934.50 for the year.
 - **Parameters:** C2-P01, C2-P12, C2-P23, C2-P25, C5-P17, C5-P18, C5-P19, C5-P21.
 - **Notes:** The case shows the cost in the conversion year only. It does not show later-year effects and does not say whether the conversion is a good choice (D15). A later household-projection case (not in this document) is necessary for multi-year effects.
 
@@ -298,10 +298,10 @@ H1 taxable account basis ratio: $120,000 ÷ $200,000 = 60%. So a sale with proce
 - **Steps:**
   1. Deduction = 32,200 + 1,650 (A only is 65+; the enhanced senior deduction ended after 2028) = 33,850.
   2. Ordinary taxable = 36,875 − 33,850 = 3,025. Tax = 302.50. Gain 16,000 at 0%.
-  3. MAGI 2033 = 52,875 = 250% FPL. Contribution = 4,462.65. Credit = 12,000 − 4,462.65 = 7,537.35.
+  3. MAGI 2033 = 52,875 = 250% FPL. Contribution = 4,462.65, rounded to 4,463 (A2). Credit = 12,000 − 4,463 = 7,537.
   4. IRMAA for A uses 2031 MAGI $225,000: tier 1. A's Part B = 284.10 × 12 = 3,409.20. Part D adjustment = 14.50 × 12 = 174.00.
-  5. Cash in = 86,875. Cash out = 85,000 + 302.50 + 4,462.65 + 3,409.20 + 174.00 = 93,348.35.
-- **Expected:** Tax $302.50. Credit $7,537.35. A's IRMAA: tier 1 ($81.20 Part B + $14.50 Part D a month). Cash result −$6,473.35.
+  5. Cash in = 86,875. Cash out = 85,000 + 302.50 + 4,463 + 3,409.20 + 174.00 = 93,348.70.
+- **Expected:** Tax $302.50. Credit $7,537. A's IRMAA: tier 1 ($81.20 Part B + $14.50 Part D a month). Cash result −$6,473.70.
 - **Parameters:** C2-P01, C2-P04, C2-P20, C2-P25, C2-P26, C5-P07, C5-P10, C5-P17, C5-P21.
 - **Notes:** IRMAA comes from a work year, not from 2033 income. A life-changing-event appeal (work stoppage) can change this. Not modeled.
 
@@ -342,9 +342,9 @@ H1 taxable account basis ratio: $120,000 ÷ $200,000 = 60%. So a sale with proce
 - **Inputs:** Variant H1-S: one adult, born 1968 (63), single filer, retired in 2030. No Social Security. Marketplace coverage all year; household of 1; benchmark premium $12,000 (input). Spending $50,000 (input). Withdrawals: cash $10,000; taxable sale proceeds $20,000 (basis ratio 60%, gain 8,000); 401(k) $38,950.
 - **Steps:**
   1. Ordinary taxable = 38,950 − 16,100 = 22,850. Tax = 1,240 + 12% × 10,450 = 2,494. Taxable income 30,850 is below 49,450, so the gain is at 0%.
-  2. MAGI = 46,950 = 300% of 15,650. Applicable % = 9.96. Contribution = 4,676.22. Credit = 12,000 − 4,676.22 = 7,323.78.
-  3. Cash in = 10,000 + 20,000 + 38,950 = 68,950. Cash out = 50,000 + 2,494 + 4,676.22 = 57,170.22.
-- **Expected:** Tax $2,494.00. Credit $7,323.78. Cash result +$11,779.78.
+  2. MAGI = 46,950 = 300% of 15,650. Applicable figure 0.0996. Contribution = 4,676.22, rounded to 4,676 (A2). Credit = 12,000 − 4,676 = 7,324.
+  3. Cash in = 10,000 + 20,000 + 38,950 = 68,950. Cash out = 50,000 + 2,494 + 4,676 = 57,170.00.
+- **Expected:** Tax $2,494.00. Credit $7,324. Cash result +$11,780.00.
 - **Parameters:** C2-P02, C2-P12, C2-P25, C5-P17, C5-P18, C5-P21.
 
 ## Sources
@@ -357,6 +357,8 @@ Opened for this document (values in the category tables):
 - 26 CFR 1.36B-1(h), federal poverty line definition (Cornell LII mirror; the eCFR page blocks automated reading; opened November 30, 2026, for A1): https://www.law.cornell.edu/cfr/text/26/1.36B-1
 - CMS, Plan Year 2026 Marketplace Plans and Prices fact sheet (open enrollment November 1, 2025 – January 15, 2026; opened November 30, 2026, for A1): https://www.cms.gov/newsroom/fact-sheets/plan-year-2026-marketplace-plans-prices-fact-sheet
 - Federal Register, 2025 HHS poverty guidelines, 90 FR 5917 (January 17, 2025; opened November 30, 2026, for A1): https://www.govinfo.gov/content/pkg/FR-2025-01-17/html/2025-01377.htm
+- IRS, Instructions for Form 8962 (2025), Worksheet 2 and lines 5, 7, 8a (opened November 30, 2026, for A2): https://www.irs.gov/instructions/i8962
+- IRS, draft Form 8962 (2026), lines 5, 7, 8a, 8b (opened November 30, 2026, for A2): https://www.irs.gov/pub/irs-dft/f8962--dft.pdf
 - CMS 2026 Medicare Parts A & B premiums and deductibles fact sheet: https://www.cms.gov/newsroom/fact-sheets/2026-medicare-parts-b-premiums-deductibles
 - 26 U.S.C. §86 (Cornell LII): https://www.law.cornell.edu/uscode/text/26/86
 - 26 CFR 1.401(a)(9)-9(c), Uniform Lifetime Table (eCFR): https://www.ecfr.gov/current/title-26/chapter-I/subchapter-A/part-1/subject-group-ECFR6f8c3724b50e44d/section-1.401(a)(9)-9
@@ -366,4 +368,4 @@ Opened but not usable for the needed text: IRS Pub 590-B web page (the 2025 edit
 
 Part 2 uses no new sources; the H1 inputs are test data from the competitor walkthroughs.
 
-All arithmetic in this document was checked with a script on November 29, 2026.
+All arithmetic in this document was checked with a script on November 29, 2026. The premium-tax-credit results were recalculated with the Form 8962 method (A2) and checked with a script on November 30, 2026.
