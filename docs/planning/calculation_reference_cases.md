@@ -264,7 +264,7 @@ H1 taxable account basis ratio: $120,000 ÷ $200,000 = 60%. So a sale with proce
 | # | Item | What the cases assume | Used in |
 |---|---|---|---|
 | A8 | Coverage months and claim months | **Closed November 30, 2026 (engine derives; user can override).** The engine derives default benefit and coverage months from the birth date and the chosen start dates (C6-P22, C5-P22), and counts Social Security cash and taxable benefits by the month paid. The user can override the months for a year. HY4–HY6 keep full-year inputs; R09 tests the derivation | HY4, HY5, HY6, R09 |
-| A9 | Marketplace credit when one spouse has Medicare | Household income and family size still include both spouses. Only the Marketplace-enrolled spouse's benchmark premium counts | HY4 |
+| A9 | Marketplace credit when one spouse has Medicare | **Verified November 30, 2026.** Family size and household income use the tax family (both spouses on a joint return), whatever their coverage (26 CFR 1.36B-1(d), (e)). The benchmark covers only the coverage family: members enrolled in a Marketplace plan and not eligible for other minimum essential coverage for the full month (26 CFR 1.36B-3(b)(2), (c)(1), (f)). Medicare is minimum essential coverage (26 CFR 1.36B-2(c)(2)). **Engine (approved):** a person's credit months end at their first full month of Medicare eligibility, even if not enrolled, with a warning if they keep the Marketplace plan | HY4 |
 | A10 | RMD from a 401(k) | A's plan RMD uses the same Uniform Lifetime Table, is due for the year A reaches 75 (A is retired), and must come from the plan. Not verified from an opened source | HY6 |
 | A11 | Roth IRA withdrawals | Qualified distributions: not income and not in MAGI | HY6 |
 | A12 | Age 59½ rule | No withdrawal in these cases is before age 59½, so no additional tax applies. The additional-tax rule is not in the parameter tables | All |
@@ -418,6 +418,7 @@ Opened for this document (values in the category tables):
 - SSA, iClaim help: when benefits start (opened November 30, 2026, for A8): https://www.ssa.gov/help/iClaim_startBenefits.html
 - SSA blog, Get your Social Security benefit statement (SSA-1099) (January 30, 2025; opened November 30, 2026, for A8): https://www.ssa.gov/blog/en/posts/2025-01-30.html
 - Medicare.gov, When does Medicare coverage start? (opened November 30, 2026, for A8): https://www.medicare.gov/basics/get-started-with-medicare/sign-up/when-does-medicare-coverage-start
+- 26 CFR 1.36B-2(c)(2) and 1.36B-3(b), (c), (f) (Cornell LII mirror; opened November 30, 2026, for A9): https://www.law.cornell.edu/cfr/text/26/1.36B-2 and https://www.law.cornell.edu/cfr/text/26/1.36B-3
 - CMS 2026 Medicare Parts A & B premiums and deductibles fact sheet: https://www.cms.gov/newsroom/fact-sheets/2026-medicare-parts-b-premiums-deductibles
 - 26 U.S.C. §86 (Cornell LII): https://www.law.cornell.edu/uscode/text/26/86
 - 26 CFR 1.401(a)(9)-9(c), Uniform Lifetime Table (eCFR): https://www.ecfr.gov/current/title-26/chapter-I/subchapter-A/part-1/subject-group-ECFR6f8c3724b50e44d/section-1.401(a)(9)-9
