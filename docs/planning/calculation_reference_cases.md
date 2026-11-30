@@ -1,6 +1,6 @@
 # Calculation reference cases
 
-Status: **Parts 1 and 2 complete.** Part 1: single-rule cases R01–R08 (R08 added November 30, 2026). Part 2: household-year cases HY1–HY7, built from the Part 1 rules and the H1 test household.
+Status: **Parts 1 and 2 complete.** Part 1: single-rule cases R01–R09 (R01-d, R07-d, R08 and R09 added November 30, 2026). Part 2: household-year cases HY1–HY7, built from the Part 1 rules and the H1 test household.
 Last updated: November 29, 2026.
 
 ## Purpose
@@ -217,6 +217,20 @@ Tests A4: the premium tax credit and IRMAA use different MAGI measures. The diff
 - **Parameters:** C2-P01, C2-P20, C2-P25, C2-P27, C5-P17, C5-P18, C5-P21.
 - **Notes:** An engine that uses the IRMAA MAGI ($35,000, 165% FPL, figure 0.0491) for the credit gives a contribution of $1,719 and a credit of $22,281: $2,920 too high. The two measures must stay separate (D7).
 
+## R09: Start months in a transition year (A8)
+
+Tests how the engine derives months from dates. Inputs are test data.
+
+| ID | Birth date | Choice | Derivation | Expected |
+|---|---|---|---|---|
+| R09-a (Social Security) | July 20, 1964 | Claim at the earliest month; $2,000 a month (input) | Attains 62 on July 19, 2026, so is not 62 for all of July. First benefit month: August 2026. Paid one month later: September. 2026 payments: September–December (benefits for August–November). The December benefit is paid in January 2027 | 2026 cash and taxable benefits **$8,000** (4 payments) |
+| R09-a (Medicare) | July 20, 1964 | Signs up for Part B in April 2029 (before the birthday month) | Part B starts July 1, 2029. Base premium $202.90 (C5-P07; 2026 value under rule 1A) | 2029 Part B months **6**; premium **$1,217.40** |
+| R09-b (Social Security) | March 1, 1964 | Claim at the earliest month | Attains 62 on February 28, 2026, so is 62 for all of March. First benefit month: March 2026, paid in April | First benefit month **March 2026**; 2026 payments **9** |
+| R09-b (Medicare) | March 1, 1964 | Premium-free Part A | Birthday on the 1st: Part A starts the month before the 65th birthday | Part A start **February 1, 2029** |
+
+- **Parameters:** C5-P07, C5-P22, C6-P01, C6-P22.
+- **Notes:** The engine stores the dates; the annual row shows the month count. A user override replaces the derived month count for that year only and is shown as an override. Part B for a birthday on the 1st follows the sign-up table in C5-P22; the case does not test it.
+
 ## Part 2: household-year cases
 
 Each case is **one calendar year** for the H1 test household from the [competitor walkthroughs](../research/competitor_walkthroughs.md) (or a stated variant). The cases combine the Part 1 rules in one year, as the D11 shared annual layer must do.
@@ -249,7 +263,7 @@ H1 taxable account basis ratio: $120,000 ÷ $200,000 = 60%. So a sale with proce
 
 | # | Item | What the cases assume | Used in |
 |---|---|---|---|
-| A8 | Coverage months and claim months | Given as inputs (for example, "Medicare for all 12 months"). The cases do not derive them from birth dates or enrollment rules | HY4, HY5, HY6 |
+| A8 | Coverage months and claim months | **Closed November 30, 2026 (engine derives; user can override).** The engine derives default benefit and coverage months from the birth date and the chosen start dates (C6-P22, C5-P22), and counts Social Security cash and taxable benefits by the month paid. The user can override the months for a year. HY4–HY6 keep full-year inputs; R09 tests the derivation | HY4, HY5, HY6, R09 |
 | A9 | Marketplace credit when one spouse has Medicare | Household income and family size still include both spouses. Only the Marketplace-enrolled spouse's benchmark premium counts | HY4 |
 | A10 | RMD from a 401(k) | A's plan RMD uses the same Uniform Lifetime Table, is due for the year A reaches 75 (A is retired), and must come from the plan. Not verified from an opened source | HY6 |
 | A11 | Roth IRA withdrawals | Qualified distributions: not income and not in MAGI | HY6 |
@@ -400,6 +414,10 @@ Opened for this document (values in the category tables):
 - IRS, RMD comparison chart: IRAs vs. defined contribution plans (marked historical; updated November 13, 2026; opened November 30, 2026, for A5 and A10): https://www.irs.gov/retirement-plans/rmd-comparison-chart-iras-vs-defined-contribution-plans
 - Federal Register, T.D. 9930, updated life expectancy and distribution period tables, 85 FR 72472 (November 12, 2020; opened November 30, 2026, for A6): https://www.govinfo.gov/content/pkg/FR-2020-11-12/html/2020-24723.htm
 - IRS, draft 2026 Schedule 1-A (Form 1040), Parts I and V (created June 16, 2026; opened November 30, 2026, for A7): https://www.irs.gov/pub/irs-dft/f1040s1a--dft.pdf
+- SSA POMS RS 00615.015, How the day of birth affects benefits (opened November 30, 2026, for A8): https://secure.ssa.gov/POMS.NSF/LNX/0300615015
+- SSA, iClaim help: when benefits start (opened November 30, 2026, for A8): https://www.ssa.gov/help/iClaim_startBenefits.html
+- SSA blog, Get your Social Security benefit statement (SSA-1099) (January 30, 2025; opened November 30, 2026, for A8): https://www.ssa.gov/blog/en/posts/2025-01-30.html
+- Medicare.gov, When does Medicare coverage start? (opened November 30, 2026, for A8): https://www.medicare.gov/basics/get-started-with-medicare/sign-up/when-does-medicare-coverage-start
 - CMS 2026 Medicare Parts A & B premiums and deductibles fact sheet: https://www.cms.gov/newsroom/fact-sheets/2026-medicare-parts-b-premiums-deductibles
 - 26 U.S.C. §86 (Cornell LII): https://www.law.cornell.edu/uscode/text/26/86
 - 26 CFR 1.401(a)(9)-9(c), Uniform Lifetime Table (eCFR): https://www.ecfr.gov/current/title-26/chapter-I/subchapter-A/part-1/subject-group-ECFR6f8c3724b50e44d/section-1.401(a)(9)-9
@@ -409,4 +427,4 @@ Opened but not usable for the needed text: IRS Pub 590-B web page (the 2025 edit
 
 Part 2 uses no new sources; the H1 inputs are test data from the competitor walkthroughs.
 
-All arithmetic in this document was checked with a script on November 29, 2026. The premium-tax-credit results were recalculated with the Form 8962 method (A2), and R01-d and R08 were added; all were checked with a script on November 30, 2026.
+All arithmetic in this document was checked with a script on November 29, 2026. The premium-tax-credit results were recalculated with the Form 8962 method (A2), and R01-d, R07-d, R08 and R09 were added; all were checked with a script on November 30, 2026.

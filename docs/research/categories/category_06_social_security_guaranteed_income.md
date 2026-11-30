@@ -297,6 +297,7 @@ Values as checked November 20, 2026. They are snapshots: reverify each value aga
 | C6-P19 | QLAC latest payment start | First day of the month after the employee's 85th birthday | 2026 | [IRS Form 1098-Q instructions](https://www.irs.gov/instructions/i1098q) | Stable |
 | C6-P20 | Benefit computation years | Highest 35 years of wage-indexed covered earnings; missing years count as zero | 2026 | [SSA when you stop working](https://www.ssa.gov/benefits/retirement/planner/stopwork.html) | Stable |
 | C6-P21 | PBGC maximum monthly guarantee | Not yet recorded (varies by year, age and payment form) | — | [PBGC maximum monthly guarantee](https://www.pbgc.gov/workers-retirees/learn/guaranteed-benefits/monthly-maximum) | Annual |
+| C6-P22 | Age attainment, first month at 62, and payment timing | A person attains an age on the day before the birthday. Retirement benefits can start in the first month the person is 62 throughout the whole month (birthday on the 1st or 2nd: the birthday month; otherwise the next month). Benefits are paid in the month after they are due. The SSA-1099 shows the benefits received in the year | 2026 | [SSA POMS RS 00615.015](https://secure.ssa.gov/POMS.NSF/LNX/0300615015); [SSA iClaim help](https://www.ssa.gov/help/iClaim_startBenefits.html); [SSA blog, SSA-1099 (January 30, 2025)](https://www.ssa.gov/blog/en/posts/2025-01-30.html) | Stable |
 
 ### Concept notes for these parameters
 
