@@ -40,7 +40,7 @@ These items are in the cases but are not verified from an opened primary source.
 | A4 | MAGI definition for IRMAA and for the premium tax credit | **Closed November 30, 2026 (engine builds both).** Credit MAGI = AGI + tax-exempt interest + non-taxable Social Security + excluded foreign earned income (HealthCare.gov; IRS MAGI page). IRMAA MAGI = AGI + tax-exempt interest + the other tax-exempt items in 20 CFR 418.1010(b)(6), not non-taxable Social Security. Launch supports AGI, tax-exempt interest and non-taxable Social Security; foreign, U.S. territory and savings-bond tuition items, and dependents who must file, are unsupported and shown as a warning. R08 tests the difference. R05 and R06 still take MAGI as an input to test one rule each | R05, R06, R08 |
 | A5 | First RMD deadline (required beginning date) | **Verified November 30, 2026.** The first RMD is for the year the owner reaches the applicable age and may be paid by April 1 of the next year; that next year then has two RMDs, each taxed in the year paid (IRS RMD topics page). **Engine (approved):** pay the first RMD in its own year by default; the user can choose to delay it to April 1. R07-d tests the delay | R07 |
 | A6 | Uniform Lifetime Table applicability | **Verified November 30, 2026.** The current table applies to distribution years from 2022 (T.D. 9930). No automatic updates; a review is expected by about 2030 or after a new mortality study. For years after 2026 the cases use the current table as a test value (rule 1A); the engine stores the table version with each result | R07, HY6 |
-| A7 | Enhanced senior deduction phaseout rate | Not used. R01-b keeps MAGI below the phaseout start (C2-P05) | R01 |
+| A7 | Enhanced senior deduction phaseout rate | **Verified November 30, 2026 (draft 2026 Schedule 1-A).** 6% of MAGI above the C2-P05 start, per eligible person (C2-P28). This MAGI is a third measure: AGI + excluded foreign and possession income, without tax-exempt interest. R01-b stays below the start; R01-d tests the phaseout. Recheck against the final 2026 form | R01 |
 
 ## R01: Ordinary income tax
 
@@ -68,6 +68,18 @@ These items are in the cases but are not verified from an opened primary source.
 - **Steps:** Taxable income = 60,000 − 16,100 = 43,900. Tax = 10% × 12,400 + 12% × (43,900 − 12,400) = 1,240 + 3,780.
 - **Expected:** Taxable income $43,900. Tax $5,020.
 - **Parameters:** C2-P02, C2-P25.
+
+### R01-d: MFJ, both 65 or older, senior deduction phaseout (A7)
+
+- **Inputs:** Married filing jointly. Both spouses 65 or older, not blind, both with valid SSNs. Ordinary income $200,000. No excluded foreign or possession income, so senior-deduction MAGI = AGI = $200,000.
+- **Steps:**
+  1. Excess over the joint start (C2-P05) = 200,000 − 150,000 = 50,000. Reduction per person = 6% × 50,000 = 3,000 (C2-P28). Senior amount per person = 6,000 − 3,000 = 3,000.
+  2. Deductions = standard 32,200 + additional 2 × 1,650 + senior 2 × 3,000 = 41,500.
+  3. Taxable income = 200,000 − 41,500 = 158,500.
+  4. Tax = 2,480 + 12% × (100,800 − 24,800) + 22% × (158,500 − 100,800) = 2,480 + 9,120 + 12,694.
+- **Expected:** Deductions $41,500. Taxable income $158,500. Tax **$24,294**.
+- **Parameters:** C2-P01, C2-P04, C2-P05, C2-P25, C2-P26, C2-P28.
+- **Notes:** The senior amount reaches $0 at MAGI $250,000 (MFJ, both eligible) or $175,000 (single). The deduction is not available after 2028 (C2-P04).
 
 ## R02: Long-term capital gains stacking
 
@@ -387,6 +399,7 @@ Opened for this document (values in the category tables):
 - IRS, Retirement topics: Required minimum distributions (updated April 8, 2026; opened November 30, 2026, for A5): https://www.irs.gov/retirement-plans/plan-participant-employee/retirement-topics-required-minimum-distributions-rmds
 - IRS, RMD comparison chart: IRAs vs. defined contribution plans (marked historical; updated November 13, 2026; opened November 30, 2026, for A5 and A10): https://www.irs.gov/retirement-plans/rmd-comparison-chart-iras-vs-defined-contribution-plans
 - Federal Register, T.D. 9930, updated life expectancy and distribution period tables, 85 FR 72472 (November 12, 2020; opened November 30, 2026, for A6): https://www.govinfo.gov/content/pkg/FR-2020-11-12/html/2020-24723.htm
+- IRS, draft 2026 Schedule 1-A (Form 1040), Parts I and V (created June 16, 2026; opened November 30, 2026, for A7): https://www.irs.gov/pub/irs-dft/f1040s1a--dft.pdf
 - CMS 2026 Medicare Parts A & B premiums and deductibles fact sheet: https://www.cms.gov/newsroom/fact-sheets/2026-medicare-parts-b-premiums-deductibles
 - 26 U.S.C. §86 (Cornell LII): https://www.law.cornell.edu/uscode/text/26/86
 - 26 CFR 1.401(a)(9)-9(c), Uniform Lifetime Table (eCFR): https://www.ecfr.gov/current/title-26/chapter-I/subchapter-A/part-1/subject-group-ECFR6f8c3724b50e44d/section-1.401(a)(9)-9
@@ -396,4 +409,4 @@ Opened but not usable for the needed text: IRS Pub 590-B web page (the 2025 edit
 
 Part 2 uses no new sources; the H1 inputs are test data from the competitor walkthroughs.
 
-All arithmetic in this document was checked with a script on November 29, 2026. The premium-tax-credit results were recalculated with the Form 8962 method (A2), and R08 was added; both were checked with a script on November 30, 2026.
+All arithmetic in this document was checked with a script on November 29, 2026. The premium-tax-credit results were recalculated with the Form 8962 method (A2), and R01-d and R08 were added; all were checked with a script on November 30, 2026.
