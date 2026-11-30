@@ -1,6 +1,6 @@
 # Calculation reference cases
 
-Status: **Parts 1 and 2 complete.** Part 1: single-rule cases R01–R07. Part 2: household-year cases HY1–HY7, built from the Part 1 rules and the H1 test household.
+Status: **Parts 1 and 2 complete.** Part 1: single-rule cases R01–R08 (R08 added November 30, 2026). Part 2: household-year cases HY1–HY7, built from the Part 1 rules and the H1 test household.
 Last updated: November 29, 2026.
 
 ## Purpose
@@ -37,7 +37,7 @@ These items are in the cases but are not verified from an opened primary source.
 | A1 | Poverty guideline year for the 2026 premium tax credit | **Verified November 30, 2026.** The credit uses the guidelines in effect on the first day of the open enrollment period before the coverage year (26 CFR 1.36B-1(h)). Open enrollment for 2026 coverage started November 1, 2025, so the 2025 guidelines (C5-P21) apply | R05 |
 | A2 | Rounding of the applicable percentage and the required contribution | **Verified November 30, 2026 (method approved: Form 8962).** % FPL drops the digits after the decimal point; the applicable figure has 4 decimals for that whole %; the required contribution is rounded to the nearest whole dollar (Form 8962 instructions, Worksheet 2 and lines 5, 7, 8a). The 2026 Table 2 is not yet published: until it is, the figure is the straight-line value at the whole % rounded to 4 decimals, which is how the 2025 table reads. Check against the published 2026 table | R05, HY2, HY2-S, HY4, HY7 |
 | A3 | Benchmark (second-lowest-cost silver) premium | **Closed November 30, 2026: input by design (D8).** The benchmark is a user-entered input at launch; with no value, the app gives no credit estimate and shows the missing input. The cases use fixed test inputs ($24,000 for 2 people, $12,000 for 1). Real values depend on the rating area, ages and year. An app data source for benchmark premiums is a Later candidate in the PRD | R05, HY2, HY4, HY7 |
-| A4 | MAGI definition for IRMAA and for the premium tax credit | Given directly as an input. The cases do not build MAGI from AGI | R05, R06 |
+| A4 | MAGI definition for IRMAA and for the premium tax credit | **Closed November 30, 2026 (engine builds both).** Credit MAGI = AGI + tax-exempt interest + non-taxable Social Security + excluded foreign earned income (HealthCare.gov; IRS MAGI page). IRMAA MAGI = AGI + tax-exempt interest + the other tax-exempt items in 20 CFR 418.1010(b)(6), not non-taxable Social Security. Launch supports AGI, tax-exempt interest and non-taxable Social Security; foreign, U.S. territory and savings-bond tuition items, and dependents who must file, are unsupported and shown as a warning. R08 tests the difference. R05 and R06 still take MAGI as an input to test one rule each | R05, R06, R08 |
 | A5 | First RMD deadline (required beginning date) | The first RMD is for the year the owner reaches the applicable age. The April 1 deadline of the next year changes the payment date, not the RMD year. Not verified from the current Pub 590-B | R07 |
 | A6 | Uniform Lifetime Table applicability | The current eCFR table applies to 2026 and later distribution years | R07 |
 | A7 | Enhanced senior deduction phaseout rate | Not used. R01-b keeps MAGI below the phaseout start (C2-P05) | R01 |
@@ -182,6 +182,21 @@ RMD = prior December 31 balance ÷ Uniform Lifetime Table period for the owner's
   - R07-b and R07-c use the current table for a future year (A6). Store the table version with each result.
   - C7-P01 is *Pending* for the 1959 birth year. Add a 1959 case when the final regulations are out.
   - See A5 for the first-year deadline.
+
+## R08: Two MAGI measures in one year (2026)
+
+Tests A4: the premium tax credit and IRMAA use different MAGI measures. The difference is non-taxable Social Security.
+
+- **Inputs:** MFJ, both under 65. Marketplace coverage for both all year; household of 2; benchmark premium $24,000 (A3). Social Security benefits $24,000 (one spouse). Traditional IRA withdrawal $28,000 (no basis). Tax-exempt interest $2,000. Standard deduction.
+- **Steps:**
+  1. Taxable benefits (R03 rule): provisional income = 28,000 + 2,000 + ½ × 24,000 = 42,000. Between the base and the adjusted base (C2-P27): taxable = min(12,000, ½ × (42,000 − 32,000)) = 5,000. Non-taxable benefits = 19,000.
+  2. AGI = 28,000 + 5,000 = 33,000. Taxable income = 33,000 − 32,200 = 800. Tax = 10% × 800 = 80.
+  3. IRMAA MAGI = AGI + tax-exempt interest = 35,000. SSA uses it for the 2028 premium year (C2-P20).
+  4. Credit MAGI = AGI + tax-exempt interest + non-taxable benefits = 33,000 + 2,000 + 19,000 = 54,000.
+  5. Credit (R05 rule, A2 method): 54,000 ÷ 21,150 = 255.3% → 255. Applicable figure = 8.44 + 1.52 × 5 ÷ 50 = 8.592% → 0.0859. Contribution = 4,638.60 → 4,639. Credit = 24,000 − 4,639 = 19,361.
+- **Expected:** Taxable benefits $5,000. AGI $33,000. Tax $80. IRMAA MAGI $35,000. Credit MAGI $54,000. Credit **$19,361**.
+- **Parameters:** C2-P01, C2-P20, C2-P25, C2-P27, C5-P17, C5-P18, C5-P21.
+- **Notes:** An engine that uses the IRMAA MAGI ($35,000, 165% FPL, figure 0.0491) for the credit gives a contribution of $1,719 and a credit of $22,281: $2,920 too high. The two measures must stay separate (D7).
 
 ## Part 2: household-year cases
 
@@ -359,6 +374,9 @@ Opened for this document (values in the category tables):
 - Federal Register, 2025 HHS poverty guidelines, 90 FR 5917 (January 17, 2025; opened November 30, 2026, for A1): https://www.govinfo.gov/content/pkg/FR-2025-01-17/html/2025-01377.htm
 - IRS, Instructions for Form 8962 (2025), Worksheet 2 and lines 5, 7, 8a (opened November 30, 2026, for A2): https://www.irs.gov/instructions/i8962
 - IRS, draft Form 8962 (2026), lines 5, 7, 8a, 8b (opened November 30, 2026, for A2): https://www.irs.gov/pub/irs-dft/f8962--dft.pdf
+- SSA, 20 CFR 418.1010(b)(6), IRMAA MAGI (reviewed August 20, 2026; opened November 30, 2026, for A4): https://www.ssa.gov/OP_Home/cfr20/418/418-1010.htm
+- HealthCare.gov, Modified Adjusted Gross Income (MAGI) (opened November 30, 2026, for A4): https://www.healthcare.gov/glossary/modified-adjusted-gross-income-magi/
+- IRS, Modified adjusted gross income (updated November 27, 2026; opened November 30, 2026, for A4): https://www.irs.gov/credits-deductions/modified-adjusted-gross-income
 - CMS 2026 Medicare Parts A & B premiums and deductibles fact sheet: https://www.cms.gov/newsroom/fact-sheets/2026-medicare-parts-b-premiums-deductibles
 - 26 U.S.C. §86 (Cornell LII): https://www.law.cornell.edu/uscode/text/26/86
 - 26 CFR 1.401(a)(9)-9(c), Uniform Lifetime Table (eCFR): https://www.ecfr.gov/current/title-26/chapter-I/subchapter-A/part-1/subject-group-ECFR6f8c3724b50e44d/section-1.401(a)(9)-9
@@ -368,4 +386,4 @@ Opened but not usable for the needed text: IRS Pub 590-B web page (the 2025 edit
 
 Part 2 uses no new sources; the H1 inputs are test data from the competitor walkthroughs.
 
-All arithmetic in this document was checked with a script on November 29, 2026. The premium-tax-credit results were recalculated with the Form 8962 method (A2) and checked with a script on November 30, 2026.
+All arithmetic in this document was checked with a script on November 29, 2026. The premium-tax-credit results were recalculated with the Form 8962 method (A2), and R08 was added; both were checked with a script on November 30, 2026.
