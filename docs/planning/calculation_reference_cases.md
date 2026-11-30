@@ -1,6 +1,6 @@
 # Calculation reference cases
 
-Status: **Parts 1 and 2 complete.** Part 1: single-rule cases R01–R09 (R01-d, R07-d, R08 and R09 added November 30, 2026). Part 2: household-year cases HY1–HY7, built from the Part 1 rules and the H1 test household.
+Status: **Parts 1 and 2 complete.** Part 1: single-rule cases R01–R10 (R01-d, R07-d, R08, R09 and R10 added November 30, 2026). Part 2: household-year cases HY1–HY7, built from the Part 1 rules and the H1 test household.
 Last updated: November 29, 2026.
 
 ## Purpose
@@ -231,6 +231,20 @@ Tests how the engine derives months from dates. Inputs are test data.
 - **Parameters:** C5-P07, C5-P22, C6-P01, C6-P22.
 - **Notes:** The engine stores the dates; the annual row shows the month count. A user override replaces the derived month count for that year only and is shown as an override. Part B for a birthday on the 1st follows the sign-up table in C5-P22; the case does not test it.
 
+## R10: Early withdrawals before 59½ (2026, A11 and A12)
+
+- **Inputs:** Single, born 1970 (age 56 in 2026). Separates from employer X in 2026. Standard deduction. No other income.
+  - Roth IRA: first contribution year 2015; total regular contributions $30,000; conversions $40,000 in 2020 and $40,000 in 2023, each fully taxable when converted. Roth withdrawal in 2026: $90,000.
+  - Employer X 401(k) withdrawal: $30,000 (no basis). Traditional IRA withdrawal: $10,000 (no basis).
+- **Steps:**
+  1. Roth: not qualified (age under 59½). Ordering (A11): $30,000 from contributions (no tax, no extra tax); $40,000 from the 2020 conversion (its 5-year period 2020–2024 has ended: no extra tax); $20,000 from the 2023 conversion (inside its 2023–2027 period: extra tax 10% × 20,000 = 2,000). No earnings reached. Roth income = 0.
+  2. 401(k): taxable $30,000. Rule of 55 applies (separation in 2026, the year of age 56; plan of that employer): no extra tax.
+  3. IRA: taxable $10,000. The Rule of 55 does not apply to IRAs: extra tax 10% × 10,000 = 1,000.
+  4. Ordinary income 40,000. Taxable income = 40,000 − 16,100 = 23,900. Tax = 1,240 + 12% × 11,500 = 2,620.
+- **Expected:** Roth income **$0**. Ordinary income $40,000. Income tax **$2,620**. Additional tax **$3,000** ($2,000 Roth conversion + $1,000 IRA). Total federal tax $5,620.
+- **Parameters:** C2-P02, C2-P25, C4-P01, C4-P02, C4-P03, C4-P06, C4-P07.
+- **Notes:** The engine shows the additional tax as a separate line, not as income tax. It must not suggest a different withdrawal order to avoid the tax (D15). Governmental 457(b) withdrawals are not in this case; amounts rolled into a 457(b) from other plans stay subject to the additional tax.
+
 ## Part 2: household-year cases
 
 Each case is **one calendar year** for the H1 test household from the [competitor walkthroughs](../research/competitor_walkthroughs.md) (or a stated variant). The cases combine the Part 1 rules in one year, as the D11 shared annual layer must do.
@@ -267,7 +281,7 @@ H1 taxable account basis ratio: $120,000 ÷ $200,000 = 60%. So a sale with proce
 | A9 | Marketplace credit when one spouse has Medicare | **Verified November 30, 2026.** Family size and household income use the tax family (both spouses on a joint return), whatever their coverage (26 CFR 1.36B-1(d), (e)). The benchmark covers only the coverage family: members enrolled in a Marketplace plan and not eligible for other minimum essential coverage for the full month (26 CFR 1.36B-3(b)(2), (c)(1), (f)). Medicare is minimum essential coverage (26 CFR 1.36B-2(c)(2)). **Engine (approved):** a person's credit months end at their first full month of Medicare eligibility, even if not enrolled, with a warning if they keep the Marketplace plan | HY4 |
 | A10 | RMD from a 401(k) | **Verified November 30, 2026.** Plans use the same Uniform Lifetime Table; each plan's RMD must come from that plan (403(b)s and IRAs can be added together within their own type). A plan may let a non-5% owner who still works there wait until retirement; A is retired, so the age rule applies (IRS RMD topics page; IRS RMD comparison chart). **Engine (approved):** no "still working" delay at launch. If a person has wages from a plan employer past the applicable age, the engine warns and lets the user enter the plan's actual RMD as a labelled user-entered distribution (D10). The delay is a Later candidate | HY6 |
 | A11 | Roth IRA withdrawals | **Verified November 30, 2026 (26 U.S.C. §408A(d)).** Qualified distributions are not in gross income, so not in AGI or any MAGI. Qualified = age 59½, death, disability or first-home purchase, and after the 5-year period from the first Roth contribution year (C4-P07). Non-qualified: ordering (contributions, then conversions first-in first-out with the taxable part first, then earnings); a conversion withdrawn within its own 5 years gets the additional tax (C4-P01, C4-P06). **Engine (approved):** full ordering with both clocks. HY6 assumes A's 5-year period is met. R10 tests the ordering | HY6, R10 |
-| A12 | Age 59½ rule | No withdrawal in these cases is before age 59½, so no additional tax applies. The additional-tax rule is not in the parameter tables | All |
+| A12 | Age 59½ rule | **Closed November 30, 2026.** The rule is in the parameter tables (C4-P01 to C4-P05); rechecked in IRS Topic 558. The additional tax is 10% of the taxable part of a distribution before 59½. **Engine (approved):** supported exceptions are the Rule of 55 (user confirms the separation year and that the plan belongs to that employer; plans only, not IRAs), governmental 457(b) (amounts rolled in from other plans are tracked separately and stay subject to the tax), and Roth contributions and conversions past their own 5 years (A11). For any other exception the user marks the withdrawal "exception applies", shown as user-entered. SEPP is out of launch scope. The Part 2 cases have no withdrawal before 59½. R10 tests the rule | All, R10 |
 
 ### Case summary
 
@@ -420,6 +434,7 @@ Opened for this document (values in the category tables):
 - Medicare.gov, When does Medicare coverage start? (opened November 30, 2026, for A8): https://www.medicare.gov/basics/get-started-with-medicare/sign-up/when-does-medicare-coverage-start
 - 26 CFR 1.36B-2(c)(2) and 1.36B-3(b), (c), (f) (Cornell LII mirror; opened November 30, 2026, for A9): https://www.law.cornell.edu/cfr/text/26/1.36B-2 and https://www.law.cornell.edu/cfr/text/26/1.36B-3
 - 26 U.S.C. §408A(d), Roth IRA distribution rules (Cornell LII mirror; opened November 30, 2026, for A11): https://www.law.cornell.edu/uscode/text/26/408A
+- IRS Topic 558, Additional tax on early distributions from retirement plans other than IRAs (updated November 9, 2026; opened November 30, 2026, for A12): https://www.irs.gov/taxtopics/tc558
 - CMS 2026 Medicare Parts A & B premiums and deductibles fact sheet: https://www.cms.gov/newsroom/fact-sheets/2026-medicare-parts-b-premiums-deductibles
 - 26 U.S.C. §86 (Cornell LII): https://www.law.cornell.edu/uscode/text/26/86
 - 26 CFR 1.401(a)(9)-9(c), Uniform Lifetime Table (eCFR): https://www.ecfr.gov/current/title-26/chapter-I/subchapter-A/part-1/subject-group-ECFR6f8c3724b50e44d/section-1.401(a)(9)-9
@@ -429,4 +444,4 @@ Opened but not usable for the needed text: IRS Pub 590-B web page (the 2025 edit
 
 Part 2 uses no new sources; the H1 inputs are test data from the competitor walkthroughs.
 
-All arithmetic in this document was checked with a script on November 29, 2026. The premium-tax-credit results were recalculated with the Form 8962 method (A2), and R01-d, R07-d, R08 and R09 were added; all were checked with a script on November 30, 2026.
+All arithmetic in this document was checked with a script on November 29, 2026. The premium-tax-credit results were recalculated with the Form 8962 method (A2), and R01-d, R07-d, R08, R09 and R10 were added; all were checked with a script on November 30, 2026.
