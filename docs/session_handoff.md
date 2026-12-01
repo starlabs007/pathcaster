@@ -1,8 +1,8 @@
 # Session handoff
 
 **Project:** PathCaster
-**Last updated:** November 29, 2026
-**Current phase:** Phase 2 — PRD discovery and product decisions (not yet PRD approval); Phase 1 closed by D18
+**Last updated:** December 1, 2026
+**Current phase:** Phase 2 — PRD draft written, awaiting owner approval; Phase 1 closed by D18
 **Working scope:** United States retirement and tax system
 
 ## Current status
@@ -13,6 +13,7 @@
 - `docs/planning/open_questions.md` holds questions 1–52. It groups them into open / partly open and closed; status tags name the closing decisions.
 - Domain category research is sufficiently complete for Phase 2 PRD discovery. Persona / market validation and deeper competitor workflow research remain incomplete. D18 closes Phase 1 and carries these items forward: competitor walkthroughs continue under D17, and formal interviews stay deferred.
 - The launch journeys are accepted (D2). The candidate first-release capability scope (synthesis §5.2, moved there from the archived PRD pass §5) is still a working baseline, not an approved decision.
+- **PRD draft (December 1, 2026):** `docs/prd/`. Start at `docs/prd/README.md` (index, approval record, grep commands, rules for keeping it current). It holds the five D17 approvals (journeys, branch semantics, support matrix, orchestration, outcomes), assumptions A1–A12 (closed, in the reference cases), and 109 features (76 Launch, 17 Later, 16 Out) with tier, Reach / Impact / Confidence and advice flags. Effort and the full RICE rank are Phase 3 work. New parameters C7-P08 (inflation pre-fill, SSA 2026 Trustees Report) and C7-P09 to C7-P11 (return reference panel) are in Category 7. Open items O-1 to O-9 are in PRD §15.
 - The November 24, 2026 docs cleanup review is complete (November 25, 2026). New reference tables: key ages, trigger types and the category file template in `docs/research/strategy_catalog_index.md`; the working event catalog in `docs/planning/cross_category_synthesis.md` §4.1; and `docs/research/glossary.md`.
 
 ## Context to preserve
@@ -29,7 +30,8 @@ Follow the reading order in `docs/README.md` ("Start here"). For the D17 validat
 
 ## Next step
 
-1. Do the D17 work that comes before the PRD: competitor workflow walkthroughs (**done** November 29, 2026: `research/competitor_walkthroughs.md`) and representative calculation reference cases (**done** November 29, 2026: `planning/calculation_reference_cases.md`, rule cases R01–R07 and household-year cases HY1–HY7 from H1; close the assumption items A1–A12 in that file before the PRD treats the cases as final).
-2. Draft the PRD, including the approvals that D17 lists (launch journeys, branch semantics, support matrix, annual orchestration, outcome definitions). The other D17 items (usability evaluation, regression tests and fixtures, privacy / security controls) stay as later gates.
+1. Project owner reviews the PRD draft (`docs/prd/`) and decides the open items O-1 to O-9 (PRD §15.1), one at a time.
+2. After approval: merge the PRD to `dev`. Then Phase 3 (tech stack, TAD / TDD), starting from the Phase 3 handoff list in PRD §14. Proposal: the TDD mirrors the 8 feature areas of PRD §7.
+3. Later D17 gates stay open: usability evaluation, regression tests and fixtures, privacy / security controls (PRD §14).
 
 Specialist legal review timing: D19. Record only explicitly accepted decisions in `docs/planning/decisions_and_hypotheses.md`; keep unresolved questions in `docs/planning/open_questions.md`. Do not begin detailed implementation planning or treat provisional category priorities as committed scope.

@@ -1,0 +1,61 @@
+# §11 Rule data and source governance
+
+> Part of the [PathCaster PRD](README.md). This file has the rules for tax, benefit and premium values ("rule data"): what each value stores, which values are likely to change, the assumption sources for inflation and returns, and how rule updates are released. **Values are not written here.** They are in the `## Parameters (United States)` table of each [category file](../research/strategy_catalog_index.md), with ID, value, year, source and change risk.
+
+Features: [F-P1](07_features/rules_transparency.md#f-p1), [F-P2](07_features/rules_transparency.md#f-p2), [F-W10](07_features/withdrawals_risk.md#f-w10). Base: synthesis §5.1 #6 and §8; D7; D11; D17; Q49.
+
+## 11.1 What every rule value stores
+
+Each value the engine uses is versioned data, not a constant in code (synthesis §8, D7, D11):
+
+| Field | Meaning |
+|---|---|
+| Parameter ID | The permanent `Cn-Pnn` ID from the category table |
+| Value | The number, table or rule text |
+| Applies to | Tax year, coverage year or plan year |
+| Effective dates | Start and end date in law (for example, a sunset) |
+| Jurisdiction | United States federal at launch (D7) |
+| Source | Link to the primary source, and its publication or retrieval date |
+| Last verified | The date someone last checked the value against the source |
+| Change risk | Annual / Sunset YYYY / Pending / Stable (the category-table scale) |
+| Rule version | The release of the rule set that holds this value |
+
+## 11.2 Rules with high change risk
+
+These parameters are "Pending" or "Sunset" in the category tables on December 1, 2026. The engine must apply their end dates, and a new law or final rule must trigger a rule update (§11.5).
+
+| Parameter | Rule | Change risk | Features |
+|---|---|---|---|
+| C2-P04, C2-P05, C2-P28 | Enhanced senior deduction: amount, phaseout start, phaseout rate | Sunset 2028 (C2-P28: recheck the final 2026 form) | F-X3 |
+| C2-P24 | Conversion of after-tax IRA money (backdoor Roth) | Pending | F-S4 |
+| C5-P18 | Premium tax credit income ceiling | Pending | F-M3 |
+| C5-P19 | Repayment cap on excess advance credit | Pending | F-M3 |
+| C7-P01 | RMD applicable age (1959 birth year per proposed regulations) | Pending | F-S12 |
+
+Also watch (not Pending, but with an open review): C7-P07 Uniform Lifetime Table (a review is expected by about 2030, A6); C2-P11 NIIT thresholds are not indexed, so more households reach them each year (3a).
+
+## 11.3 Assumption reference sources
+
+These are not rules. They are published assumptions that the app shows as reference (item 8b). Each one is a parameter in [Category 7](../research/categories/category_07_withdrawal_portfolio_strategies.md#parameters-united-states), so that a yearly update changes one table row.
+
+| Parameter | Use in the app | Source (opened December 1, 2026) |
+|---|---|---|
+| C7-P08 | **Inflation pre-fill** (F-W4): the one official long-run value. Also the COLA start (F-I7) | SSA, 2026 OASDI Trustees Report, intermediate assumptions |
+| C7-P09 | Return reference panel entry (F-W10) | Vanguard return forecasts (10-year) |
+| C7-P10 | Return reference panel entry (F-W10) | J.P. Morgan 2027 Long-Term Capital Market Assumptions (10–15 years) |
+| C7-P11 | Return reference panel entry (F-W10) | Schwab 2026 Long-Term Capital Market Expectations (10 years) |
+
+**Why SSA for inflation (item 8b allowed SSA or CBO):** the Trustees Report states one long-run CPI assumption with low, intermediate and high values. The CBO page opened ([The Budget and Economic Outlook: 2026 to 2036](https://www.cbo.gov/publication/61882), February 11, 2026) states its inflation path for PCE inflation ("roughly in line with the Federal Reserve's long-run goal of 2 percent in 2030"), not for the CPI; CBO's CPI series is in a data file that was not opened. SSA's measure is the CPI-W, which also drives the Social Security COLA, so "COLA follows inflation" uses the same index.
+
+**Experts disagree on returns.** The three panel sources give different U.S. stock values for different horizons and dates (see C7-P09 to C7-P11). The panel must show each value with its source, horizon and date, and must not average them or pick one (D15, F-W10.2). The panel list is a starting set, not final; Phase 4 designs the panel.
+
+## 11.4 Values for future years
+
+The category tables hold values for 2026 and some for 2027. A projection runs for decades. **Open item [O-8](14_release_open_items.md#15-open-questions-and-deferred-items):** how the engine sets an indexed value (for example a bracket edge or the standard deduction) for a year with no published value. The reference cases use frozen 2026 values (rule 1A), but that rule is for test fixtures only. Laws with an end date (§11.2) apply in all options.
+
+## 11.5 Rule updates
+
+- A rule set is released as a version. A timeline shows the version it used (F-P2).
+- Before a rule set is used in a user-facing result, it must pass the reference-case regression suite (R01–R11, HY1–HY7) and the formula and boundary checks that D17 requires.
+- Each changed value records its new source and last-verified date.
+- **Still open (Q49):** the source hierarchy, the last-verified policy and the review process. They are owned by product / domain QA and must be set before public launch ([§14](14_release_open_items.md#14-release-gates)).

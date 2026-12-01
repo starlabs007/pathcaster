@@ -11,8 +11,9 @@ This repository contains the working product definition, U.S. retirement-domain 
 5. [`planning/decisions_and_hypotheses.md`](planning/decisions_and_hypotheses.md) — canonical text of all accepted and deferred decisions, plus remaining hypotheses.
 6. [`planning/open_questions.md`](planning/open_questions.md) — unresolved product and integration questions.
    Also in `planning/`: [`calculation_reference_cases.md`](planning/calculation_reference_cases.md) — hand-checked D17 calculation reference cases (2026 values): rule cases and household-year cases.
-7. [`research/personas_and_market_observations.md`](research/personas_and_market_observations.md), [`research/competitor_landscape.md`](research/competitor_landscape.md) and [`research/regulatory_considerations.md`](research/regulatory_considerations.md) — validation and boundary context.
-8. [`research/glossary.md`](research/glossary.md) — short definitions of the finance and project terms, with owner categories and sources.
+7. [`prd/README.md`](prd/README.md) — the PRD (draft): index, approval record, feature grep commands and the rules for keeping it current.
+8. [`research/personas_and_market_observations.md`](research/personas_and_market_observations.md), [`research/competitor_landscape.md`](research/competitor_landscape.md) and [`research/regulatory_considerations.md`](research/regulatory_considerations.md) — validation and boundary context.
+9. [`research/glossary.md`](research/glossary.md) — short definitions of the finance and project terms, with owner categories and sources.
 
 ## Repository map
 
@@ -21,6 +22,8 @@ project/                 Product vision
 research/                Domain research, market research, category index and glossary
   categories/            One detailed file per strategy category
 planning/                Integration reference, decisions, open questions, calculation reference cases
+prd/                     PRD: index, product, journeys, support matrix, calculation, rules, advice, gates
+  07_features/           Features by area (one file per area; one grep-able row per feature)
 archive/                 History: original handoff, PRD discovery pass, PRD-readiness review, implementation priorities
 session_handoff.md       Compact continuity document
 ```
@@ -30,7 +33,7 @@ session_handoff.md       Compact continuity document
 | Area | Status |
 |---|---|
 | Phase 1 — Domain research | Closed by D18 (November 23, 2026); persona and competitor validation carried forward |
-| Phase 2 — App refinement and PRD | In progress; product decisions are in the [decision log](planning/decisions_and_hypotheses.md); PRD not yet drafted |
+| Phase 2 — App refinement and PRD | In progress; product decisions are in the [decision log](planning/decisions_and_hypotheses.md); PRD drafted December 1, 2026 in [`prd/`](prd/README.md), awaiting owner approval |
 | Category 1 — Accumulation and savings optimization | Working pass complete |
 | Category 2 — Tax optimization | Working pass complete |
 | Category 3 — Retirement timing and transition | Working pass complete |
@@ -43,7 +46,7 @@ session_handoff.md       Compact continuity document
 | Persona / market validation | Preliminary hypotheses; formal target-user interviews deferred to a later phase by D17 |
 | Competitor landscape | Initial scan complete; D17 walkthroughs (desk review of 8 products, 3 hands-on runs) in `research/competitor_walkthroughs.md` (November 29, 2026) |
 | PRD discovery / decision pass | Archived November 24, 2026; drafted November 21, 2026. Decision status is in the [decision log](planning/decisions_and_hypotheses.md); accepted validation work pending |
-| PRD | Not yet approved or implementation-ready |
+| PRD | Draft (December 1, 2026): D17 approvals 1–5 and 109 scored features; not yet approved or implementation-ready |
 
 The eight category catalogs contain **76 strategy entries**. Catalog inclusion does not imply first-release calculation support.
 
