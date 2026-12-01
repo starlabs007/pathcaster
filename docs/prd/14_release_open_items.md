@@ -36,11 +36,11 @@ The TAD / TDD must cover these items from the PRD:
 
 ### 15.1 Items found while writing this draft
 
-Each item needs the project owner's choice. The draft uses the proposed handling until then.
+Each item needs the project owner's choice. The draft uses the proposed handling until then. A closed item shows the approved handling.
 
 | # | Item | Proposed handling in this draft | Where |
 |---|---|---|---|
-| O-1 | Filing statuses at launch | Single (1 adult) and married filing jointly (2 adults) only, as in the reference cases; others show an unsupported warning | F-H1.5 |
+| O-1 | Filing statuses at launch | **Closed December 1, 2026 (option A).** Single, and married filing jointly for a married couple. Unmarried couples, head of household (F-X14, Later), married filing separately (F-X15, Out) and qualifying surviving spouse (F-L2, D13) show an unsupported-case warning | F-H1.5–F-H1.7, F-X14, F-X15 |
 | O-2 | Self-employment and consulting income | Taxed as wages; self-employment tax and business deductions not modeled; warning | F-I2.2 |
 | O-3 | Taxable part of a pension or annuity | User-entered; if empty, fully taxable, labeled | F-I10.4 |
 | O-4 | Quick-start balance groups (cash, taxable, tax-deferred, Roth) before the user gives account types | Not yet set: how the engine applies access and RMD rules to a group with no account type | F-H2, F-H4 |

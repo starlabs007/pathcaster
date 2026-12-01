@@ -19,8 +19,10 @@
 | F-X11 | State income tax calculation for each state | Later | 0.75 | 1 | 50% | n/a | No |
 | F-X12 | Qualified charitable distributions | Later | 0.1 | 0.5 | 50% | n/a | No |
 | F-X13 | Tax-return preparation and tax opinions | Out | 0.5 | 0.5 | 50% | n/a | **Yes** |
+| F-X14 | Head of household filing status (brackets, standard deduction and thresholds for each year) | Later | 0.1 | 1 | 50% | n/a | No |
+| F-X15 | Married filing separately | Out | 0.1 | 0.5 | 50% | n/a | No |
 
-Batch approved December 1, 2026.
+Batch approved December 1, 2026. F-X14 and F-X15 added by O-1 (option A, December 1, 2026).
 
 **Common rule for all tax features:** tax estimates are not tax-return preparation, filing advice or a tax opinion (D7). Each rule uses the parameter version for its tax year (F-P1). Senior deduction parameters C2-P04, C2-P05 and C2-P28 are "Sunset 2028" and must have end dates ([§11](../11_rule_data.md#112-rules-with-high-change-risk)).
 
@@ -164,3 +166,5 @@ Batch approved December 1, 2026.
 | [F-X11](#summary) State income tax for each state | User-entered amount (F-X9) | "State income tax is not modeled" | Validation justifies state scope (D7, Q47) |
 | [F-X12](#summary) Qualified charitable distributions | None (age C2-P13 applies to few users) | Education text | Users 70½+ who give are a large share in research |
 | [F-X13](#summary) Tax-return preparation and tax opinions | Estimates only | "Estimate, not tax preparation or advice" (D7) | Never at launch (D7, D15) |
+| [F-X14](#summary) Head of household | Single and married filing jointly only (F-H1.5) | Unsupported-case warning (F-P6) | Single parents or caregivers who support a parent are a large share in research. Needs head-of-household rule data (brackets are not in C2-P25 yet) and a filing status for each year, because the status can end when a dependent leaves |
+| [F-X15](#summary) Married filing separately | Married filing jointly only | Unsupported-case warning (F-P6) | Research shows a user need. IRS: "Most couples save money by filing jointly"; many special limits apply ([IRS Pub 501](https://www.irs.gov/publications/p501)) |

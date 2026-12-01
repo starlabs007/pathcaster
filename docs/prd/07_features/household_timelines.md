@@ -37,11 +37,14 @@
 - F-H1.2 Each adult has their own birth date, work-exit date (and phased-work dates, F-I2), benefit start, coverage, account ownership and planning horizon (D3).
 - F-H1.3 Dates that change eligibility, premiums or benefits are stored as month and day, not only as a year (D5).
 - F-H1.4 There is no single household "retirement age" field. Each date belongs to one adult.
-- F-H1.5 Filing status at launch: single for 1 adult, married filing jointly for 2 adults. Other statuses show an unsupported-case warning (F-P6). See [§15 item O-1](../14_release_open_items.md#15-open-questions-and-deferred-items).
+- F-H1.5 Filing status at launch (O-1, option A, approved December 1, 2026): single for 1 adult; married filing jointly for 2 adults who are married to each other. The user confirms that the 2 adults are married. The app does not assume a joint return from the number of adults.
+- F-H1.6 These cases show an unsupported-case warning (F-P6) and get no joint-return result: 2 adults who are not married to each other (each partner files their own return), head of household (F-X14, Later), married filing separately (F-X15, Out) and qualifying surviving spouse (with survivor scenarios, F-L2, Out under D13).
+- F-H1.7 The user selects the filing status. The app does not say which status a user qualifies for (D7, D15).
 
 **Acceptance criteria**
 - F-H1.AC1 For 2 adults with different birth and exit dates, each year shows each adult's own age and work status. Case HY1 (staggered retirement) gives its expected result.
 - F-H1.AC2 For 1 adult, case HY7 gives its expected result.
+- F-H1.AC3 A household of 2 adults that the user marks as not married gets the unsupported-case warning on every year, and no joint-return tax result.
 
 <a id="f-h2"></a>
 ### F-H2 Quick-start baseline
