@@ -189,6 +189,10 @@ Values as checked November 14, 2026. They are snapshots: reverify each value aga
 | C2-P26 | Additional standard deduction for age 65+ or blindness (per condition, per person) | $1,650 (married); $2,050 (unmarried and not a surviving spouse) | 2026 | [IRS Rev. Proc. 2025-32](https://www.irs.gov/pub/irs-drop/rp-25-32.pdf) §4.14(3) | Annual |
 | C2-P27 | Social Security taxation base and adjusted base amounts (provisional-income test) | Base: $25,000 (single), $32,000 (MFJ), $0 (MFS living together). Adjusted base: $34,000, $44,000, $0 (not indexed) | Statutory | [26 U.S.C. §86(c)](https://www.law.cornell.edu/uscode/text/26/86); [IRS Pub 915](https://www.irs.gov/publications/p915) | Stable |
 | C2-P28 | Enhanced senior deduction — phaseout rate and MAGI | Each eligible person's $6,000 (C2-P04) is reduced by 6% of MAGI above the C2-P05 start, not below $0. MAGI = AGI + excluded Puerto Rico, foreign earned (Form 2555) and possession (Form 4563) income; tax-exempt interest is not added. Valid SSN required; married must file jointly | 2026 (draft form) | [Draft 2026 Schedule 1-A](https://www.irs.gov/pub/irs-dft/f1040s1a--dft.pdf), Parts I and V | Sunset 2028 (recheck the final 2026 form) |
+| C2-P29 | Self-employment tax rates | 12.4% Social Security (up to the wage base C6-P05, less Social Security wages of the same person) + 2.9% Medicare (no limit) | 2026 | [IRS Schedule SE (2026)](https://www.irs.gov/pub/irs-pdf/f1040sse.pdf) lines 7–11; [IRS Topic 554](https://www.irs.gov/taxtopics/tc554) | Stable |
+| C2-P30 | Share of net self-employment profit subject to SE tax | 92.35% | 2026 | [IRS Schedule SE (2026)](https://www.irs.gov/pub/irs-pdf/f1040sse.pdf) line 4a | Stable |
+| C2-P31 | Minimum for SE tax | No SE tax if net profit × 92.35% is less than $400 | 2026 | [IRS Schedule SE (2026)](https://www.irs.gov/pub/irs-pdf/f1040sse.pdf) line 4c | Stable |
+| C2-P32 | Deduction for one-half of SE tax | 50% of SE tax, an adjustment to income (Schedule 1, line 15), so it reduces AGI | 2026 | [IRS Schedule SE (2026)](https://www.irs.gov/pub/irs-pdf/f1040sse.pdf) line 13; IRS Topic 554 | Stable |
 
 ### Concept notes for these parameters
 
@@ -197,6 +201,7 @@ Values as checked November 14, 2026. They are snapshots: reverify each value aga
 - IRMAA (C2-P20): SSA allows exceptions and a process for certain life-changing events. Category 5 owns the healthcare-premium estimate and the IRMAA thresholds and schedule (C5-P09, C5-P10); Category 2 supplies modeled income / MAGI. C2-P19 is a stub: the ID is permanent.
 - NIIT (C2-P10, C2-P11): the tax applies to the lesser of net investment income or the amount by which MAGI exceeds the threshold.
 - Tax brackets and bands (C2-P12, C2-P25): long-term gains and qualified dividends stack on top of ordinary taxable income; the bands apply to total taxable income. Worked examples are in [calculation reference cases](../../planning/calculation_reference_cases.md).
+- Self-employment tax (C2-P29 to C2-P32): a self-employed person pays both the employee and employer shares of Social Security and Medicare tax, and deducts half of it from income. The Social Security wage base (C6-P05) is shared with W-2 Social Security wages (boxes 3 and 7), which include pre-tax 401(k) deferrals. Category 3 supplies the earnings.
 - Social Security (C2-P17, C2-P27): the base amounts are set in the statute and are not indexed for inflation, so more benefits become taxable over time.
 - The pro rata rule (C2-P23, C2-P24) is explained in [IRA basis and the pro rata rule](#ira-basis-and-the-pro-rata-rule). C2-P24 records a legal status, not a number; recheck it each tax year.
 - Capital-gain rate bands, ordinary-income brackets, deduction limits, QCD limits and other thresholds must be stored as effective-dated tax-year data. Do not hard-code current values in calculation logic.
@@ -225,6 +230,8 @@ These are selected parameters, not a complete tax specification. Rules, forms, t
 - Social Security Administration, POMS HI 01101.010 (IRMAA MAGI and two-year lookback): https://secure.ssa.gov/POMS.NSF/LNX/0601101010
 - CMS, 2026 Medicare Parts A & B premiums and deductibles / IRMAA amounts: https://www.cms.gov/newsroom/fact-sheets/2026-medicare-parts-b-premiums-deductibles
 - IRS, Publication 544 (sales and other dispositions of assets): https://www.irs.gov/publications/p544
+- IRS, Schedule SE (Form 1040) 2026, Part I lines 4a–13 (opened December 1, 2026, for O-2): https://www.irs.gov/pub/irs-pdf/f1040sse.pdf
+- IRS, Topic 554, Self-employment tax (updated November 9, 2026; opened December 1, 2026): https://www.irs.gov/taxtopics/tc554
 
 ## Category 2 conclusions
 

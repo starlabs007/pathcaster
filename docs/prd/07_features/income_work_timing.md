@@ -46,10 +46,14 @@ Batch approved November 30, 2026 (F-I4 Reach changed to 0.5).
 
 **Requirements**
 - F-I2.1 For each adult, the user can enter earned income by year after the full-time exit.
-- F-I2.2 The engine taxes it as wages. Self-employment tax and business deductions are not modeled; the input shows an unsupported note for self-employment (F-P6). See [§15 item O-2](../14_release_open_items.md#15-open-questions-and-deferred-items).
+- F-I2.2 The user marks each amount as wages or as self-employment income. For self-employment, the user enters net earnings: income after business costs (O-2, option C, approved December 1, 2026).
+- F-I2.3 For each adult and year, the engine calculates self-employment tax as Schedule SE does: net earnings × C2-P30; no tax if that result is below C2-P31; the Social Security part (C2-P29) applies only up to the wage base (C6-P05) minus that adult's wages in the same year; the Medicare part (C2-P29) applies to all of it.
+- F-I2.4 Self-employment tax is a cash cost in its year and shows as its own line in the year detail (F-E3). Half of it is an adjustment that reduces AGI (C2-P32), so every MAGI measure (F-X5) uses the lower AGI.
+- F-I2.5 Not modeled at launch (F-P6 warning; F-X16, Later): the QBI deduction, the self-employed health insurance deduction, SEP and solo 401(k) contributions, the Additional Medicare Tax and net business losses. Extra earnings do not change the Social Security benefit amounts, which come from SSA statements (F-I5).
 
 **Acceptance criteria**
 - F-I2.AC1 Part-time wages of $20,000 in a year raise that year's AGI by $20,000.
+- F-I2.AC2 Cases R12-a (self-employment only), R12-b (wages and self-employment in the same year) and R12-c (below the minimum) give their expected results.
 
 <a id="f-i3"></a>
 ### F-I3 Transition-year months from dates

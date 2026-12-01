@@ -1,7 +1,7 @@
 # Calculation reference cases
 
-Status: **Parts 1 and 2 complete.** Part 1: single-rule cases R01–R11 (R01-d, R07-d, R08–R11 added November 30, 2026). Part 2: household-year cases HY1–HY7, built from the Part 1 rules and the H1 test household.
-Last updated: November 29, 2026.
+Status: **Parts 1 and 2 complete.** Part 1: single-rule cases R01–R12 (R01-d, R07-d, R08–R11 added November 30, 2026; R12 added December 1, 2026). Part 2: household-year cases HY1–HY7, built from the Part 1 rules and the H1 test household.
+Last updated: December 1, 2026.
 
 ## Purpose
 
@@ -256,6 +256,30 @@ Tests how the engine derives months from dates. Inputs are test data.
 - **Parameters:** C2-P10, C2-P11.
 - **Notes:** Launch scope (support matrix 3a): NII = interest + dividends + realized gains, with no expense allocation; rental, royalty and passive income are out of scope and shown as a warning. NIIT MAGI is a fourth MAGI measure (AGI + foreign earned income exclusion adjustments). The thresholds are not indexed. Without the conversion, MAGI is $60,000 and NIIT is $0; the case does not say whether the conversion is a good choice (D15).
 
+## R12: Self-employment tax (2026, O-2)
+
+- **Inputs, common:** One adult. Net self-employment earnings are after business costs. No other income unless stated.
+- **Parameters:** C2-P29, C2-P30, C2-P31, C2-P32, C6-P05.
+- **Notes:** The wages in R12-b are Social Security wages (Form W-2 boxes 3 and 7), as on Schedule SE line 8a. The QBI deduction, the self-employed health insurance deduction, SEP / solo 401(k) contributions and the Additional Medicare Tax are not in these cases (F-X16). The cases test the tax and the AGI only; income tax follows R01.
+
+### R12-a: Self-employment only
+
+- **Inputs:** Net self-employment earnings $40,000.
+- **Steps:** 1. Subject to SE tax = 40,000 × 92.35% = 36,940. 2. Social Security part = 12.4% × 36,940 = 4,580.56 (below the wage base). 3. Medicare part = 2.9% × 36,940 = 1,071.26. 4. Half deduction = 5,651.82 ÷ 2.
+- **Expected:** SE tax **$5,651.82**. Deduction $2,825.91. AGI **$37,174.09**.
+
+### R12-b: Wages and self-employment in the same year
+
+- **Inputs:** Social Security wages $150,000 (January to June), then net self-employment earnings $40,000.
+- **Steps:** 1. Subject to SE tax = 36,940. 2. Wage base room = 184,500 − 150,000 = 34,500. 3. Social Security part = 12.4% × smaller of (36,940, 34,500) = 4,278.00. 4. Medicare part = 1,071.26. 5. Half deduction = 5,349.26 ÷ 2.
+- **Expected:** SE tax **$5,349.26**. Deduction $2,674.63. AGI **$187,325.37**.
+
+### R12-c: Below the minimum
+
+- **Inputs:** Net self-employment earnings $430.
+- **Steps:** 430 × 92.35% = 397.11, less than $400 (C2-P31).
+- **Expected:** SE tax **$0**. AGI $430.
+
 ## Part 2: household-year cases
 
 Each case is **one calendar year** for the H1 test household from the [competitor walkthroughs](../research/competitor_walkthroughs.md) (or a stated variant). The cases combine the Part 1 rules in one year, as the D11 shared annual layer must do.
@@ -446,6 +470,7 @@ Opened for this document (values in the category tables):
 - 26 CFR 1.36B-2(c)(2) and 1.36B-3(b), (c), (f) (Cornell LII mirror; opened November 30, 2026, for A9): https://www.law.cornell.edu/cfr/text/26/1.36B-2 and https://www.law.cornell.edu/cfr/text/26/1.36B-3
 - 26 U.S.C. §408A(d), Roth IRA distribution rules (Cornell LII mirror; opened November 30, 2026, for A11): https://www.law.cornell.edu/uscode/text/26/408A
 - IRS Topic 558, Additional tax on early distributions from retirement plans other than IRAs (updated November 9, 2026; opened November 30, 2026, for A12): https://www.irs.gov/taxtopics/tc558
+- IRS, Schedule SE (Form 1040) 2026, Part I lines 4a–13 (opened December 1, 2026, for R12): https://www.irs.gov/pub/irs-pdf/f1040sse.pdf
 - IRS, Net Investment Income Tax (updated July 1, 2026) and Questions and Answers on the NIIT (updated September 14, 2026), opened November 30, 2026, for R11: https://www.irs.gov/individuals/net-investment-income-tax and https://www.irs.gov/newsroom/questions-and-answers-on-the-net-investment-income-tax
 - CMS 2026 Medicare Parts A & B premiums and deductibles fact sheet: https://www.cms.gov/newsroom/fact-sheets/2026-medicare-parts-b-premiums-deductibles
 - 26 U.S.C. §86 (Cornell LII): https://www.law.cornell.edu/uscode/text/26/86
@@ -456,4 +481,4 @@ Opened but not usable for the needed text: IRS Pub 590-B web page (the 2025 edit
 
 Part 2 uses no new sources; the H1 inputs are test data from the competitor walkthroughs.
 
-All arithmetic in this document was checked with a script on November 29, 2026. The premium-tax-credit results were recalculated with the Form 8962 method (A2), and R01-d, R07-d and R08–R11 were added; all were checked with a script on November 30, 2026.
+All arithmetic in this document was checked with a script on November 29, 2026. The premium-tax-credit results were recalculated with the Form 8962 method (A2), and R01-d, R07-d and R08–R11 were added; all were checked with a script on November 30, 2026. R12 was checked with a script on December 1, 2026.
