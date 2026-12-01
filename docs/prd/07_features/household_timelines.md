@@ -57,10 +57,17 @@
 - F-H2.2 A field the user has not filled shows "not entered". The engine does not put in a hidden default.
 - F-H2.3 The return assumption starts blank; inflation starts with the pre-filled official value (item 8b, F-W4).
 - F-H2.4 The user can add detail later (account types, basis, plan types, pension terms) without starting again.
+- F-H2.5 A balance group with no account type uses the strictest launch rule, so tax and additional tax can be too high but not too low (O-4, option A, approved December 1, 2026). Each rule is labeled "assumed" on the results that use it, with a prompt to add the detail (F-P5):
+  - Cash: a cash account.
+  - Taxable: a taxable account with basis 0, so every sale is all gain (F-X2). Label: "basis not entered".
+  - Tax-deferred: a Traditional IRA with no IRA basis. The additional tax applies before 59½ (F-S5). The Rule of 55 and the governmental 457(b) exception do not apply. RMDs follow the IRA rules (F-S12). Label: "IRA rules assumed".
+  - Roth: a Roth IRA. Before 59½, a withdrawal counts as earnings: taxable, with the additional tax (F-S8). From 59½, withdrawals are qualified. Labels: "Roth basis not entered" and "5-year period assumed met".
+- F-H2.6 When the user enters accounts with types for an owner, they replace that owner's group. The user does not enter a balance twice. A label never suggests that the user move money between account types (D15).
 
 **Acceptance criteria**
 - F-H2.AC1 A user who fills only the quick-start fields gets a year-by-year projection.
 - F-H2.AC2 Each missing quick-start field shows "not entered" next to the results that use it (F-P5).
+- F-H2.AC3 A person aged 56 who left work at 55 withdraws $10,000 from the tax-deferred group: the year shows $10,000 taxable, $1,000 additional tax and the label "IRA rules assumed". After the user changes the group to a 401(k) from that employer with the Rule of 55 confirmed (F-S6), the additional tax is $0.
 
 <a id="f-h3"></a>
 ### F-H3 Shared facts profile
