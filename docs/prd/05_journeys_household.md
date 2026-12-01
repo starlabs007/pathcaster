@@ -51,7 +51,15 @@ A timeline can test a different value for a fact ("what if my balance were 20% l
 
 ### 6.4 Timeline tree and branch rules
 
-D4 sets the core semantics: a primary timeline; recursive forks by calendar year; each fork records its parent, fork year and an inherited snapshot; parent edits never silently rewrite children; local overrides are visible; scenario actions are named and reversible. Approval 2 (November 30, 2026) closes the open parts of Q42:
+D4 sets the core semantics:
+  - a primary timeline
+  - recursive forks by calendar year
+  - each fork records its parent, fork year and an inherited snapshot
+  - parent edits never silently rewrite children
+  - local overrides are visible
+  - scenario actions are named and reversible.
+
+Approval 2 (November 30, 2026) closes the open parts of Q42:
 
 | Item | Rule (approved option) | Feature |
 |---|---|---|
