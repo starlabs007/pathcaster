@@ -19,8 +19,9 @@
 | F-I11 | Survivor and divorced-spouse benefits; PIA formula from the earnings record | Out | 0.5 | 1 | 50% | n/a | No |
 | F-I12 | Live annuity quotes and product ranking | Out | 0.1 | 0.5 | 50% | n/a | **Yes** |
 | F-I13 | Interpretation of employer plans or severance terms | Out | 0.25 | 0.5 | 50% | n/a | No |
+| F-I14 | Tax-free part of a pension or annuity calculated by the Simplified Method or the General Rule | Later | 0.1 | 1 | 50% | n/a | No |
 
-Batch approved November 30, 2026 (F-I4 Reach changed to 0.5).
+Batch approved November 30, 2026 (F-I4 Reach changed to 0.5). F-I14 added by O-3 (option B, December 1, 2026).
 
 ## Launch features
 
@@ -150,10 +151,13 @@ Batch approved November 30, 2026 (F-I4 Reach changed to 0.5).
 - F-I10.1 The user enters each pension or annuity from the administrator quote: start date, gross payment, survivor form and percentage, COLA assumption and quote date (D9).
 - F-I10.2 The engine treats it as an income stream, not a balance (D6). The survivor form is stored but not projected (D13).
 - F-I10.3 The engine does not calculate pension amounts from a formula (D9).
-- F-I10.4 The taxable part is user-entered; default fully taxable, labeled.
+- F-I10.4 Tax-free part (O-3, option B, approved December 1, 2026): the user can enter the tax-free dollar amount of each monthly payment (from the payer or an earlier tax return) and the after-tax cost that is not yet recovered. With no entry, the whole payment is taxable and labeled "fully taxable: no cost entered".
+- F-I10.5 The tax-free amount stays the same when the payment changes, so a COLA increase is fully taxable. The engine stops the tax-free part when the total excluded reaches the cost entered ([IRS Topic 411](https://www.irs.gov/taxtopics/tc411)).
+- F-I10.6 Not modeled at launch: the calculation of the tax-free amount (F-I14, Later), and the deduction for cost not recovered at the annuitant's death (survivor scope, D13).
 
 **Acceptance criteria**
 - F-I10.AC1 A pension of $2,000 a month from July adds $12,000 gross in its first year.
+- F-I10.AC2 The same pension with a tax-free amount of $100 a month and $900 of cost not recovered: year 1 taxable $11,400 (cost left $300); year 2, with a COLA that raises the payment to $2,040, taxable $24,180 ($300 tax-free); year 3 fully taxable.
 
 ## Later and Out features
 
@@ -163,3 +167,4 @@ Batch approved November 30, 2026 (F-I4 Reach changed to 0.5).
 | [F-I11](#summary) Survivor and divorced-spouse benefits; PIA formula | User-entered amounts (F-I5) | Education text; no survivor projection | D13 is revisited; D9 scope decision |
 | [F-I12](#summary) Live annuity quotes and product ranking | User-entered quote (F-I10) | No quotes, no ranking | Never without D19 legal review (D15: no product recommendations) |
 | [F-I13](#summary) Interpretation of employer plans or severance | User enters the result (F-I4) | Note: "the app does not read plan documents" | A later scope decision (synthesis §5.2) |
+| [F-I14](#summary) Tax-free part of a pension or annuity, calculated | User-entered tax-free amount and cost (F-I10.4) | Label "fully taxable: no cost entered" when empty | Pension users are a large share in research, and the Simplified Method tables (IRS Pub 575) and General Rule tables (IRS Pub 939) are verified from opened sources |
