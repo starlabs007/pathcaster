@@ -131,17 +131,19 @@ Batch approved December 1, 2026 (F-M9 Reach changed to 0.1).
 ### F-M9 HSA draws
 
 **Basis:** only HSA holders. Additional tax before 65 on non-qualified use (C5-P20).
-**Links:** Approval 3c; D6; C5-P20; IRS Pub 969 (opened November 30, 2026; premium list not read word for word, see [§15](../14_release_open_items.md#15-open-questions-and-deferred-items)).
+**Links:** Approval 3c; D6; C5-P20; [IRS Pub 969 (2025)](https://www.irs.gov/publications/p969), "Insurance premiums" (premium list read word for word December 1, 2026, O-6).
 
 **Requirements**
 - F-M9.1 For each year, the user enters "HSA pays $X of qualified medical costs". The engine treats it as tax-free, lowers the HSA balance and lowers the health costs paid from other money by $X.
 - F-M9.2 A non-qualified HSA draw is a separate input. It is taxable income, plus the additional tax before 65 (C5-P20).
-- F-M9.3 The engine does not decide which costs qualify. Education text explains which premiums can qualify, with the source (D10, D15).
+- F-M9.3 The engine does not decide which costs qualify (D10, D15). Education text gives the IRS list of premiums that can be qualified, with the source: long-term care insurance (limits by age, adjusted each year); continuation coverage such as COBRA; coverage while the person receives unemployment compensation; and Medicare and other coverage at 65 or older, but not a Medicare supplemental policy such as Medigap. It also says that, for an account holder under 65, Medicare premiums for a spouse or dependent aged 65 or older are generally not qualified. The text states only rules read from the source.
+- F-M9.5 Warnings (O-6, option B, approved December 1, 2026). (1) The qualified draw for a year is more than the health costs entered for that year (F-M2): "the qualified draw is more than this year's health costs". (2) A year with a qualified draw also has Marketplace coverage months (F-M1) or a Medigap premium (F-M2): "Marketplace and Medigap premiums are generally not qualified HSA expenses", with the source. Each warning says "generally" and never tells the user to pay a cost from the HSA.
 - F-M9.4 HSA contributions stop when Medicare coverage starts (synthesis §4.1).
 
 **Acceptance criteria**
 - F-M9.AC1 A $5,000 qualified draw lowers the HSA balance by $5,000, lowers other spending need by $5,000 and does not change AGI.
 - F-M9.AC2 A $2,000 non-qualified draw at 60 adds $2,000 to AGI and the additional tax.
+- F-M9.AC3 A person aged 62 on Marketplace coverage all year with a $3,000 qualified draw sees warning (2). With $2,500 of health costs entered for that year, the same person also sees warning (1).
 
 ## Later and Out features
 
