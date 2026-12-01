@@ -30,7 +30,9 @@ Follow the reading order in `docs/README.md` ("Start here"). For the D17 validat
 
 ## Next step
 
-1. Project owner reviews the PRD draft (`docs/prd/`) and decides the open items O-1 to O-9 (PRD §15.1), one at a time.
+**Resume point (December 1, 2026):** branch `docs/prd-draft` (PRD draft commit 0002f44; this handoff update is the commit after it). No PR yet; a PR to `dev` needs the owner's approval. The owner is reviewing the draft and will discuss the open items in a new thread.
+
+1. Project owner reviews the PRD draft (`docs/prd/`) and decides the open items O-1 to O-9 (`docs/prd/14_release_open_items.md`, §15.1), one at a time, with an options table and a recommendation for each.
 2. After approval: merge the PRD to `dev`. Then Phase 3 (tech stack, TAD / TDD), starting from the Phase 3 handoff list in PRD §14. Proposal: the TDD mirrors the 8 feature areas of PRD §7.
 3. Later D17 gates stay open: usability evaluation, regression tests and fixtures, privacy / security controls (PRD §14).
 
