@@ -45,7 +45,25 @@ Approval 2b (November 30, 2026, option A) splits inputs into two classes:
 | **Facts** about today | Birth dates; current balances with valuation date; SSA statement amounts; account owner and type | One household profile, shared by all timelines | Updates all timelines, with a notice that lists them ([F-H3](07_features/household_timelines.md#f-h3)) |
 | **Plan choices** | Work-exit year; spending; claim age; conversions; return and inflation | Each timeline | Follows the branch rules in §6.4 |
 
-A timeline can test a different value for a fact ("what if my balance were 20% lower") only as an explicit local override. The full list of which input is in which class is a TDD data-model item ([§15 item O-5](14_release_open_items.md#15-open-questions-and-deferred-items)).
+A timeline can test a different value for a fact ("what if my balance were 20% lower") only as an explicit local override.
+
+**Classification rule** (O-5, option A, approved December 1, 2026). The TDD data model applies this rule to every field and keeps the full list. The PRD changes only if the rule changes.
+
+1. **Fact:** a value about today or the past that a document can confirm (a statement, tax return, quote or birth record).
+2. **Plan choice:** a value about the future that the user selects or assumes.
+3. If the class is not clear, the input is a plan choice, because a plan choice never changes other timelines (D4).
+
+Hard cases:
+
+| Input | Class |
+|---|---|
+| Current wage | Fact. Future raises and the work-exit year are plan choices |
+| SSA statement amounts; pension or annuity quote amount | Fact. Claim age and pension start date are plan choices |
+| Pension tax-free amount and cost (F-I10.4); IRA, Roth and taxable basis | Fact |
+| Married or not, and filing status (F-H1.5); state; dependents | Fact |
+| Future self-employment earnings (F-I2), contribution rates, spending | Plan choice |
+| Coverage today | Fact. Coverage and premiums in future years are plan choices |
+| Planning horizon, return, inflation, COLA, withdrawal order | Plan choice |
 
 **Rejected:** B, every input per timeline (a typo fix needs a refresh in each child); C, every input shared (breaks D4).
 
