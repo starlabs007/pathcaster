@@ -173,8 +173,8 @@ Batch approved December 1, 2026. F-X14 and F-X15 added by O-1 (option A, Decembe
 <a id="f-x17"></a>
 ### F-X17 Payroll tax on wages
 
-**Basis:** most users work for some years of the horizon. Without payroll tax, cash in work years is too high (review finding 2, option A, approved December 1, 2026).
-**Links:** C2-P33, C2-P34, C2-P35, C6-P05, C2-P30; F-I1, F-I2, F-S1; cases R14-a, R14-b, R14-c, HY1; [IRS Topic 751](https://www.irs.gov/taxtopics/tc751), [Topic 560](https://www.irs.gov/taxtopics/tc560) and [Topic 424](https://www.irs.gov/taxtopics/tc424) (opened December 1, 2026).
+**Basis:** most users work for some years of the horizon. Without payroll tax, cash in work years is too high (review finding 2, option A, approved December 1, 2026). Social Security coverage input F-X17.6 approved December 2, 2026 (#47).
+**Links:** C2-P33, C2-P34, C2-P35, C6-P05, C2-P30; F-I1, F-I2, F-S1; cases R14-a, R14-b, R14-c, R14-d, HY1; [IRS Pub 963](https://www.irs.gov/pub/irs-pdf/p963.pdf) and [SSA, State and Local Government Employers FAQ](https://www.ssa.gov/slge/faqs.htm) (F-X17.6; opened December 2, 2026); [IRS Topic 751](https://www.irs.gov/taxtopics/tc751), [Topic 560](https://www.irs.gov/taxtopics/tc560) and [Topic 424](https://www.irs.gov/taxtopics/tc424) (opened December 1, 2026).
 
 **Requirements**
 - F-X17.1 For each person and year, Social Security tax = C2-P33 × wages up to the wage base (C6-P05), and Medicare tax = C2-P34 × all wages.
@@ -182,10 +182,12 @@ Batch approved December 1, 2026. F-X14 and F-X15 added by O-1 (option A, Decembe
 - F-X17.3 The engine applies the wage base once for each person, as if all of that person's wages came from one employer.
 - F-X17.4 Additional Medicare tax for the return (C2-P35): the rate × the household's Medicare wages above the threshold for the filing status; then the rate × self-employment income (net earnings × C2-P30, F-I2.3) above the threshold less the Medicare wages (not below zero).
 - F-X17.5 Payroll tax is a cash cost in its year (4c) and shows in the year detail (F-E3) as its own line, apart from income tax and self-employment tax. Employer withholding of the Additional Medicare tax is a payment, not a second cost (D12).
+- F-X17.6 Social Security coverage of a job (#47). Each job with wages (F-I1, F-I2) has the input "covered by Social Security: yes / no". The default is "yes", labeled "assumed". Some state and local government jobs are not covered: from July 2, 1991, these employees are covered "unless they are (1) members of a qualifying public retirement system, or (2) covered under a Section 218 Agreement" (IRS Pub 963). With "no", that job's wages have no Social Security tax and do not count toward the wage base (F-X17.3) or the self-employment wage base (F-I2.3). Medicare tax (C2-P34) still applies: "Medicare is mandatory for public employees hired or rehired after March 31, 1986" (IRS Pub 963). A person hired before April 1, 1986 who may also be exempt from Medicare is not modeled; an F-P6 warning shows when the user marks "no". The input does not change Social Security benefits, which come from SSA statements (F-I5), or the earnings test (F-I5.6).
 
 **Acceptance criteria**
 - F-X17.AC1 Cases R14-a, R14-b and R14-c give their expected payroll tax and Additional Medicare tax.
 - F-X17.AC2 In case HY1, the calculated payroll tax of B equals the input payroll deduction of the case.
+- F-X17.AC3 Case R14-d (a job not covered by Social Security) gives its expected payroll tax.
 
 ## Later and Out features
 

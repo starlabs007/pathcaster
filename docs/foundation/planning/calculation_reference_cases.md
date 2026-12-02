@@ -345,6 +345,12 @@ Tests how the engine derives months from dates. Inputs are test data.
   3. Reduced threshold for self-employment income = 250,000 − 240,000 = 10,000. Additional Medicare tax = 0.9% × (36,940 − 10,000) = 242.46.
 - **Expected:** Payroll tax A **$11,475**, B **$6,885**. Additional Medicare tax **$242.46**. (B's self-employment tax follows R12.)
 
+### R14-d: Job not covered by Social Security (added December 2, 2026, #47)
+
+- **Inputs:** Single. Wages $80,000 from a state government job that is not covered by Social Security (member of a qualifying public retirement system, no Section 218 agreement). Hired after March 31, 1986.
+- **Steps:** Social Security tax = 0 (job not covered; IRS Pub 963). Medicare tax = 1.45% × 80,000 = 1,160 (Medicare is mandatory for public employees hired after March 31, 1986; IRS Pub 963). The wages do not use any of the wage base (C6-P05).
+- **Expected:** Payroll tax **$1,160**. Additional Medicare tax $0.
+
 ## R15: Designated Roth withdrawals (2026, review 2 P1-01)
 
 - **Inputs, common:** One person; one designated Roth account in a 401(k). Withdrawals in 2026. "Basis" is the designated Roth contributions still in the account.
@@ -561,6 +567,7 @@ Opened for this document (values in the category tables):
 - IRS Topic 558, Additional tax on early distributions from retirement plans other than IRAs (updated November 9, 2026; opened November 30, 2026, for A12): https://www.irs.gov/taxtopics/tc558
 - IRS, Schedule SE (Form 1040) 2026, Part I lines 4a–13 (opened December 1, 2026, for R12): https://www.irs.gov/pub/irs-pdf/f1040sse.pdf
 - IRS Topic 751, Topic 560 and Topic 424 (payroll tax rates, Additional Medicare tax, 401(k) deferrals; opened December 1, 2026, for R14): https://www.irs.gov/taxtopics/tc751, https://www.irs.gov/taxtopics/tc560, https://www.irs.gov/taxtopics/tc424
+- IRS Pub 963, Federal-State Reference Guide (Social Security and Medicare coverage of state and local government employees; opened December 2, 2026, for R14-d): https://www.irs.gov/pub/irs-pdf/p963.pdf
 - SSA, Receiving benefits while working (2026 limits and ratios; opened December 1, 2026, for R13): https://www.ssa.gov/benefits/retirement/planner/whileworking.html
 - SSA, Special earnings limit rule (2026 monthly limits; opened December 1, 2026, for R13): https://www.ssa.gov/benefits/retirement/planner/rule.html
 - SSA Handbook 1807, Grace year and non-service month (opened December 1, 2026, for R13-d): https://www.ssa.gov/OP_Home/handbook/handbook.18/handbook-1807.html
