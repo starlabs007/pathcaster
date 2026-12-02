@@ -68,7 +68,7 @@ Retain the following 10 strategies in the broad catalog. This is catalog coverag
 
 2. **Initial withdrawal-rate and fixed-real-dollar planning**
 
-   **What it is / best fit:** A fixed-real withdrawal method begins with a selected percentage of the portfolio at retirement and then increases the dollar withdrawal over time to account for inflation, regardless of the current portfolio balance. The familiar 4% rule is a historical rule of thumb of this type; it is not a 4% withdrawal from the current balance every year.
+   **What it is / best fit:** A fixed-real withdrawal method begins with a selected percentage of the portfolio at retirement and then increases the dollar withdrawal over time to account for inflation, regardless of the current portfolio balance. The familiar 4% rule is a historical rule of thumb of this type; it is not a 4% withdrawal from the current balance every year. It comes from Bengen (1994), who found that a 4% first-year withdrawal, then raised for inflation, should be safe for at least 30 years in U.S. historical data ([Bengen, *Determining Withdrawal Rates Using Historical Data*, Journal of Financial Planning, October 1994; FPA reprint](https://www.financialplanningassociation.org/sites/default/files/2021-04/MAR04%20Determining%20Withdrawal%20Rates%20Using%20Historical%20Data.pdf)).
 
    **Potential benefit:** A simple starting benchmark helps users understand the relationship among portfolio size, spending gap, retirement horizon, and an initial withdrawal assumption. The method provides a stable inflation-adjusted spending target when the portfolio can support it.
 
@@ -90,7 +90,7 @@ Retain the following 10 strategies in the broad catalog. This is catalog coverag
 
    **What it is / best fit:** A household may hold assets in taxable brokerage, Traditional IRA / 401(k) / 403(b) / 457(b), Roth IRA / designated Roth, and other account types. A distribution order determines which assets are used to meet the portfolio-funded spending gap in a given year.
 
-   **Potential benefit:** A common starting sequence is taxable assets first, tax-deferred accounts next, and Roth assets last. This can defer tax on retirement accounts and allow Roth assets to continue tax-free growth when qualified-distribution rules are met. It can be a useful baseline to compare with proportional withdrawals or other user-defined sequences.
+   **Potential benefit:** A common starting sequence is taxable assets first, tax-deferred accounts next, and Roth assets last; Vanguard calls it a helpful starting place that may not be ideal for everyone ([Vanguard, *Principles for Retirement Income*, "Tax-efficient withdrawal order"](https://corporate.vanguard.com/content/dam/corp/research/pdf/vanguard_principles_retirement_income.pdf)). This can defer tax on retirement accounts and allow Roth assets to continue tax-free growth when qualified-distribution rules are met. It can be a useful baseline to compare with proportional withdrawals or other user-defined sequences.
 
    **Trade-offs / common mistakes:** The taxable-first / tax-deferred / Roth-last order is not universally optimal. RMDs, current and future tax brackets, Roth-conversion windows, capital gains, ACA / IRMAA thresholds, charitable giving, inherited-account rules, state taxes, survivor filing status, and estate goals can change the result. Drawing down taxable assets first can also reduce liquidity or flexibility later. A traditional IRA withdrawal is only partly taxable when the owner has IRA basis; Category 2 calculates the split with the [pro rata rule](category_02_tax_optimization.md#ira-basis-and-the-pro-rata-rule). The category must not hard-code a simplistic order or present it as individualized tax advice.
 
@@ -309,7 +309,8 @@ Values as checked November 20, 2026. They are snapshots: reverify each value aga
 - Morningstar, *What's a Safe Retirement Withdrawal Rate for 2026?* (December 3, 2025): https://www.morningstar.com/retirement/whats-safe-retirement-withdrawal-rate-2026
 - Morningstar, *The Best Strategies for Boosting Starting Withdrawal Rates in Retirement* (February 17, 2026): https://www.morningstar.com/retirement/best-strategies-boosting-starting-withdrawal-rates-retirement
 - Morningstar, *How Do You Maintain a Bucket System for Your Retirement Portfolio?* (May 29, 2025): https://www.morningstar.com/retirement/how-do-you-maintain-bucket-system-your-retirement-portfolio
-- Vanguard, *Principles for Retirement Income* (2026): https://corporate.vanguard.com/content/dam/corp/research/pdf/vanguard_principles_retirement_income.pdf
+- Vanguard, *Principles for Retirement Income* (2026; includes the tax-efficient withdrawal order): https://corporate.vanguard.com/content/dam/corp/research/pdf/vanguard_principles_retirement_income.pdf
+- William P. Bengen, *Determining Withdrawal Rates Using Historical Data*, Journal of Financial Planning (October 1994; FPA 2004 reprint, opened December 2, 2026): https://www.financialplanningassociation.org/sites/default/files/2021-04/MAR04%20Determining%20Withdrawal%20Rates%20Using%20Historical%20Data.pdf
 - Financial Planning Association, Jonathan T. Guyton and William J. Klinger, *Decision Rules and Maximum Initial Withdrawal Rates*, *Journal of Financial Planning* (March 2006): https://www.financialplanningassociation.org/article/journal/MAR06-decision-rules-and-maximum-initial-withdrawal-rates
 - Wade D. Pfau, *The Four Approaches to Managing Retirement Income Risk* (2019): https://papers.ssrn.com/sol3/papers.cfm?abstract_id=3501673
 

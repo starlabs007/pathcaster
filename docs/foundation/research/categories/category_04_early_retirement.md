@@ -87,7 +87,7 @@ Retain the following 8 strategies in the broad catalog. This is catalog coverage
 
    **What it is / best fit:** Section 72(t) provides an exception to the additional tax (C4-P01) for a properly structured series of substantially equal periodic payments based on the individual's life expectancy or joint life expectancy. It may allow an early retiree to draw from an IRA before age 59½. If payments come from an employer plan, the participant generally must separate from service before payments begin.
 
-   **Eligibility gates / methods:** Use the applicable rules for the start date and account type. IRS Notice 2022-6 describes three accepted calculation methods: required minimum distribution (RMD), fixed amortization, and fixed annuitization. The inputs include the account balance and valuation date, age / life-expectancy table, designated beneficiary where relevant, interest rate where applicable, selected method, first payment date, and plan / custodian distribution mechanics. Separate SEPPs must be maintained as separate arrangements for their respective accounts.
+   **Eligibility gates / methods:** Use the applicable rules for the start date and account type. [IRS Notice 2022-6](https://www.irs.gov/pub/irs-drop/n-22-06.pdf) describes three accepted calculation methods: required minimum distribution (RMD), fixed amortization, and fixed annuitization. The inputs include the account balance and valuation date, age / life-expectancy table, designated beneficiary where relevant, interest rate where applicable, selected method, first payment date, and plan / custodian distribution mechanics. Separate SEPPs must be maintained as separate arrangements for their respective accounts.
 
    **Potential benefit:** SEPP can unlock tax-deferred assets for a person who is too young for the age-55 exception and lacks enough taxable or Roth basis assets to cover the entire bridge.
 
@@ -266,6 +266,7 @@ Values as checked November 14, 2026. They are snapshots: reverify each value aga
 - IRS, Publication 575 (2025), Pension and Annuity Income: https://www.irs.gov/publications/p575
 - IRS, Instructions for Form 5329 (2025): https://www.irs.gov/instructions/i5329
 - IRS, Substantially Equal Periodic Payments (72(t) / SEPP) FAQs: https://www.irs.gov/retirement-plans/substantially-equal-periodic-payments
+- IRS, Notice 2022-6 (SEPP methods; supersedes Rev. Rul. 2002-62 and Notice 2004-15; opened December 2, 2026): https://www.irs.gov/pub/irs-drop/n-22-06.pdf
 - IRS, Publication 590-B (2025), Distributions from Individual Retirement Arrangements (IRAs): https://www.irs.gov/publications/p590b
 - IRS, Comparison of Tax-Exempt 457(b) Plans and Governmental 457(b) Plans: https://www.irs.gov/retirement-plans/comparison-of-tax-exempt-457b-plans-and-governmental-457b-plans
 - IRS, 401(k) Resource Guide — Plan Participants — General Distribution Rules: https://www.irs.gov/retirement-plans/plan-participant-employee/401k-resource-guide-plan-participants-general-distribution-rules
