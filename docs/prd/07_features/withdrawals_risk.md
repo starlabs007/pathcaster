@@ -52,12 +52,14 @@ Batch 8 approved December 1, 2026 (F-G1 Impact changed to 2). F-W10 approved in 
 
 **Requirements**
 - F-W2.1 The user picks one method for each timeline: (a) fixed real: withdraw what pays the spending gap, with spending that grows with inflation; or (b) a percentage of the current balance each year.
-- F-W2.2 The gross withdrawal includes the tax and costs it causes, solved in the stage 7 loop (D11).
+- F-W2.2 For method (a), the gross withdrawal includes the tax and costs it causes, solved in the stage 7 loop (D11).
 - F-W2.3 The app does not say one method is better (D10).
+- F-W2.4 For method (b), the gross withdrawal is fixed by the percentage; tax on it is paid from it. If the cash after tax is less than spending, the gap is shortfall (essential first, as in 4d, F-E5.2). If it is more, the surplus goes to the taxable account, with basis equal to the amount added (§9.1 stage 8).
 
 **Acceptance criteria**
 - F-W2.AC1 Case HY2-S gives its expected solved withdrawal.
 - F-W2.AC2 With method (b) at 4% and a $1,000,000 balance, the gross withdrawal is $40,000 whatever the spending.
+- F-W2.AC3 With method (b), when cash after tax is $5,000 less than spending, the year shows a $5,000 shortfall split into essential and discretionary; when it is $5,000 more, the taxable account and its basis grow by $5,000.
 
 <a id="f-w3"></a>
 ### F-W3 Account order chosen by the user
