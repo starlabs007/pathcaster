@@ -293,7 +293,7 @@ Values as checked November 20, 2026. They are snapshots: reverify each value aga
 | C6-P15 | Child benefit on a retired worker's record | Up to 50% of the worker's PIA, subject to the family maximum | 2026 | [SSA family benefits](https://www.ssa.gov/family/amount) | Stable |
 | C6-P16 | WEP / GPO repeal effective date | Benefits payable for January 2024 and later (Social Security Fairness Act) | 2024 onward | [SSA Social Security Fairness Act](https://www.ssa.gov/benefits/retirement/social-security-fairness-act.html) | Stable |
 | C6-P17 | QJSA minimum survivor percentage | At least 50% of the participant's annuity | 2026 | [DOL EBSA ERISA FAQs](https://www.dol.gov/agencies/ebsa/about-ebsa/our-activities/resource-center/faqs/retirement-plans-and-erisa); [IRS QJSA](https://www.irs.gov/retirement-plans/plan-participant-employee/retirement-topics-qualified-joint-and-survivor-annuity) | Stable |
-| C6-P18 | QLAC premium limit | $210,000 (2026); $220,000 (2027) | 2026, 2027 | [IRS IRB 2026-48](https://www.irs.gov/irb/2026-48_irb) | Annual |
+| C6-P18 | QLAC premium limit | $210,000 (2026); $220,000 (2027) | 2026, 2027 | [IRS Notice 2025-67](https://www.irs.gov/pub/irs-drop/n-25-67.pdf) (2026); [IRS Notice 2026-66](https://www.irs.gov/pub/irs-drop/n-26-66.pdf) (2027) | Annual |
 | C6-P19 | QLAC latest payment start | First day of the month after the employee's 85th birthday | 2026 | [IRS Form 1098-Q instructions](https://www.irs.gov/instructions/i1098q) | Stable |
 | C6-P20 | Benefit computation years | Highest 35 years of wage-indexed covered earnings; missing years count as zero | 2026 | [SSA when you stop working](https://www.ssa.gov/benefits/retirement/planner/stopwork.html) | Stable |
 | C6-P21 | PBGC maximum monthly guarantee | Not yet recorded (varies by year, age and payment form) | — | [PBGC maximum monthly guarantee](https://www.pbgc.gov/workers-retirees/learn/guaranteed-benefits/monthly-maximum) | Annual |
@@ -346,7 +346,8 @@ These parameters are not a substitute for an official estimate, and not a comple
 - U.S. Securities and Exchange Commission / Investor.gov, *Indexed Annuities* (fixed indexed versus registered index-linked annuities): https://www.investor.gov/introduction-investing/investing-basics/glossary/indexed-annuities
 - National Association of Insurance Commissioners, *Annuity Buyer's Guide* (liquidity, surrender periods, commissions, illustrations, and contract trade-offs): https://content.naic.org/sites/default/files/call_materials/lvb-formatted-naic-annuity-buyers-guide.pdf
 - Internal Revenue Service, *Instructions for Form 1098-Q — Qualifying Longevity Annuity Contract Information*: https://www.irs.gov/instructions/i1098q
-- Internal Revenue Service, Internal Revenue Bulletin 2026-48 (2027 QLAC premium limit): https://www.irs.gov/irb/2026-48_irb
+- Internal Revenue Service, Notice 2025-67 (2026 QLAC premium limit; opened December 2, 2026): https://www.irs.gov/pub/irs-drop/n-25-67.pdf
+- Internal Revenue Service, Notice 2026-66, published in Internal Revenue Bulletin 2026-48 (2027 QLAC premium limit; opened December 2, 2026): https://www.irs.gov/pub/irs-drop/n-26-66.pdf
 - Internal Revenue Service, *Publication 915 — Social Security and Equivalent Railroad Retirement Benefits*: https://www.irs.gov/publications/p915
 
 ## Category 6 conclusions
