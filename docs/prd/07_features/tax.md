@@ -47,15 +47,18 @@ Batch approved December 1, 2026. F-X14 and F-X15 added by O-1 (option A, Decembe
 ### F-X2 Realized gains from the aggregate basis
 
 **Basis:** most users have a taxable account. Without it, the gains tax is wrong.
-**Links:** D6; D7; F-H4.4; Part 2 step order in the reference cases (gain = proceeds × (1 − basis ratio)); case HY2.
+**Links:** D6; D7; F-H4.4; F-W4.7; Part 2 step order in the reference cases (gain = proceeds × (1 − basis ratio)); case HY2.
 
 **Requirements**
 - F-X2.1 A sale from a taxable account realizes a gain of proceeds × (1 − basis ÷ balance), using the account's aggregate basis.
 - F-X2.2 The basis falls in the same proportion as the balance. Money added to the account adds the same amount to basis.
 - F-X2.3 All gains are long-term at launch. Short-term gains and losses are not modeled; a note says so (F-P6).
+- F-X2.4 Interest and dividends (review finding 4, option A, approved December 2, 2026). Each year, the yield (F-W4.7) on each asset class's start-of-year balance in a taxable account, and the whole return of a cash account, are income in that year, even when they stay in the account. Bond yield and cash return are taxable interest (ordinary income, F-X1.1). Stock yield is qualified dividends (preferential bands, F-X1.2); non-qualified dividends are not modeled (note, F-P6). Both are net investment income (F-X7.1) and are in AGI and every MAGI (F-X5). Reinvested amounts add the same amount to basis (F-X2.2).
+- F-X2.5 Tax-exempt interest (for example, municipal bonds) is a user-entered yearly amount. It is not in taxable income but is in the MAGI measures that add it (F-X5.2, F-X5.3).
 
 **Acceptance criteria**
 - F-X2.AC1 H1 taxable account (basis ratio 60%): proceeds $40,000 realize a $16,000 gain, as in case HY2.
+- F-X2.AC2 $2,000 of qualified dividends from F-W4.AC3, reinvested, add $2,000 to taxable income at the preferential rates, to NIIT net investment income and to each MAGI, and add $2,000 to the account's basis.
 
 <a id="f-x3"></a>
 ### F-X3 Standard deduction, 65+ addition, enhanced senior deduction

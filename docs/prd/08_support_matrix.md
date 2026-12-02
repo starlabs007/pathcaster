@@ -49,6 +49,8 @@ Every L and O row gets the unsupported-case warning when the user's facts touch 
 |---|---|---|---|
 | Ordinary brackets, long-term gains 0/15/20 stacking | C | R01, R02 | F-X1 |
 | Realized gains from aggregate basis | C | D6 | F-X2 |
+| Interest and qualified dividends from user-entered yields; cash return is interest | C | Review finding 4, option A (December 2, 2026); blank yield = 0, labeled | F-W4, F-X2 |
+| Tax-exempt interest | U | Yearly amount; used in MAGIs (A4) | F-X2, F-X5 |
 | Standard deduction, 65+ addition, enhanced senior deduction with phaseout | C | R01-b, R01-d; C2-P28 | F-X3 |
 | Taxable Social Security | C | R03 | F-X4 |
 | AGI, taxable income and four MAGI measures (credit, IRMAA, senior deduction, NIIT) | C | A4, A7, 3a; R08 | F-X5 |
