@@ -30,6 +30,7 @@ The PRD uses these approval names. Each was approved by the project owner, one i
 | Batches 1–9; 7a | November 30 – December 1, 2026 | Feature tiers and scores; 457(b) split | [§7 area files](07_features/README.md#area-files) |
 | O-1 to O-9 | December 1, 2026 | Open items found while writing the draft: filing statuses, self-employment tax, pension tax-free part, quick-start groups, fact / plan rule, HSA premiums, blank return, future indexed values, accessibility | [§15.1](14_release_open_items.md#151-items-found-while-writing-this-draft) |
 | Item 8b | December 1, 2026 | Return blank + reference panel; inflation pre-filled; COLA follows inflation | [F-W4](07_features/withdrawals_risk.md#f-w4), [§11.3](11_rule_data.md#113-assumption-reference-sources) |
+| Review findings 1–19 | December 2, 2026 | PRD review: owner choices for 1–7 (earnings test B; payroll tax A; employer offer A; yield A; health-cost growth as a reference-panel input, no pre-fill; quick-start Roth B; current-employer plan A); fixes 8–19. New features F-I15, F-X17, F-M12, F-M13 | Each feature's Basis; [§11.3 reference-panel input](11_rule_data.md#pattern-reference-panel-input); git commits "Review #n" |
 | Item 9b | December 1, 2026 | Text calculation trace Launch; flowchart Later; trace record in TDD | [F-P10](07_features/rules_transparency.md#f-p10), [§14](14_release_open_items.md#phase-3-handoff) |
 
 ## Where to find a topic
