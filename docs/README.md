@@ -16,6 +16,7 @@ This repository contains the working product definition, U.S. retirement-domain 
 | Know what the app calculates, takes as input or only explains | [PRD §8 support matrix](prd/08_support_matrix.md) |
 | Know if a feature is near the advice boundary | [PRD §12](prd/12_advice_boundary.md) |
 | Add, change, delay or remove a feature | [Feature-change workflow](workflow.md) |
+| Update rule values (new year, new law, correction) | [Rule-update steps](workflow.md#rule-updates) |
 | Know which IDs a document may cite | [Traceability](#traceability) |
 | See how a feature is built | `tdd/areas/<area>.md`, line `Implements:` (Phase 3) |
 | See a screen | `design/screens/`, line `Serves:` (Phase 4) |
@@ -48,7 +49,7 @@ prd/                     PRD: index, product, journeys, support matrix, calculat
   07_features/           Features by area (one file per area; one grep-able row per feature)
 archive/                 History: original handoff, PRD discovery pass, PRD-readiness review, implementation priorities
 session_handoff.md       Compact continuity document
-workflow.md              Feature-change workflow: change types, steps, layer checklist
+workflow.md              Feature-change workflow and rule-update steps
 ```
 
 ## Research and planning status
