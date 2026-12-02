@@ -49,14 +49,14 @@ Every L and O row gets the unsupported-case warning when the user's facts touch 
 |---|---|---|---|
 | Ordinary brackets, long-term gains 0/15/20 stacking | C | R01, R02 | F-X1 |
 | Realized gains from aggregate basis | C | D6 | F-X2 |
-| Interest and qualified dividends from user-entered yields; cash return is interest | C | Review finding 4, option A (December 2, 2026); blank yield = 0, labeled | F-W4, F-X2 |
+| Interest and qualified dividends from user-entered yields; cash return is interest | C | Review finding 4, option A (December 1, 2026); blank yield = 0, labeled | F-W4, F-X2 |
 | Tax-exempt interest | U | Yearly amount; used in MAGIs (A4) | F-X2, F-X5 |
 | Standard deduction, 65+ addition, enhanced senior deduction with phaseout | C | R01-b, R01-d; C2-P28 | F-X3 |
 | Taxable Social Security | C | R03 | F-X4 |
 | AGI, taxable income and four MAGI measures (credit, IRMAA, senior deduction, NIIT) | C | A4, A7, 3a; R08 | F-X5 |
 | Roth conversions with pro rata rule | C | R04 | F-X6 |
 | Net investment income tax | C | 3a: NII = interest + dividends + realized gains; rental and passive income out (warning); R11 | F-X7 |
-| Payroll tax on wages: Social Security, Medicare and Additional Medicare tax | C | Review finding 2, option A (December 2, 2026); C2-P33 to C2-P35; R14 | F-X17 |
+| Payroll tax on wages: Social Security, Medicare and Additional Medicare tax | C | Review finding 2, option A (December 1, 2026); C2-P33 to C2-P35; R14 | F-X17 |
 | Itemized deductions | U | 3b: one Schedule A total per year; engine takes the larger. Full Schedule A is L | F-X8, F-X10 |
 | State income tax | U | Cash-flow amount only (D7) | F-X9, F-X11 |
 | Qualified charitable distributions | L | | F-X12 |
@@ -81,7 +81,7 @@ Every L and O row gets the unsupported-case warning when the user's facts touch 
 | Roth ordering and both 5-year clocks | C | A11; R10 | F-S8 |
 | Other exceptions | U | User marks "exception applies" | F-S9 |
 | Rollover warnings | C | D6 | F-S10 |
-| Plan of a current employer before 59½: not available unless the user marks "allows in-service withdrawals" | C | Review finding 7, option A (December 2, 2026); hardship withdrawals and loans not modeled | F-W3, F-H4 |
+| Plan of a current employer before 59½: not available unless the user marks "allows in-service withdrawals" | C | Review finding 7, option A (December 1, 2026); hardship withdrawals and loans not modeled | F-W3, F-H4 |
 | SEPP / 72(t) | L | A12; synthesis §5.2 | F-S11 |
 
 ## Category 5: Healthcare
@@ -90,10 +90,10 @@ Every L and O row gets the unsupported-case warning when the user's facts touch 
 |---|---|---|---|
 | Coverage timeline per person (employer, COBRA, Marketplace, Medicare) | C | D8 | F-M1 |
 | Premiums and cost sharing | U | D8 | F-M2 |
-| Health-cost growth (premiums, cost sharing, future Part B and IRMAA amounts) | U | Review finding 5 (December 2, 2026): reference-panel input, C5-P23, C5-P24; blank = inflation, labeled | F-M13 |
+| Health-cost growth (premiums, cost sharing, future Part B and IRMAA amounts) | U | Review finding 5 (December 1, 2026): reference-panel input, C5-P23, C5-P24; blank = inflation, labeled | F-M13 |
 | Premium tax credit (Form 8962 method) | C | Only with all inputs (D8); A1, A2, A4, A9 | F-M3 |
 | Benchmark premium (SLCSP) | U | A3; CMS data source is L | F-M4, F-M5 |
-| Offer of affordable, minimum-value employer coverage (credit eligibility) | U | Review finding 3, option A (December 2, 2026): yes / no / unknown; affordability calculation is L | F-M3, F-M12 |
+| Offer of affordable, minimum-value employer coverage (credit eligibility) | U | Review finding 3, option A (December 1, 2026): yes / no / unknown; affordability calculation is L | F-M3, F-M12 |
 | Credit months end at Medicare eligibility, with warning | C | A9 | F-M3 |
 | Medicare start months | C | A8; C5-P22 | F-M6 |
 | Part B premium and IRMAA (2-year lookback) | C | R06, HY4 | F-M7 |
@@ -109,7 +109,7 @@ Every L and O row gets the unsupported-case warning when the user's facts touch 
 | Worker benefit from SSA statement amounts at chosen claim ages | U → C | D9; month rules A8 | F-I5 |
 | Claim-age comparison (only with dated SSA amounts) | C | D9; no "best" (D15) | F-I6 |
 | COLA assumption | U | Follows inflation unless changed (8b) | F-I7 |
-| Earnings test withholding before FRA, with the first-year monthly rule | C | Review finding 1, option B (December 2, 2026); C6-P06, C6-P07, C6-P23; R13 | F-I5 |
+| Earnings test withholding before FRA, with the first-year monthly rule | C | Review finding 1, option B (December 1, 2026); C6-P06, C6-P07, C6-P23; R13 | F-I5 |
 | Benefit increase at FRA for months withheld | U | User enters the new SSA amount; warning shown; calculation is L | F-I5, F-I15 |
 | Spousal benefit (current spouse) | U | 3d: user-entered amount and start month; warning when likely; calculation is L | F-I8, F-I9 |
 | Survivor, divorced-spouse benefits; PIA formula | O | D9, D13 | F-I11 |

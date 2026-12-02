@@ -15,7 +15,7 @@
 | W, G, L | Withdrawals, stress cases, strategy discovery, risk and legacy | [withdrawals_risk.md](withdrawals_risk.md) | 19 |
 | P | Rule data, transparency and privacy | [rules_transparency.md](rules_transparency.md) | 12 |
 
-Totals on December 2, 2026: 118 features (78 Launch, 23 Later, 17 Out). To count them again, use the commands in the [PRD README](../README.md#find-a-feature-with-grep).
+Totals on December 1, 2026: 118 features (78 Launch, 23 Later, 17 Out). To count them again, use the commands in the [PRD README](../README.md#find-a-feature-with-grep).
 
 ## Scales (approved November 30, 2026)
 

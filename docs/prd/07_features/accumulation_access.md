@@ -160,7 +160,7 @@ Batch approved December 1, 2026 (F-S2 and F-S4 Impact changed to 2; F-S7 split b
 **Links:** D10; A6, A10; C7-P01, C7-P07; cases R07, HY6. C7-P01 is Pending ([§11.2](../11_rule_data.md#112-rules-with-high-change-risk)).
 
 **Requirements**
-- F-S12.1 RMDs are calculated only for original owners of supported account types (D10), from the applicable age by birth year (C7-P01). Only pre-tax balances count. Roth IRAs and designated Roth accounts in a 401(k) or 403(b) have no RMD while the owner is alive ([IRS RMD topics](https://www.irs.gov/retirement-plans/plan-participant-employee/retirement-topics-required-minimum-distributions-rmds), opened December 2, 2026).
+- F-S12.1 RMDs are calculated only for original owners of supported account types (D10), from the applicable age by birth year (C7-P01). Only pre-tax balances count. Roth IRAs and designated Roth accounts in a 401(k) or 403(b) have no RMD while the owner is alive ([IRS RMD topics](https://www.irs.gov/retirement-plans/plan-participant-employee/retirement-topics-required-minimum-distributions-rmds), opened December 1, 2026).
 - F-S12.2 RMD = prior December 31 balance ÷ the Uniform Lifetime Table period (C7-P07). The engine stores the table version with each result (A6).
 - F-S12.3 IRAs of one owner are added together; the RMD can come from any of them. Each workplace plan has its own RMD from that plan (A10).
 - F-S12.4 The RMD is a gross required distribution, kept apart from the spending need and from the taxable amount (D10). An RMD above the spending need goes to cash or taxable (as in case HY6).

@@ -20,7 +20,7 @@
 | F-M12 | Affordability of an employer coverage offer calculated from employee premiums and household income (C5-P16) | Later | 0.25 | 1 | 50% | n/a | No |
 | F-M13 | Health-cost growth assumption: blank input with a panel of dated official projections (reference-panel input); applies to entered premiums and cost sharing, and to Part B and IRMAA amounts in future years | Launch | 1.0 | 1 | 80% | Review finding 5 | **Yes** |
 
-Batch approved December 1, 2026 (F-M9 Reach changed to 0.1). F-M3.7 and F-M12 added by review finding 3 (option A, December 2, 2026). F-M13 added by review finding 5 (option B without a pre-fill, December 2, 2026).
+Batch approved December 1, 2026 (F-M9 Reach changed to 0.1). F-M3.7 and F-M12 added by review finding 3 (option A, December 1, 2026). F-M13 added by review finding 5 (option B without a pre-fill, December 1, 2026).
 
 **Common rule:** the app does not recommend plans, read networks or formularies, submit enrollment, or decide state program eligibility (D8, D15). The coverage year, the tax year and the Medicare income lookback are separate time concepts (D8).
 
@@ -58,7 +58,7 @@ Batch approved December 1, 2026 (F-M9 Reach changed to 0.1). F-M3.7 and F-M12 ad
 ### F-M3 Premium tax credit estimate
 
 **Basis:** users who leave work before 65 without employer coverage. The credit income ceiling (C5-P18) is a cliff. C5-P18 and C5-P19 are Pending: high change risk ([§11.2](../11_rule_data.md#112-rules-with-high-change-risk)).
-**Links:** D8; A1, A2, A4, A9; C5-P16, C5-P17, C5-P18, C5-P19, C5-P21; cases R05, R08, HY2, HY2-S, HY4, HY7; [IRS PTC Q&A](https://www.irs.gov/affordable-care-act/individuals-and-families/questions-and-answers-on-the-premium-tax-credit), Q1 and Q11–Q12 (opened December 2, 2026).
+**Links:** D8; A1, A2, A4, A9; C5-P16, C5-P17, C5-P18, C5-P19, C5-P21; cases R05, R08, HY2, HY2-S, HY4, HY7; [IRS PTC Q&A](https://www.irs.gov/affordable-care-act/individuals-and-families/questions-and-answers-on-the-premium-tax-credit), Q1 and Q11–Q12 (opened December 1, 2026).
 
 **Requirements**
 - F-M3.1 The estimate runs only when all inputs are present: tax-family size, coverage months, location, plan premium, benchmark premium (F-M4), the employer-offer answer (F-M3.7) and credit MAGI (F-X5). Otherwise the app shows which inputs are missing and gives no credit (D8).
@@ -67,7 +67,7 @@ Batch approved December 1, 2026 (F-M9 Reach changed to 0.1). F-M3.7 and F-M12 ad
 - F-M3.4 A person's credit months end at their first full month of Medicare eligibility, even if not enrolled. A warning shows if they keep the Marketplace plan (A9).
 - F-M3.5 The advance credit equals the final credit. A warning shows the repayment risk, because there is no repayment cap (C5-P19; approval 4c).
 - F-M3.6 Above the income ceiling (C5-P18), the credit is $0.
-- F-M3.7 Employer coverage offer (review finding 3, option A, approved December 2, 2026). A person cannot get the credit for a month in which they can get employer coverage that is affordable and gives minimum value, from their own job or a family member's job (IRS PTC Q&A, Q1, Q11–Q12). For each Marketplace person, the app asks for the months in which a person in the tax family has wages (F-I3): "Is there an offer of affordable, minimum-value employer coverage for this person?" The answer is yes, no or unknown. **Yes:** no credit for that person in those months, and the person is not in the coverage family for the benchmark (F-M3.3). **No:** the estimate runs. **Unknown or blank:** no credit estimate for the year, and the app names the missing input. Education text explains the test (C5-P16) with the source; the app does not decide whether an offer is affordable (F-M12, Later).
+- F-M3.7 Employer coverage offer (review finding 3, option A, approved December 1, 2026). A person cannot get the credit for a month in which they can get employer coverage that is affordable and gives minimum value, from their own job or a family member's job (IRS PTC Q&A, Q1, Q11–Q12). For each Marketplace person, the app asks for the months in which a person in the tax family has wages (F-I3): "Is there an offer of affordable, minimum-value employer coverage for this person?" The answer is yes, no or unknown. **Yes:** no credit for that person in those months, and the person is not in the coverage family for the benchmark (F-M3.3). **No:** the estimate runs. **Unknown or blank:** no credit estimate for the year, and the app names the missing input. Education text explains the test (C5-P16) with the source; the app does not decide whether an offer is affordable (F-M12, Later).
 
 **Acceptance criteria**
 - F-M3.AC1 Cases R05, R08, HY2, HY2-S, HY4 and HY7 give their expected credit.
@@ -153,7 +153,7 @@ Batch approved December 1, 2026 (F-M9 Reach changed to 0.1). F-M3.7 and F-M12 ad
 <a id="f-m13"></a>
 ### F-M13 Health-cost growth assumption
 
-**Basis:** health costs often grow faster than general inflation. CMS sets the Part B premium each year from program costs (C5-P07), and the Medicare Trustees project Medicare costs to grow faster than prices (C5-P23). Without this input, health costs over 20–30 years can be much too low (review finding 5, approved December 2, 2026: official sources listed, no pre-fill).
+**Basis:** health costs often grow faster than general inflation. CMS sets the Part B premium each year from program costs (C5-P07), and the Medicare Trustees project Medicare costs to grow faster than prices (C5-P23). Without this input, health costs over 20–30 years can be much too low (review finding 5, approved December 1, 2026: official sources listed, no pre-fill).
 **Links:** C5-P07, C5-P09, C5-P10, C5-P23, C5-P24; [§11.3 reference-panel input](../11_rule_data.md#pattern-reference-panel-input); [§11.4](../11_rule_data.md#114-values-for-future-years); F-M2, F-M7; [§12](../12_advice_boundary.md).
 
 **Requirements**

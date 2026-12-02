@@ -22,7 +22,7 @@
 | F-I14 | Tax-free part of a pension or annuity calculated by the Simplified Method or the General Rule | Later | 0.1 | 1 | 50% | n/a | No |
 | F-I15 | Benefit increase at FRA for months withheld under the earnings test, calculated | Later | 0.25 | 0.5 | 50% | n/a | No |
 
-Batch approved November 30, 2026 (F-I4 Reach changed to 0.5). F-I14 added by O-3 (option B, December 1, 2026). Earnings test (F-I5.5–F-I5.10) and F-I15 added by review finding 1 (option B, December 2, 2026).
+Batch approved November 30, 2026 (F-I4 Reach changed to 0.5). F-I14 added by O-3 (option B, December 1, 2026). Earnings test (F-I5.5–F-I5.10) and F-I15 added by review finding 1 (option B, December 1, 2026).
 
 ## Launch features
 
@@ -87,14 +87,14 @@ Batch approved November 30, 2026 (F-I4 Reach changed to 0.5). F-I14 added by O-3
 ### F-I5 Social Security worker benefit
 
 **Basis:** almost all users get Social Security. Journey C needs the income.
-**Links:** D9; A8; Approval 1; C6-P01, C6-P02, C6-P03, C6-P06, C6-P07, C6-P22, C6-P23; cases R03 (taxation, F-X4), R13 (earnings test); matrix [Category 6](../08_support_matrix.md#category-6-guaranteed-income); [SSA, Receiving benefits while working](https://www.ssa.gov/benefits/retirement/planner/whileworking.html) and [Special earnings limit rule](https://www.ssa.gov/benefits/retirement/planner/rule.html) (opened December 2, 2026).
+**Links:** D9; A8; Approval 1; C6-P01, C6-P02, C6-P03, C6-P06, C6-P07, C6-P22, C6-P23; cases R03 (taxation, F-X4), R13 (earnings test); matrix [Category 6](../08_support_matrix.md#category-6-guaranteed-income); [SSA, Receiving benefits while working](https://www.ssa.gov/benefits/retirement/planner/whileworking.html) and [Special earnings limit rule](https://www.ssa.gov/benefits/retirement/planner/rule.html) (opened December 1, 2026).
 
 **Requirements**
 - F-I5.1 The user enters the monthly amount from an SSA statement or official estimator for a chosen claim age, with the estimate date and the future-earnings assumption (D9).
 - F-I5.2 The engine applies the month rules in C6-P22: the age is attained the day before the birthday, and each benefit is paid the month after it is due.
 - F-I5.3 The engine does not calculate the benefit from the earnings record (D9; F-I11).
 - F-I5.4 Benefit amounts grow each year by the COLA assumption (F-I7).
-- F-I5.5 Earnings test (review finding 1, option B, approved December 2, 2026). In a year in which a person gets retirement benefits for a month before their full retirement age (FRA, C6-P02) and has earnings, the engine withholds benefits: if under FRA all year, by the ratio and above the limit in C6-P06; in the year FRA is reached, by the ratio and above the limit in C6-P07, counting only earnings in the months before the FRA month. From the FRA month, nothing is withheld.
+- F-I5.5 Earnings test (review finding 1, option B, approved December 1, 2026). In a year in which a person gets retirement benefits for a month before their full retirement age (FRA, C6-P02) and has earnings, the engine withholds benefits: if under FRA all year, by the ratio and above the limit in C6-P06; in the year FRA is reached, by the ratio and above the limit in C6-P07, counting only earnings in the months before the FRA month. From the FRA month, nothing is withheld.
 - F-I5.6 Earnings for the test are wages (F-I1, F-I2) and net self-employment earnings (F-I2.2) of that person, for the whole calendar year, also before the benefit starts. Pensions, annuities, account withdrawals and investment income do not count.
 - F-I5.7 First-year monthly rule (C6-P23). In the first year with benefits, a full benefit is paid for each month in which the person's earnings are at or below the monthly limit and the person does no substantial services in self-employment. Withholding by F-I5.5 applies only to the other months of that year. Months come from the dates (F-I3). A month with self-employment earnings counts as substantial services unless the user marks it otherwise (labeled "user-entered").
 - F-I5.8 The engine withholds an annual dollar amount in the same year, not up to the benefit paid in that year. (SSA holds back whole monthly payments, so the real timing can differ by a few months; the year detail says so.) Withheld benefits are not cash and are not benefits received for tax (F-X4) or credit MAGI (F-X5). The year detail shows "withheld under the earnings test" as its own line.
@@ -144,7 +144,7 @@ Batch approved November 30, 2026 (F-I4 Reach changed to 0.5). F-I14 added by O-3
 **Requirements**
 - F-I8.1 The user can enter a spousal benefit amount and start month for the current spouse.
 - F-I8.2 The engine applies the month rules (F-I5.2) and the earnings test (F-I5.10), and taxes it like other benefits (F-X4).
-- F-I8.3 A warning shows when one spouse's own full-retirement-age (FRA) amount is less than half of the other spouse's FRA amount, because a spousal benefit is then likely (C6-P10). The spousal benefit is up to half of the worker's FRA amount ([SSA, Family benefits](https://www.ssa.gov/family/amount), opened December 2, 2026), so the test uses FRA amounts from the SSA statements, not the amount at the claim age the user picked. If an FRA amount is not entered for both spouses, the year shows "spousal check not done: FRA amount not entered" (F-P5).
+- F-I8.3 A warning shows when one spouse's own full-retirement-age (FRA) amount is less than half of the other spouse's FRA amount, because a spousal benefit is then likely (C6-P10). The spousal benefit is up to half of the worker's FRA amount ([SSA, Family benefits](https://www.ssa.gov/family/amount), opened December 1, 2026), so the test uses FRA amounts from the SSA statements, not the amount at the claim age the user picked. If an FRA amount is not entered for both spouses, the year shows "spousal check not done: FRA amount not entered" (F-P5).
 - F-I8.4 The engine does not calculate the spousal amount (F-I9).
 
 **Acceptance criteria**

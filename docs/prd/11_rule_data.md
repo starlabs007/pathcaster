@@ -46,8 +46,8 @@ These are not rules. They are published assumptions that the app shows as refere
 | C7-P09 | Return reference panel entry (F-W10) | Vanguard return forecasts (10-year) |
 | C7-P10 | Return reference panel entry (F-W10) | J.P. Morgan 2027 Long-Term Capital Market Assumptions (10–15 years) |
 | C7-P11 | Return reference panel entry (F-W10) | Schwab 2026 Long-Term Capital Market Expectations (10 years) |
-| C5-P23 | Health-cost growth panel entry (F-M13); opened December 2, 2026 | 2026 Medicare Trustees Report: per capita Part B + Part D cost growth; total Part B cost growth |
-| C5-P24 | Health-cost growth panel entry (F-M13); opened December 2, 2026 | CMS National Health Expenditure Projections 2025–34 (totals, not per person) |
+| C5-P23 | Health-cost growth panel entry (F-M13); opened December 1, 2026 | 2026 Medicare Trustees Report: per capita Part B + Part D cost growth; total Part B cost growth |
+| C5-P24 | Health-cost growth panel entry (F-M13); opened December 1, 2026 | CMS National Health Expenditure Projections 2025–34 (totals, not per person) |
 
 **Why SSA for inflation (item 8b allowed SSA or CBO):** the Trustees Report states one long-run CPI assumption with low, intermediate and high values. The CBO page opened ([The Budget and Economic Outlook: 2026 to 2036](https://www.cbo.gov/publication/61882), February 11, 2026) states its inflation path for PCE inflation ("roughly in line with the Federal Reserve's long-run goal of 2 percent in 2030"), not for the CPI; CBO's CPI series is in a data file that was not opened. SSA's measure is the CPI-W, which also drives the Social Security COLA, so "COLA follows inflation" uses the same index.
 
@@ -55,7 +55,7 @@ These are not rules. They are published assumptions that the app shows as refere
 
 ### Pattern: reference-panel input
 
-Named and approved December 2, 2026 (review finding 5). Use this pattern for every user assumption about the future that published sources estimate and that the app must not choose (D15).
+Named and approved December 1, 2026 (review finding 5). Use this pattern for every user assumption about the future that published sources estimate and that the app must not choose (D15).
 
 1. **Blank start.** The input starts blank. The app does not pre-fill, average or pick a value.
 2. **Panel.** Next to the input, a panel lists published, dated sources. Each entry shows the source, what it measures, the period, the value or range, the publication date and a link.

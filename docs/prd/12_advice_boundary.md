@@ -40,7 +40,7 @@ These features have **Advice = Yes** in §7. To list them from the files: `grep 
 | [F-G5](07_features/withdrawals_risk.md#later-and-out-features) "Best strategy" ranking, auto-apply | Out | The app decides for the user | Excluded (D15) |
 | [F-L4](07_features/withdrawals_risk.md#later-and-out-features) Estate tax, legal documents, insurance products | Out | Legal and insurance advice | Excluded (D15) |
 
-Totals on December 2, 2026: 19 flagged features (10 Launch, 1 Later, 8 Out).
+Totals on December 1, 2026: 19 flagged features (10 Launch, 1 Later, 8 Out).
 
 ## 12.3 Banned words check
 
