@@ -145,7 +145,7 @@ Batch approved December 1, 2026. F-X14 and F-X15 added by O-1 (option A, Decembe
 <a id="f-x8"></a>
 ### F-X8 Itemized deductions, user-entered total
 
-**Basis:** most users take the standard deduction. Reach is a guess.
+**Basis:** most users take the standard deduction: for tax year 2022, 88.6% of returns claimed a standard deduction and 9.5% itemized ([IRS SOI, Individual Income Tax Returns, Preliminary Data, Tax Year 2022](https://www.irs.gov/pub/irs-soi/soi-a-inpre-id2401.pdf), opened December 2, 2026; preliminary data). Reach for PathCaster users is a guess.
 **Links:** Approval 3b; IRS Topic 501 (opened November 30, 2026).
 
 **Requirements**
@@ -159,7 +159,7 @@ Batch approved December 1, 2026. F-X14 and F-X15 added by O-1 (option A, Decembe
 <a id="f-x9"></a>
 ### F-X9 State income tax as a user-entered amount
 
-**Basis:** most states tax income. A tax of zero would make spending too low.
+**Basis:** most states tax income: in 2026, 41 states tax wage and salary income ([Tax Foundation, State Individual Income Tax Rates and Brackets, 2026](https://taxfoundation.org/data/all/state/state-income-tax-rates-2026/), rates as of February 11, 2026, opened December 2, 2026; a secondary source that compiles state laws). A tax of zero would make spending too low.
 **Links:** D7.
 
 **Requirements**
