@@ -101,6 +101,7 @@
 - F-H4.7 Pensions and annuities are income streams (F-I10), not account balances.
 - F-H4.8 The app does not infer tax or access rules for an asset type it does not support (D6). Such an asset gets an unsupported warning (F-P6).
 - F-H4.9 Each workplace plan stores the job (employer and exit date) that it belongs to, and the user flag "allows in-service withdrawals" (F-W3.5).
+- F-H4.10 Each person stores one Traditional IRA basis: the after-tax amount in all of that person's traditional IRAs (a fact, §6.3; from the person's last Form 8606, line 14). It belongs to the person, not to one account, because all of a person's traditional IRAs make one pool (C2-P23, F-X6.2). Blank means no basis, labeled "no IRA basis entered". The engine carries the remaining basis to the next year (review 2 P1-03).
 
 **Acceptance criteria**
 - F-H4.AC1 An attempt to mark a Roth IRA as joint is refused with a short reason.

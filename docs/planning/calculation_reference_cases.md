@@ -136,6 +136,7 @@ All cases are for one person. The ratios are exact, so the Form 8606 rounding ru
 | R04-b | Backdoor Roth with a pre-tax IRA | 7,500 (new nondeductible contribution, no prior basis) | 92,500 | 7,500 | 7,500 ÷ 100,000 = 7.5% | 562.50 | **6,937.50** | 6,937.50 |
 | R04-c | As R04-b, but the 92,500 pre-tax IRA was rolled into the person's 401(k) before Dec 31 | 7,500 | 0 | 7,500 | 7,500 ÷ 7,500 = 100% | 7,500 | **0** | 0 |
 | R04-d | As R04-b, but 100,000 was rolled from a 401(k) into the IRA in November | 7,500 | 192,500 | 7,500 | 7,500 ÷ 200,000 = 3.75% | 281.25 | **7,218.75** | 7,218.75 |
+| R04-e | Normal withdrawal, no conversion (review 2 P1-03) | 10,000 | 90,000 | 0 (withdrawal 10,000) | 10,000 ÷ 100,000 = 10% | 1,000 | **9,000** | 9,000 |
 
 - **Parameters:** C1-P04 (the 7,500 contribution limit), C2-P23, C2-P24.
 - **Notes:**

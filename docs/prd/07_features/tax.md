@@ -119,8 +119,10 @@ Batch approved December 1, 2026. F-X14 and F-X15 added by O-1 (option A, Decembe
 - F-X6.4 The app shows the conversion's effect on tax, credit, IRMAA and outcomes. It never says a conversion amount is "best" or suggests an amount (D15; F-G4).
 - F-X6.5 In a year with an RMD from the source account (F-S12), the RMD is never part of the conversion: "You can't convert amounts that must be distributed" under the RMD rules (IRS Pub 590-A). The engine pays the RMD as a distribution and adds the conversion on top of it. The year detail shows the RMD and the conversion as separate lines, with a note that the RMD cannot be converted.
 
+- F-X6.6 The same pool rule applies to every distribution from a traditional IRA, not only to a conversion (Form 8606, lines 6 to 10). In a year with both, one nontaxable share applies to the distributions and the conversions together. The basis is the person's Traditional IRA basis (F-H4.10) (review 2 P1-03).
+
 **Acceptance criteria**
-- F-X6.AC1 Cases R04-a, R04-b and HY3 give their expected results.
+- F-X6.AC1 Cases R04-a, R04-b, R04-e and HY3 give their expected results.
 - F-X6.AC2 An owner with a $20,000 IRA RMD enters a $50,000 conversion in the same year: the year shows a $20,000 RMD (cash), a $50,000 conversion, $70,000 of taxable income from the IRA, and the note.
 
 <a id="f-x7"></a>
