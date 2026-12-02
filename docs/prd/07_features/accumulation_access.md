@@ -77,7 +77,7 @@ Batch approved December 1, 2026 (F-S2 and F-S4 Impact changed to 2; F-S7 split b
 **Links:** A12; Approval 4b; C4-P01, C4-P02; case R10.
 
 **Requirements**
-- F-S5.1 A withdrawal before age 59½ from a Traditional IRA or workplace plan gets the additional tax on its taxable part (C4-P01), unless a supported exception applies (F-S6, F-S7, F-S8, F-S9).
+- F-S5.1 A withdrawal before age 59½ from a Traditional, SEP or SIMPLE IRA or a workplace plan gets the additional tax on its taxable part (C4-P01), unless a supported exception applies (F-S6, F-S7, F-S8, F-S9).
 - F-S5.2 When the user's account order (F-W3) reaches an account with this cost, the engine uses it, adds the cost to the gap, and marks the year: "Additional tax $X: <account> used before 59½" (4b).
 - F-S5.3 The engine never skips an account to avoid the tax (4b; D10, D15).
 
@@ -162,7 +162,7 @@ Batch approved December 1, 2026 (F-S2 and F-S4 Impact changed to 2; F-S7 split b
 **Requirements**
 - F-S12.1 RMDs are calculated only for original owners of supported account types (D10), from the applicable age by birth year (C7-P01). Only pre-tax balances count. Roth IRAs and designated Roth accounts in a 401(k) or 403(b) have no RMD while the owner is alive ([IRS RMD topics](https://www.irs.gov/retirement-plans/plan-participant-employee/retirement-topics-required-minimum-distributions-rmds), opened December 1, 2026).
 - F-S12.2 RMD = prior December 31 balance ÷ the Uniform Lifetime Table period (C7-P07). The engine stores the table version with each result (A6).
-- F-S12.3 IRAs of one owner are added together; the RMD can come from any of them. Each workplace plan has its own RMD from that plan (A10).
+- F-S12.3 Traditional, SEP and SIMPLE IRAs of one owner are added together; the RMD can come from any of them. Each workplace plan has its own RMD from that plan (A10).
 - F-S12.4 The RMD is a gross required distribution, kept apart from the spending need and from the taxable amount (D10). An RMD above the spending need goes to cash or taxable (as in case HY6).
 - F-S12.5 If a person has wages from a plan employer past the applicable age, a warning shows and the user can enter the plan's RMD as a labeled user-entered amount (A10; F-S14).
 - F-S12.6 The spouse-beneficiary table condition (C7-P02) is not modeled; a warning shows when it may apply.

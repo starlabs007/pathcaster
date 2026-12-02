@@ -27,7 +27,7 @@ Every L and O row gets the unsupported-case warning when the user's facts touch 
 | Dependents | U | Only for tax-family size and household income (D3; A9) | F-H5 |
 | Facts profile shared by all timelines | C | Approval 2b | F-H3 |
 | Cash; taxable brokerage with aggregate basis | C | D6. Can be joint | F-H4, F-X2 |
-| Traditional IRA; Roth IRA | C | D6. One owner only: an IRA is "for the exclusive benefit of an individual or his beneficiaries" (26 U.S.C. §408(a)) | F-H4 |
+| Traditional IRA; SEP IRA; SIMPLE IRA; Roth IRA | C | SEP and SIMPLE IRAs follow the Traditional IRA rules (review 2 P1-03, option A, December 1, 2026); contributions to them not modeled (F-X16); SIMPLE 2-year rule: warning only. D6. One owner only: an IRA is "for the exclusive benefit of an individual or his beneficiaries" (26 U.S.C. §408(a)) | F-H4 |
 | 401(k) / 403(b), pre-tax and designated Roth | C | D6. One owner | F-H4 |
 | Governmental 457(b) | C | D6; A12. Rolled-in amounts: not tracked at launch, warning shown; separate tracking is L (7a) | F-H4, F-S7, F-S16 |
 | HSA, kept apart from general spending | C | D6; 3c | F-H4, F-M9 |
