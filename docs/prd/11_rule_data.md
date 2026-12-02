@@ -18,6 +18,8 @@ Each value the engine uses is versioned data, not a constant in code (synthesis 
 | Source | Link to the primary source, and its publication or retrieval date |
 | Last verified | The date someone last checked the value against the source |
 | Change risk | Annual / Sunset YYYY / Pending / Stable (the category-table scale) |
+| Index pattern | Price-indexed / wage-indexed / other index / not indexed, as the law or program sets it (§11.4) |
+| Rounding | The rounding rule for an indexed value, from its source (for example, round down to a multiple of $50 under 26 U.S.C. §1(f)(7)) |
 | Rule version | The release of the rule set that holds this value |
 
 ## 11.2 Rules with high change risk
@@ -51,7 +53,14 @@ These are not rules. They are published assumptions that the app shows as refere
 
 ## 11.4 Values for future years
 
-The category tables hold values for 2026 and some for 2027. A projection runs for decades. **Open item [O-8](14_release_open_items.md#15-open-questions-and-deferred-items):** how the engine sets an indexed value (for example a bracket edge or the standard deduction) for a year with no published value. The reference cases use frozen 2026 values (rule 1A), but that rule is for test fixtures only. Laws with an end date (§11.2) apply in all options.
+The category tables hold values for 2026 and some for 2027. A projection runs for decades. Rule (O-8, option B, approved December 1, 2026). For a year with no published value:
+
+1. **Indexed values** (price-indexed, wage-indexed or other index) grow from the last published value with the timeline's inflation rate (F-W4). The engine applies the value's rounding rule each year. Examples: bracket edges and the standard deduction (the law uses the chained CPI, [26 U.S.C. §1(f)(3)](https://www.law.cornell.edu/uscode/text/26/1)); the Social Security wage base (the law uses the national average wage index, [SSA](https://www.ssa.gov/oact/COLA/cbb.html)).
+2. **Values that are not indexed** stay at their value in law. Examples: NIIT thresholds (C2-P11), Social Security taxation base amounts (C2-P27), the SE tax minimum (C2-P31).
+3. **End dates in law** (§11.2) apply.
+4. Each projected value is labeled "projected" with the inflation rate used (F-P4). A published value always replaces a projected one at the next rule update (§11.5).
+
+In today's dollars (approval 5b), an indexed limit stays flat. The law's chained CPI usually grows a little slower than the inflation pre-fill (C7-P08, CPI-W), so projected limits can grow slightly faster than the law makes them grow. A separate projected index for each pattern is F-P12 (Later). The reference cases keep frozen 2026 values (rule 1A) as test fixtures only.
 
 ## 11.5 Rule updates
 

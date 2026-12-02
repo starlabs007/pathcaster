@@ -10,15 +10,16 @@
 | F-P2 | Yearly rule update: the timeline shows its rule version; a new rule set recalculates with a notice | Launch | 1.0 | 1 | 80% | D17, synthesis §8 | No |
 | F-P3 | "Why this number": the year detail links each amount to its inputs, rules and sources | Launch | 0.75 | 1 | 80% | Synthesis §5.1 #5 | No |
 | F-P4 | Value labels: user-entered, administrator quote, rule-derived or app-estimated, with a valuation date | Launch | 1.0 | 1 | 80% | D6, D14 | No |
-| F-P5 | Completeness: missing inputs show next to every result; no outcome strip until essential spending is entered | Launch | 1.0 | 2 | 80% | Approval 1, walkthroughs | No |
+| F-P5 | Completeness: missing inputs show next to every result; no outcome strip until essential spending and a return are entered | Launch | 1.0 | 2 | 80% | Approval 1, walkthroughs | No |
 | F-P6 | Unsupported cases: a clear warning when an input is outside the supported scope (for example, rental income and NIIT) | Launch | 0.5 | 2 | 80% | D17 | No |
 | F-P7 | Notices on results and strategy cards: "hypothetical, for education, not advice" | Launch | 1.0 | 0.5 | 80% | D15 | **Yes** |
 | F-P8 | Privacy controls: data export, account deletion, retention, encryption | Launch | 1.0 | 0.5 | 80% | D14, D17 | No |
 | F-P9 | Printable or PDF plan report | Later | 0.5 | 1 | 50% | n/a | No |
 | F-P10 | Calculation trace (text): for one timeline-year, every engine step in stage order, with rule / parameter ID, source, labeled inputs and output; every pass of the stage 7 loop; export as Markdown or CSV. "Why this number" opens it | Launch | 0.5 | 1 | 80% | Item 9b | No |
 | F-P11 | Calculation trace flowchart: graph of values for one year, from one result back to what feeds it; stages fold; the tax loop shows as one "repeated N times" box | Later | 0.25 | 0.5 | 50% | n/a | No |
+| F-P12 | Projected index for each indexed rule value (chained CPI, wage index, Medicare cost growth) from dated published projections, in place of the timeline inflation | Later | 1.0 | 0.5 | 50% | n/a | No |
 
-Batch 9 approved December 1, 2026 (F-P9 Impact changed to 1). F-P10 and F-P11 added by item 9b (December 1, 2026, option A).
+Batch 9 approved December 1, 2026 (F-P9 Impact changed to 1). F-P10 and F-P11 added by item 9b (December 1, 2026, option A). F-P12 added by O-8 (December 1, 2026, option B).
 
 ## Launch features
 
@@ -161,5 +162,6 @@ Batch 9 approved December 1, 2026 (F-P9 Impact changed to 1). F-P10 and F-P11 ad
 |---|---|---|---|
 | [F-P9](#summary) Printable or PDF plan report | Data export (F-P8) and trace export (F-P10) | No report | Users ask for it (MaxiFi and others offer PDF and Excel export, per the walkthroughs) |
 | [F-P11](#summary) Calculation trace flowchart | Text trace (F-P10) | Text trace only | Phase 4 design work is done for it (item 9b) |
+| [F-P12](#summary) Own projected index for each indexed rule value | Indexed values grow with the timeline inflation (§11.4) | Label "projected with this timeline's inflation" | The gap between the chained CPI and the inflation pre-fill (C7-P08) is measured from an opened source and is material over a typical horizon, or the wage index or Part B premium growth differs materially |
 
 Notes: accessibility, what-if speed, sign-in and storage are [§13](../13_nonfunctional.md) items or Phase 3 tech decisions.
