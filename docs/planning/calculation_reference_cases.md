@@ -1,7 +1,7 @@
 # Calculation reference cases
 
-Status: **Parts 1 and 2 complete.** Part 1: single-rule cases R01–R12 (R01-d, R07-d, R08–R11 added November 30, 2026; R12 added December 1, 2026). Part 2: household-year cases HY1–HY7, built from the Part 1 rules and the H1 test household.
-Last updated: December 1, 2026.
+Status: **Parts 1 and 2 complete.** Part 1: single-rule cases R01–R13 (R01-d, R07-d, R08–R11 added November 30, 2026; R12 added December 1, 2026; R13 added December 2, 2026). Part 2: household-year cases HY1–HY7, built from the Part 1 rules and the H1 test household.
+Last updated: December 2, 2026.
 
 ## Purpose
 
@@ -280,6 +280,33 @@ Tests how the engine derives months from dates. Inputs are test data.
 - **Steps:** 430 × 92.35% = 397.11, less than $400 (C2-P31).
 - **Expected:** SE tax **$0**. AGI $430.
 
+## R13: Social Security earnings test (2026, review finding 1)
+
+- **Inputs, common:** One person who gets retirement benefits before full retirement age (FRA) and has earnings. Benefit amounts are inputs. "Benefits paid" is the cash in the year and the amount that the taxable-benefit rule (R03) uses.
+- **Parameters:** C6-P02, C6-P06, C6-P07, C6-P22, C6-P23.
+- **Notes:** The engine withholds an annual dollar amount in the same year (PRD F-I5.8). SSA holds back whole monthly payments, so its timing can differ. The increase at FRA for withheld months is not calculated (PRD F-I5.9). Earnings count for the whole calendar year, also before the benefit starts; that is why R13-c needs the monthly rule.
+
+### R13-a: Under FRA all year
+
+- **Inputs:** Born March 10, 1963 (FRA 67, in 2030). Benefits $1,000 a month, 12 payments in 2026. Wages $34,480 in 2026. Not the first year of benefits.
+- **Steps:** Excess = 34,480 − 24,480 (C6-P06) = 10,000. Withheld = 10,000 ÷ 2 = 5,000.
+- **Expected:** Withheld **$5,000**. Benefits paid **$7,000**.
+
+### R13-b: Year FRA is reached
+
+- **Inputs:** Born July 2, 1959. FRA is 66 and 10 months (C6-P02). The person attains 66 on July 1, 2025 (C6-P22), so FRA is reached on May 1, 2026: the FRA month is May 2026. Benefits $2,000 a month, 12 payments in 2026. Wages $70,160 in January to April and $40,000 in May to December. Not the first year of benefits.
+- **Steps:** Only January to April count. Excess = 70,160 − 65,160 (C6-P07) = 5,000. Withheld = 5,000 ÷ 3 = 1,666.67 (to the cent). The $40,000 from May does not count.
+- **Expected:** Withheld **$1,666.67**. Benefits paid **$22,333.33**.
+
+### R13-c: First-year monthly rule
+
+- **Inputs:** Born June 15, 1964. Attains 62 on June 14, 2026, so is 62 for all of July: first benefit month July 2026 (C6-P22). Wages $60,000 in January to June; leaves work June 30; no earnings after. Benefits $1,500 a month from July. No self-employment.
+- **Steps:**
+  1. Annual test alone: excess = 60,000 − 24,480 = 35,520; withheld = 17,760, more than all 2026 benefits. This is the result the monthly rule prevents.
+  2. Monthly rule (C6-P23): 2026 is the first year of benefits. July to December each have earnings $0, at or below $2,040, and no self-employment, so each is a full-benefit month. Withheld = 0.
+  3. Payment timing (C6-P22): benefits for July to November are paid in August to December; the December benefit is paid in January 2027.
+- **Expected:** Withheld **$0**. 2026 benefits paid **$7,500** (5 payments).
+
 ## Part 2: household-year cases
 
 Each case is **one calendar year** for the H1 test household from the [competitor walkthroughs](../research/competitor_walkthroughs.md) (or a stated variant). The cases combine the Part 1 rules in one year, as the D11 shared annual layer must do.
@@ -471,6 +498,8 @@ Opened for this document (values in the category tables):
 - 26 U.S.C. §408A(d), Roth IRA distribution rules (Cornell LII mirror; opened November 30, 2026, for A11): https://www.law.cornell.edu/uscode/text/26/408A
 - IRS Topic 558, Additional tax on early distributions from retirement plans other than IRAs (updated November 9, 2026; opened November 30, 2026, for A12): https://www.irs.gov/taxtopics/tc558
 - IRS, Schedule SE (Form 1040) 2026, Part I lines 4a–13 (opened December 1, 2026, for R12): https://www.irs.gov/pub/irs-pdf/f1040sse.pdf
+- SSA, Receiving benefits while working (2026 limits and ratios; opened December 2, 2026, for R13): https://www.ssa.gov/benefits/retirement/planner/whileworking.html
+- SSA, Special earnings limit rule (2026 monthly limits; opened December 2, 2026, for R13): https://www.ssa.gov/benefits/retirement/planner/rule.html
 - IRS, Net Investment Income Tax (updated July 1, 2026) and Questions and Answers on the NIIT (updated September 14, 2026), opened November 30, 2026, for R11: https://www.irs.gov/individuals/net-investment-income-tax and https://www.irs.gov/newsroom/questions-and-answers-on-the-net-investment-income-tax
 - CMS 2026 Medicare Parts A & B premiums and deductibles fact sheet: https://www.cms.gov/newsroom/fact-sheets/2026-medicare-parts-b-premiums-deductibles
 - 26 U.S.C. §86 (Cornell LII): https://www.law.cornell.edu/uscode/text/26/86
