@@ -109,7 +109,7 @@ Every L and O row gets the unsupported-case warning when the user's facts touch 
 | Worker benefit from SSA statement amounts at chosen claim ages | U → C | D9; month rules A8 | F-I5 |
 | Claim-age comparison (only with dated SSA amounts) | C | D9; no "best" (D15) | F-I6 |
 | COLA assumption | U | Follows inflation unless changed (8b) | F-I7 |
-| Earnings test withholding before FRA, with the first-year monthly rule | C | Review finding 1, option B (December 1, 2026); C6-P06, C6-P07, C6-P23; R13 | F-I5 |
+| Earnings test withholding before FRA, with the grace-year monthly rule | C | Review finding 1, option B (December 1, 2026); grace year per review 2 P2-02; C6-P06, C6-P07, C6-P23; R13. A second grace year is not modeled | F-I5 |
 | Benefit increase at FRA for months withheld | U | User enters the new SSA amount; warning shown; calculation is L | F-I5, F-I15 |
 | Spousal benefit (current spouse) | U | 3d: user-entered amount and start month; warning when likely; calculation is L | F-I8, F-I9 |
 | Survivor, divorced-spouse benefits; PIA formula | O | D9, D13 | F-I11 |

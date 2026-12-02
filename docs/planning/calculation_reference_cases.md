@@ -284,28 +284,38 @@ Tests how the engine derives months from dates. Inputs are test data.
 
 - **Inputs, common:** One person who gets retirement benefits before full retirement age (FRA) and has earnings. Benefit amounts are inputs. "Benefits paid" is the cash in the year and the amount that the taxable-benefit rule (R03) uses.
 - **Parameters:** C6-P02, C6-P06, C6-P07, C6-P22, C6-P23.
-- **Notes:** The engine withholds an annual dollar amount in the same year (PRD F-I5.8). SSA holds back whole monthly payments, so its timing can differ. The increase at FRA for withheld months is not calculated (PRD F-I5.9). Earnings count for the whole calendar year, also before the benefit starts; that is why R13-c needs the monthly rule.
+- **Notes:** The engine withholds an annual dollar amount in the same year (PRD F-I5.8). SSA holds back whole monthly payments, so its timing can differ. The increase at FRA for withheld months is not calculated (PRD F-I5.9). Earnings count for the whole calendar year, also before the benefit starts; that is why R13-c needs the monthly rule. The grace year is the first year with benefits that has a non-service month before FRA (SSA Handbook 1807); R13-d shows a grace year after the first year with benefits.
 
 ### R13-a: Under FRA all year
 
-- **Inputs:** Born March 10, 1963 (FRA 67, in 2030). Benefits $1,000 a month, 12 payments in 2026. Wages $34,480 in 2026. Not the first year of benefits.
+- **Inputs:** Born March 10, 1963 (FRA 67, in 2030). Benefits $1,000 a month, 12 payments in 2026. Wages $34,480 in 2026. Not a grace year (the grace year was used in an earlier year).
 - **Steps:** Excess = 34,480 − 24,480 (C6-P06) = 10,000. Withheld = 10,000 ÷ 2 = 5,000.
 - **Expected:** Withheld **$5,000**. Benefits paid **$7,000**.
 
 ### R13-b: Year FRA is reached
 
-- **Inputs:** Born July 2, 1959. FRA is 66 and 10 months (C6-P02). The person attains 66 on July 1, 2025 (C6-P22), so FRA is reached on May 1, 2026: the FRA month is May 2026. Benefits $2,000 a month, 12 payments in 2026. Wages $70,160 in January to April and $40,000 in May to December. Not the first year of benefits.
+- **Inputs:** Born July 2, 1959. FRA is 66 and 10 months (C6-P02). The person attains 66 on July 1, 2025 (C6-P22), so FRA is reached on May 1, 2026: the FRA month is May 2026. Benefits $2,000 a month, 12 payments in 2026. Wages $70,160 in January to April and $40,000 in May to December. Not a grace year (the grace year was used in an earlier year).
 - **Steps:** Only January to April count. Excess = 70,160 − 65,160 (C6-P07) = 5,000. Withheld = 5,000 ÷ 3 = 1,666.67 (to the cent). The $40,000 from May does not count.
 - **Expected:** Withheld **$1,666.67**. Benefits paid **$22,333.33**.
 
-### R13-c: First-year monthly rule
+### R13-c: Grace year = first year with benefits
 
 - **Inputs:** Born June 15, 1964. Attains 62 on June 14, 2026, so is 62 for all of July: first benefit month July 2026 (C6-P22). Wages $60,000 in January to June; leaves work June 30; no earnings after. Benefits $1,500 a month from July. No self-employment.
 - **Steps:**
   1. Annual test alone: excess = 60,000 − 24,480 = 35,520; withheld = 17,760, more than all 2026 benefits. This is the result the monthly rule prevents.
-  2. Monthly rule (C6-P23): 2026 is the first year of benefits. July to December each have earnings $0, at or below $2,040, and no self-employment, so each is a full-benefit month. Withheld = 0.
+  2. Monthly rule (C6-P23): 2026 is the grace year (first year with benefits, and it has non-service months). July to December each have earnings $0, at or below $2,040, and no self-employment, so each is a full-benefit month. Withheld = 0.
   3. Payment timing (C6-P22): benefits for July to November are paid in August to December; the December benefit is paid in January 2027.
 - **Expected:** Withheld **$0**. 2026 benefits paid **$7,500** (5 payments).
+
+### R13-d: Grace year later than the first year with benefits
+
+- **Inputs:** Born June 15, 1964 (FRA 67, in 2031). Benefits $1,500 a month from July 2026, claimed while still working. Wages $3,000 every month of 2026. Wages $20,000 a month in January to March 2027; leaves work March 31, 2027; no earnings after. No self-employment. Values frozen at 2026 (rule 1A).
+- **Steps:**
+  1. 2026: every month has wages of $3,000, above $2,040 (C6-P23), so 2026 has no non-service month and is not the grace year. Annual test only.
+  2. 2027 annual test: excess = 60,000 − 24,480 (C6-P06) = 35,520; withheld = 17,760.
+  3. 2027 is the grace year: April to December are non-service months, so their benefits are paid in full. Withholding applies only to January to March, up to their benefits: 3 × 1,500 = 4,500. Withheld = min(17,760, 4,500) = 4,500.
+  4. Payment timing (C6-P22): 12 payments in 2027 (the December 2026 to November 2027 benefits) = 18,000.
+- **Expected:** 2027 withheld **$4,500**. 2027 benefits paid **$13,500**. (An engine that uses "first year with benefits" would find no grace year in 2027 and withhold $17,760.)
 
 ## R14: Payroll tax on wages (2026, review finding 2)
 
@@ -528,6 +538,7 @@ Opened for this document (values in the category tables):
 - IRS Topic 751, Topic 560 and Topic 424 (payroll tax rates, Additional Medicare tax, 401(k) deferrals; opened December 1, 2026, for R14): https://www.irs.gov/taxtopics/tc751, https://www.irs.gov/taxtopics/tc560, https://www.irs.gov/taxtopics/tc424
 - SSA, Receiving benefits while working (2026 limits and ratios; opened December 1, 2026, for R13): https://www.ssa.gov/benefits/retirement/planner/whileworking.html
 - SSA, Special earnings limit rule (2026 monthly limits; opened December 1, 2026, for R13): https://www.ssa.gov/benefits/retirement/planner/rule.html
+- SSA Handbook 1807, Grace year and non-service month (opened December 1, 2026, for R13-d): https://www.ssa.gov/OP_Home/handbook/handbook.18/handbook-1807.html
 - IRS, Net Investment Income Tax (updated July 1, 2026) and Questions and Answers on the NIIT (updated September 14, 2026), opened November 30, 2026, for R11: https://www.irs.gov/individuals/net-investment-income-tax and https://www.irs.gov/newsroom/questions-and-answers-on-the-net-investment-income-tax
 - CMS 2026 Medicare Parts A & B premiums and deductibles fact sheet: https://www.cms.gov/newsroom/fact-sheets/2026-medicare-parts-b-premiums-deductibles
 - 26 U.S.C. §86 (Cornell LII): https://www.law.cornell.edu/uscode/text/26/86
