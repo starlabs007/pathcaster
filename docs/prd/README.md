@@ -6,8 +6,9 @@
 
 | Item | Value |
 |---|---|
-| Status | **Approved** by the project owner December 2, 2026 (PR #28 merged to `dev`). Phase 3 may start |
-| Date | Drafted December 1, 2026; approved December 2, 2026 |
+| Status | **Approved** by the project owner December 1, 2026 (PR #28 merged to `dev`). Phase 3 may start |
+| Date | Drafted and approved December 1, 2026 |
+| Dates | All dates in the PRD and the docs are Pacific time (America/Los_Angeles), the owner's time zone. A date is the local date of the event, not the UTC date (review P3-01) |
 | Jurisdiction | United States, federal rules only (D7) |
 | Owner | Project owner (approves each change of scope, tier or approved rule) |
 | Builds on | [Decision log](../planning/decisions_and_hypotheses.md) D1–D19; [cross-category synthesis](../planning/cross_category_synthesis.md); [calculation reference cases](../planning/calculation_reference_cases.md); [competitor walkthroughs](../research/competitor_walkthroughs.md); the category research files |
@@ -30,9 +31,10 @@ The PRD uses these approval names. Each was approved by the project owner, one i
 | Batches 1–9; 7a | November 30 – December 1, 2026 | Feature tiers and scores; 457(b) split | [§7 area files](07_features/README.md#area-files) |
 | O-1 to O-9 | December 1, 2026 | Open items found while writing the draft: filing statuses, self-employment tax, pension tax-free part, quick-start groups, fact / plan rule, HSA premiums, blank return, future indexed values, accessibility | [§15.1](14_release_open_items.md#151-items-found-while-writing-this-draft) |
 | Item 8b | December 1, 2026 | Return blank + reference panel; inflation pre-filled; COLA follows inflation | [F-W4](07_features/withdrawals_risk.md#f-w4), [§11.3](11_rule_data.md#113-assumption-reference-sources) |
-| Review findings 1–19 | December 2, 2026 | PRD review: owner choices for 1–7 (earnings test B; payroll tax A; employer offer A; yield A; health-cost growth as a reference-panel input, no pre-fill; quick-start Roth B; current-employer plan A); fixes 8–19. New features F-I15, F-X17, F-M12, F-M13 | Each feature's Basis; [§11.3 reference-panel input](11_rule_data.md#pattern-reference-panel-input); git commits "Review #n" |
+| Review findings 1–19 | December 1, 2026 | PRD review: owner choices for 1–7 (earnings test B; payroll tax A; employer offer A; yield A; health-cost growth as a reference-panel input, no pre-fill; quick-start Roth B; current-employer plan A); fixes 8–19. New features F-I15, F-X17, F-M12, F-M13 | Each feature's Basis; [§11.3 reference-panel input](11_rule_data.md#pattern-reference-panel-input); git commits "Review #n" |
+| Review 2 (P1-01 to P3-02) | December 1, 2026 | Owner's second review ([review_report_2026-12-01.md](review_report_2026-12-01.md)), all 9 findings fixed. Choices: SEP / SIMPLE IRAs as account types (P1-03 A); designated Roth withdrawals calculated (P1-01 A); Medicare status and premium-free Part A end the credit (P2-01 A); in-service flag at all ages (P1-02 B); AMT a Later feature with a launch label (P2-04 A). Dates are Pacific (P3-01). New feature F-X18; cases R04-e, R13-d, R15 | Each feature's text; git commits "Review 2 …" |
 | Item 9b | December 1, 2026 | Text calculation trace Launch; flowchart Later; trace record in TDD | [F-P10](07_features/rules_transparency.md#f-p10), [§14](14_release_open_items.md#phase-3-handoff) |
-| PRD approval (G-1) | December 2, 2026 | Owner approved the whole PRD; PR #28 merged to `dev`; Phase 2 closed and Phase 3 may start | [§14 G-1](14_release_open_items.md) |
+| PRD approval (G-1) | December 1, 2026 | Owner approved the whole PRD; PR #28 merged to `dev`; Phase 2 closed and Phase 3 may start | [§14 G-1](14_release_open_items.md) |
 
 ## Where to find a topic
 

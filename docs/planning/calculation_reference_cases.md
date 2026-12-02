@@ -1,7 +1,7 @@
 # Calculation reference cases
 
-Status: **Parts 1 and 2 complete.** Part 1: single-rule cases R01–R14 (R01-d, R07-d, R08–R11 added November 30, 2026; R12 added December 1, 2026; R13 and R14 added December 2, 2026). Part 2: household-year cases HY1–HY7, built from the Part 1 rules and the H1 test household.
-Last updated: December 2, 2026.
+Status: **Parts 1 and 2 complete.** Part 1: single-rule cases R01–R15 (R01-d, R07-d, R08–R11 added November 30, 2026; R12 added December 1, 2026; R13 and R14 added December 1, 2026; R15 added December 1, 2026 by review 2). Part 2: household-year cases HY1–HY7, built from the Part 1 rules and the H1 test household.
+Last updated: December 1, 2026.
 
 ## Purpose
 
@@ -136,6 +136,7 @@ All cases are for one person. The ratios are exact, so the Form 8606 rounding ru
 | R04-b | Backdoor Roth with a pre-tax IRA | 7,500 (new nondeductible contribution, no prior basis) | 92,500 | 7,500 | 7,500 ÷ 100,000 = 7.5% | 562.50 | **6,937.50** | 6,937.50 |
 | R04-c | As R04-b, but the 92,500 pre-tax IRA was rolled into the person's 401(k) before Dec 31 | 7,500 | 0 | 7,500 | 7,500 ÷ 7,500 = 100% | 7,500 | **0** | 0 |
 | R04-d | As R04-b, but 100,000 was rolled from a 401(k) into the IRA in November | 7,500 | 192,500 | 7,500 | 7,500 ÷ 200,000 = 3.75% | 281.25 | **7,218.75** | 7,218.75 |
+| R04-e | Normal withdrawal, no conversion (review 2 P1-03) | 10,000 | 90,000 | 0 (withdrawal 10,000) | 10,000 ÷ 100,000 = 10% | 1,000 | **9,000** | 9,000 |
 
 - **Parameters:** C1-P04 (the 7,500 contribution limit), C2-P23, C2-P24.
 - **Notes:**
@@ -284,28 +285,38 @@ Tests how the engine derives months from dates. Inputs are test data.
 
 - **Inputs, common:** One person who gets retirement benefits before full retirement age (FRA) and has earnings. Benefit amounts are inputs. "Benefits paid" is the cash in the year and the amount that the taxable-benefit rule (R03) uses.
 - **Parameters:** C6-P02, C6-P06, C6-P07, C6-P22, C6-P23.
-- **Notes:** The engine withholds an annual dollar amount in the same year (PRD F-I5.8). SSA holds back whole monthly payments, so its timing can differ. The increase at FRA for withheld months is not calculated (PRD F-I5.9). Earnings count for the whole calendar year, also before the benefit starts; that is why R13-c needs the monthly rule.
+- **Notes:** The engine withholds an annual dollar amount in the same year (PRD F-I5.8). SSA holds back whole monthly payments, so its timing can differ. The increase at FRA for withheld months is not calculated (PRD F-I5.9). Earnings count for the whole calendar year, also before the benefit starts; that is why R13-c needs the monthly rule. The grace year is the first year with benefits that has a non-service month before FRA (SSA Handbook 1807); R13-d shows a grace year after the first year with benefits.
 
 ### R13-a: Under FRA all year
 
-- **Inputs:** Born March 10, 1963 (FRA 67, in 2030). Benefits $1,000 a month, 12 payments in 2026. Wages $34,480 in 2026. Not the first year of benefits.
+- **Inputs:** Born March 10, 1963 (FRA 67, in 2030). Benefits $1,000 a month, 12 payments in 2026. Wages $34,480 in 2026. Not a grace year (the grace year was used in an earlier year).
 - **Steps:** Excess = 34,480 − 24,480 (C6-P06) = 10,000. Withheld = 10,000 ÷ 2 = 5,000.
 - **Expected:** Withheld **$5,000**. Benefits paid **$7,000**.
 
 ### R13-b: Year FRA is reached
 
-- **Inputs:** Born July 2, 1959. FRA is 66 and 10 months (C6-P02). The person attains 66 on July 1, 2025 (C6-P22), so FRA is reached on May 1, 2026: the FRA month is May 2026. Benefits $2,000 a month, 12 payments in 2026. Wages $70,160 in January to April and $40,000 in May to December. Not the first year of benefits.
+- **Inputs:** Born July 2, 1959. FRA is 66 and 10 months (C6-P02). The person attains 66 on July 1, 2025 (C6-P22), so FRA is reached on May 1, 2026: the FRA month is May 2026. Benefits $2,000 a month, 12 payments in 2026. Wages $70,160 in January to April and $40,000 in May to December. Not a grace year (the grace year was used in an earlier year).
 - **Steps:** Only January to April count. Excess = 70,160 − 65,160 (C6-P07) = 5,000. Withheld = 5,000 ÷ 3 = 1,666.67 (to the cent). The $40,000 from May does not count.
 - **Expected:** Withheld **$1,666.67**. Benefits paid **$22,333.33**.
 
-### R13-c: First-year monthly rule
+### R13-c: Grace year = first year with benefits
 
 - **Inputs:** Born June 15, 1964. Attains 62 on June 14, 2026, so is 62 for all of July: first benefit month July 2026 (C6-P22). Wages $60,000 in January to June; leaves work June 30; no earnings after. Benefits $1,500 a month from July. No self-employment.
 - **Steps:**
   1. Annual test alone: excess = 60,000 − 24,480 = 35,520; withheld = 17,760, more than all 2026 benefits. This is the result the monthly rule prevents.
-  2. Monthly rule (C6-P23): 2026 is the first year of benefits. July to December each have earnings $0, at or below $2,040, and no self-employment, so each is a full-benefit month. Withheld = 0.
+  2. Monthly rule (C6-P23): 2026 is the grace year (first year with benefits, and it has non-service months). July to December each have earnings $0, at or below $2,040, and no self-employment, so each is a full-benefit month. Withheld = 0.
   3. Payment timing (C6-P22): benefits for July to November are paid in August to December; the December benefit is paid in January 2027.
 - **Expected:** Withheld **$0**. 2026 benefits paid **$7,500** (5 payments).
+
+### R13-d: Grace year later than the first year with benefits
+
+- **Inputs:** Born June 15, 1964 (FRA 67, in 2031). Benefits $1,500 a month from July 2026, claimed while still working. Wages $3,000 every month of 2026. Wages $20,000 a month in January to March 2027; leaves work March 31, 2027; no earnings after. No self-employment. Values frozen at 2026 (rule 1A).
+- **Steps:**
+  1. 2026: every month has wages of $3,000, above $2,040 (C6-P23), so 2026 has no non-service month and is not the grace year. Annual test only.
+  2. 2027 annual test: excess = 60,000 − 24,480 (C6-P06) = 35,520; withheld = 17,760.
+  3. 2027 is the grace year: April to December are non-service months, so their benefits are paid in full. Withholding applies only to January to March, up to their benefits: 3 × 1,500 = 4,500. Withheld = min(17,760, 4,500) = 4,500.
+  4. Payment timing (C6-P22): 12 payments in 2027 (the December 2026 to November 2027 benefits) = 18,000.
+- **Expected:** 2027 withheld **$4,500**. 2027 benefits paid **$13,500**. (An engine that uses "first year with benefits" would find no grace year in 2027 and withhold $17,760.)
 
 ## R14: Payroll tax on wages (2026, review finding 2)
 
@@ -333,6 +344,30 @@ Tests how the engine derives months from dates. Inputs are test data.
   2. Additional Medicare tax on wages: 240,000 is below 250,000, so 0.
   3. Reduced threshold for self-employment income = 250,000 − 240,000 = 10,000. Additional Medicare tax = 0.9% × (36,940 − 10,000) = 242.46.
 - **Expected:** Payroll tax A **$11,475**, B **$6,885**. Additional Medicare tax **$242.46**. (B's self-employment tax follows R12.)
+
+## R15: Designated Roth withdrawals (2026, review 2 P1-01)
+
+- **Inputs, common:** One person; one designated Roth account in a 401(k). Withdrawals in 2026. "Basis" is the designated Roth contributions still in the account.
+- **Parameters:** C4-P01, C4-P02, C4-P08.
+- **Notes:** A qualified withdrawal needs both the end of the 5-taxable-year period in that plan and age 59½, disability or death. A withdrawal that is not qualified is pro rata from basis and earnings (IRS FAQs on designated Roth accounts; R15-b uses the IRS FAQ numbers). This is not the Roth IRA order (contributions first, R10).
+
+### R15-a: Qualified
+
+- **Inputs:** Age 62. First designated Roth contribution to the plan in 2018. Balance $100,000; basis $60,000. Withdrawal $10,000.
+- **Steps:** The period (2018 to 2022) has ended and the person is over 59½, so the withdrawal is qualified.
+- **Expected:** Taxable **$0**. Additional tax **$0**. Not in any MAGI.
+
+### R15-b: Not qualified, before 59½
+
+- **Inputs:** Age 52. Left the employer at 50 (no Rule of 55). First contribution in 2015. Balance $10,000; basis $9,400. Withdrawal $5,000.
+- **Steps:** Under 59½, so not qualified. Basis part = 5,000 × 9,400 ÷ 10,000 = 4,700. Earnings part = 300. Additional tax = 10% (C4-P01) × 300 = 30.
+- **Expected:** Taxable **$300**. Additional tax **$30**. Remaining basis **$4,700**.
+
+### R15-c: Not qualified, period not ended
+
+- **Inputs:** Age 61. First contribution to this plan in 2023. Balance $20,000; basis $18,000. Withdrawal $10,000.
+- **Steps:** The period counts 2023, 2024, 2025, 2026 and 2027, so it ends after 2027; a 2026 withdrawal is not qualified. Basis part = 10,000 × 18,000 ÷ 20,000 = 9,000. Earnings part = 1,000. Over 59½, so no additional tax.
+- **Expected:** Taxable **$1,000**. Additional tax **$0**. Remaining basis **$9,000**.
 
 ## Part 2: household-year cases
 
@@ -367,7 +402,7 @@ H1 taxable account basis ratio: $120,000 ÷ $200,000 = 60%. So a sale with proce
 | # | Item | What the cases assume | Used in |
 |---|---|---|---|
 | A8 | Coverage months and claim months | **Closed November 30, 2026 (engine derives; user can override).** The engine derives default benefit and coverage months from the birth date and the chosen start dates (C6-P22, C5-P22), and counts Social Security cash and taxable benefits by the month paid. The user can override the months for a year. HY4–HY6 keep full-year inputs; R09 tests the derivation | HY4, HY5, HY6, R09 |
-| A9 | Marketplace credit when one spouse has Medicare | **Verified November 30, 2026.** Family size and household income use the tax family (both spouses on a joint return), whatever their coverage (26 CFR 1.36B-1(d), (e)). The benchmark covers only the coverage family: members enrolled in a Marketplace plan and not eligible for other minimum essential coverage for the full month (26 CFR 1.36B-3(b)(2), (c)(1), (f)). Medicare is minimum essential coverage (26 CFR 1.36B-2(c)(2)). **Engine (approved):** a person's credit months end at their first full month of Medicare eligibility, even if not enrolled, with a warning if they keep the Marketplace plan | HY4 |
+| A9 | Marketplace credit when one spouse has Medicare | **Verified November 30, 2026.** Family size and household income use the tax family (both spouses on a joint return), whatever their coverage (26 CFR 1.36B-1(d), (e)). The benchmark covers only the coverage family: members enrolled in a Marketplace plan and not eligible for other minimum essential coverage for the full month (26 CFR 1.36B-3(b)(2), (c)(1), (f)). Medicare is minimum essential coverage (26 CFR 1.36B-2(c)(2)). **Engine (approved):** a person's credit months end at their first full month of Medicare eligibility, even if not enrolled, with a warning if they keep the Marketplace plan. **Corrected December 1, 2026 (review 2 P2-01, option A):** 26 CFR 1.36B-2(c)(2)(ii) treats a person who does not enroll as eligible only from the first day of the fourth calendar month after the eligibility event, and a person who would pay a premium for Part A and is not enrolled keeps the credit (HealthCare.gov). PRD F-M3.4 has the corrected rule | HY4 |
 | A10 | RMD from a 401(k) | **Verified November 30, 2026.** Plans use the same Uniform Lifetime Table; each plan's RMD must come from that plan (403(b)s and IRAs can be added together within their own type). A plan may let a non-5% owner who still works there wait until retirement; A is retired, so the age rule applies (IRS RMD topics page; IRS RMD comparison chart). **Engine (approved):** no "still working" delay at launch. If a person has wages from a plan employer past the applicable age, the engine warns and lets the user enter the plan's actual RMD as a labelled user-entered distribution (D10). The delay is a Later candidate | HY6 |
 | A11 | Roth IRA withdrawals | **Verified November 30, 2026 (26 U.S.C. §408A(d)).** Qualified distributions are not in gross income, so not in AGI or any MAGI. Qualified = age 59½, death, disability or first-home purchase, and after the 5-year period from the first Roth contribution year (C4-P07). Non-qualified: ordering (contributions, then conversions first-in first-out with the taxable part first, then earnings); a conversion withdrawn within its own 5 years gets the additional tax (C4-P01, C4-P06). **Engine (approved):** full ordering with both clocks. HY6 assumes A's 5-year period is met. R10 tests the ordering | HY6, R10 |
 | A12 | Age 59½ rule | **Closed November 30, 2026.** The rule is in the parameter tables (C4-P01 to C4-P05); rechecked in IRS Topic 558. The additional tax is 10% of the taxable part of a distribution before 59½. **Engine (approved):** supported exceptions are the Rule of 55 (user confirms the separation year and that the plan belongs to that employer; plans only, not IRAs), governmental 457(b) (amounts rolled in from other plans stay subject to the tax; **changed December 1, 2026:** at launch the engine does not track rolled-in amounts and shows a warning that they may be subject to the tax; separate tracking is a Later feature, PRD F-S16), and Roth contributions and conversions past their own 5 years (A11). For any other exception the user marks the withdrawal "exception applies", shown as user-entered. SEPP is out of launch scope. The Part 2 cases have no withdrawal before 59½. R10 tests the rule | All, R10 |
@@ -525,9 +560,12 @@ Opened for this document (values in the category tables):
 - 26 U.S.C. §408A(d), Roth IRA distribution rules (Cornell LII mirror; opened November 30, 2026, for A11): https://www.law.cornell.edu/uscode/text/26/408A
 - IRS Topic 558, Additional tax on early distributions from retirement plans other than IRAs (updated November 9, 2026; opened November 30, 2026, for A12): https://www.irs.gov/taxtopics/tc558
 - IRS, Schedule SE (Form 1040) 2026, Part I lines 4a–13 (opened December 1, 2026, for R12): https://www.irs.gov/pub/irs-pdf/f1040sse.pdf
-- IRS Topic 751, Topic 560 and Topic 424 (payroll tax rates, Additional Medicare tax, 401(k) deferrals; opened December 2, 2026, for R14): https://www.irs.gov/taxtopics/tc751, https://www.irs.gov/taxtopics/tc560, https://www.irs.gov/taxtopics/tc424
-- SSA, Receiving benefits while working (2026 limits and ratios; opened December 2, 2026, for R13): https://www.ssa.gov/benefits/retirement/planner/whileworking.html
-- SSA, Special earnings limit rule (2026 monthly limits; opened December 2, 2026, for R13): https://www.ssa.gov/benefits/retirement/planner/rule.html
+- IRS Topic 751, Topic 560 and Topic 424 (payroll tax rates, Additional Medicare tax, 401(k) deferrals; opened December 1, 2026, for R14): https://www.irs.gov/taxtopics/tc751, https://www.irs.gov/taxtopics/tc560, https://www.irs.gov/taxtopics/tc424
+- SSA, Receiving benefits while working (2026 limits and ratios; opened December 1, 2026, for R13): https://www.ssa.gov/benefits/retirement/planner/whileworking.html
+- SSA, Special earnings limit rule (2026 monthly limits; opened December 1, 2026, for R13): https://www.ssa.gov/benefits/retirement/planner/rule.html
+- SSA Handbook 1807, Grace year and non-service month (opened December 1, 2026, for R13-d): https://www.ssa.gov/OP_Home/handbook/handbook.18/handbook-1807.html
+- IRS, Retirement topics: designated Roth account, and IRS FAQs on designated Roth accounts (opened December 1, 2026, for R15): https://www.irs.gov/retirement-plans/plan-participant-employee/retirement-topics-designated-roth-account and https://www.irs.gov/retirement-plans/retirement-plans-faqs-on-designated-roth-accounts
+- HealthCare.gov, Medicare and the Marketplace, and 26 CFR 1.36B-2(c)(2)(ii) with Example 3 (opened December 1, 2026, for the A9 correction): https://www.healthcare.gov/medicare/ and https://www.law.cornell.edu/cfr/text/26/1.36B-2
 - IRS, Net Investment Income Tax (updated July 1, 2026) and Questions and Answers on the NIIT (updated September 14, 2026), opened November 30, 2026, for R11: https://www.irs.gov/individuals/net-investment-income-tax and https://www.irs.gov/newsroom/questions-and-answers-on-the-net-investment-income-tax
 - CMS 2026 Medicare Parts A & B premiums and deductibles fact sheet: https://www.cms.gov/newsroom/fact-sheets/2026-medicare-parts-b-premiums-deductibles
 - 26 U.S.C. §86 (Cornell LII): https://www.law.cornell.edu/uscode/text/26/86

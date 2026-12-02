@@ -9,13 +9,13 @@
 | H, T | Household, accounts, timelines and scenarios | [household_timelines.md](household_timelines.md) | 17 |
 | E | Annual engine, outcomes and display | [engine_outcomes.md](engine_outcomes.md) | 9 |
 | I | Work timing and guaranteed income | [income_work_timing.md](income_work_timing.md) | 15 |
-| X | Federal tax | [tax.md](tax.md) | 17 |
+| X | Federal tax | [tax.md](tax.md) | 18 |
 | M | Healthcare | [healthcare.md](healthcare.md) | 13 |
 | S | Accumulation, early access and RMDs | [accumulation_access.md](accumulation_access.md) | 16 |
 | W, G, L | Withdrawals, stress cases, strategy discovery, risk and legacy | [withdrawals_risk.md](withdrawals_risk.md) | 19 |
 | P | Rule data, transparency and privacy | [rules_transparency.md](rules_transparency.md) | 12 |
 
-Totals on December 2, 2026: 118 features (78 Launch, 23 Later, 17 Out). To count them again, use the commands in the [PRD README](../README.md#find-a-feature-with-grep).
+Totals on December 1, 2026: 119 features (78 Launch, 24 Later, 17 Out). To count them again, use the commands in the [PRD README](../README.md#find-a-feature-with-grep).
 
 ## Scales (approved November 30, 2026)
 

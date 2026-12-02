@@ -9,7 +9,7 @@
 | F-H1 | Household of 1 or 2 adults. Each adult has a birth date, work-exit date and planning horizon | Launch | 1.0 | 3 | 80% | Synthesis §5.1 #1, D3 | No |
 | F-H2 | Quick-start baseline: about 12 fields; a missing field shows "not entered" | Launch | 1.0 | 1 | 80% | Approval 1 | No |
 | F-H3 | Shared facts profile: a fact edit updates all timelines, with a notice | Launch | 1.0 | 1 | 80% | Approval 2b | No |
-| F-H4 | Account model: cash, taxable (aggregate basis), Traditional and Roth IRA, 401(k)/403(b) pre-tax and Roth, governmental 457(b), HSA. One owner for each account; only cash and taxable can be joint | Launch | 1.0 | 3 | 80% | Synthesis §5.1 #4, D6 | No |
+| F-H4 | Account model: cash, taxable (aggregate basis), Traditional, SEP, SIMPLE and Roth IRA, 401(k)/403(b) and governmental 457(b), each pre-tax and designated Roth, HSA. One owner for each account; only cash and taxable can be joint | Launch | 1.0 | 3 | 80% | Synthesis §5.1 #4, D6 | No |
 | F-H5 | Dependents, used only for tax-family size and household income | Launch | 0.25 | 2 | 80% | A9 | No |
 | F-H6 | Account linking: aggregation, holdings, credentials | Out | 0.75 | 0.5 | 50% | n/a | No |
 | F-H7 | Child and multi-generation planning (education costs, dependent benefits) | Out | 0.25 | 0.5 | 50% | n/a | No |
@@ -57,7 +57,7 @@
 - F-H2.2 A field the user has not filled shows "not entered". The engine does not put in a hidden default.
 - F-H2.3 The return assumption starts blank; inflation starts with the pre-filled official value (item 8b, F-W4).
 - F-H2.4 The user can add detail later (account types, basis, plan types, pension terms) without starting again.
-- F-H2.5 A balance group with no account type uses the strictest launch rule, so tax and additional tax can be too high but not too low (O-4, option A, approved December 1, 2026). One exception: from 59½ the Roth group assumes the 5-year period is met, so tax can be too low if the first Roth contribution was less than 5 years earlier ([IRS Pub 590-B](https://www.irs.gov/publications/p590b): earnings in a distribution that is not qualified may be taxable). This exception is kept so that the quick start does not tax whole Roth withdrawals; the label shows it (review finding 6, option B, approved December 2, 2026). Each rule is labeled "assumed" on the results that use it, with a prompt to add the detail (F-P5):
+- F-H2.5 A balance group with no account type uses the strictest launch rule, so tax and additional tax can be too high but not too low (O-4, option A, approved December 1, 2026). One exception: from 59½ the Roth group assumes the 5-year period is met, so tax can be too low if the first Roth contribution was less than 5 years earlier ([IRS Pub 590-B](https://www.irs.gov/publications/p590b): earnings in a distribution that is not qualified may be taxable). This exception is kept so that the quick start does not tax whole Roth withdrawals; the label shows it (review finding 6, option B, approved December 1, 2026). Each rule is labeled "assumed" on the results that use it, with a prompt to add the detail (F-P5):
   - Cash: a cash account.
   - Taxable: a taxable account with basis 0, so every sale is all gain (F-X2). Label: "basis not entered".
   - Tax-deferred: a Traditional IRA with no IRA basis. The additional tax applies before 59½ (F-S5). The Rule of 55 and the governmental 457(b) exception do not apply. RMDs follow the IRA rules (F-S12). Label: "IRA rules assumed".
@@ -92,15 +92,17 @@
 **Links:** D6; synthesis §5.1 #4; A10–A12; [§6.2](../05_journeys_household.md#62-accounts); matrix [household](../08_support_matrix.md#household-and-accounts); 26 U.S.C. §408(a) (an IRA is "for the exclusive benefit of an individual"), opened November 30, 2026.
 
 **Requirements**
-- F-H4.1 Supported account types: cash; taxable brokerage; Traditional IRA; Roth IRA; 401(k) / 403(b) pre-tax; 401(k) / 403(b) designated Roth; governmental 457(b); HSA.
+- F-H4.1 Supported account types: cash; taxable brokerage; Traditional IRA; SEP IRA; SIMPLE IRA; Roth IRA; 401(k) / 403(b) pre-tax; 401(k) / 403(b) designated Roth; governmental 457(b) pre-tax; governmental 457(b) designated Roth; HSA.
 - F-H4.2 Each account stores owner, ownership type, account type, tax registration, plan type where relevant, balance, valuation date and provenance (D6, F-P4).
 - F-H4.3 An account has one owner. Only cash and taxable accounts can be joint. The app does not accept a joint IRA or a joint workplace plan.
 - F-H4.4 Taxable accounts store one aggregate cost basis (used by F-X2). No tax lots.
-- F-H4.5 Roth accounts store the contribution and conversion basis needed by F-S8.
+- F-H4.5 Roth accounts store the contribution and conversion basis needed by F-S8. A designated Roth account stores its own first contribution year and contribution basis (F-S8.5).
 - F-H4.6 HSA money is kept apart from general portfolio spending (F-M9).
 - F-H4.7 Pensions and annuities are income streams (F-I10), not account balances.
 - F-H4.8 The app does not infer tax or access rules for an asset type it does not support (D6). Such an asset gets an unsupported warning (F-P6).
 - F-H4.9 Each workplace plan stores the job (employer and exit date) that it belongs to, and the user flag "allows in-service withdrawals" (F-W3.5).
+- F-H4.10 Each person stores one Traditional IRA basis: the after-tax amount in all of that person's traditional IRAs (a fact, §6.3; from the person's last Form 8606, line 14). It belongs to the person, not to one account, because all of a person's traditional IRAs make one pool (C2-P23, F-X6.2). Blank means no basis, labeled "no IRA basis entered". The engine carries the remaining basis to the next year (review 2 P1-03).
+- F-H4.11 SEP and SIMPLE IRAs follow every Traditional IRA rule in the app: withdrawals are taxable (less the basis share), the additional tax before 59½ (F-S5), the basis pool (F-X6.2, F-X6.6), RMDs added together with the owner's other traditional IRAs (F-S12.3), and conversions (F-X6). "Traditional IRA" includes SEP and SIMPLE IRAs for the basis pool ([Form 8606 instructions](https://www.irs.gov/instructions/i8606), category 2 research). Contributions to them are not modeled (F-X16, Later). A SIMPLE IRA withdrawal or transfer before 59½ shows a warning: within 2 years of the first participation in the employer's SIMPLE IRA plan, the additional tax is higher and a transfer to a non-SIMPLE IRA counts as a withdrawal ([IRS, SIMPLE IRA withdrawal and transfer rules](https://www.irs.gov/retirement-plans/simple-ira-withdrawal-and-transfer-rules), opened December 1, 2026). The engine does not calculate that higher tax (review 2 P1-03, option A, approved December 1, 2026).
 
 **Acceptance criteria**
 - F-H4.AC1 An attempt to mark a Roth IRA as joint is refused with a short reason.

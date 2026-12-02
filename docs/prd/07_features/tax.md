@@ -23,8 +23,9 @@
 | F-X15 | Married filing separately | Out | 0.1 | 0.5 | 50% | n/a | No |
 | F-X16 | Self-employment deductions and plans: QBI deduction, self-employed health insurance deduction, SEP and solo 401(k) contributions | Later | 0.25 | 1 | 50% | n/a | No |
 | F-X17 | Payroll tax on wages: Social Security and Medicare tax for each person, and the Additional Medicare tax on wages and self-employment income | Launch | 0.75 | 2 | 80% | Review finding 2 | No |
+| F-X18 | Alternative Minimum Tax (AMT), calculated | Later | 0.1 | 1 | 50% | Review 2 P2-04 | No |
 
-Batch approved December 1, 2026. F-X14 and F-X15 added by O-1 (option A, December 1, 2026). F-X16 added by O-2 (option C, December 1, 2026). F-X17 added by review finding 2 (option A, December 2, 2026).
+Batch approved December 1, 2026. F-X14 and F-X15 added by O-1 (option A, December 1, 2026). F-X16 added by O-2 (option C, December 1, 2026). F-X17 added by review finding 2 (option A, December 1, 2026). F-X18 added by review 2 P2-04 (option A, December 1, 2026).
 
 **Common rule for all tax features:** tax estimates are not tax-return preparation, filing advice or a tax opinion (D7). Each rule uses the parameter version for its tax year (F-P1). Senior deduction parameters C2-P04, C2-P05 and C2-P28 are "Sunset 2028" and must have end dates ([§11](../11_rule_data.md#112-rules-with-high-change-risk)).
 
@@ -39,9 +40,11 @@ Batch approved December 1, 2026. F-X14 and F-X15 added by O-1 (option A, Decembe
 **Requirements**
 - F-X1.1 Ordinary taxable income is taxed by the brackets for the filing status (C2-P25).
 - F-X1.2 Long-term gains and qualified dividends stack on top of ordinary income and are taxed at the preferential bands (C2-P12).
+- F-X1.3 The tax view and each year detail say "Regular income tax only. The Alternative Minimum Tax (AMT) is not calculated" (F-X18, Later). AMT is a separate tax that is added to the regular tax when it applies ([Instructions for Form 6251](https://www.irs.gov/instructions/i6251), opened December 1, 2026). The app never presents the regular tax plus NIIT and payroll tax as the complete federal tax for every household (review 2 P2-04, option A, approved December 1, 2026).
 
 **Acceptance criteria**
 - F-X1.AC1 Cases R01-a, R01-b, R01-c, R02-a and R02-b give their expected tax.
+- F-X1.AC2 Every year detail with federal income tax shows the F-X1.3 label.
 
 <a id="f-x2"></a>
 ### F-X2 Realized gains from the aggregate basis
@@ -53,7 +56,7 @@ Batch approved December 1, 2026. F-X14 and F-X15 added by O-1 (option A, Decembe
 - F-X2.1 A sale from a taxable account realizes a gain of proceeds × (1 − basis ÷ balance), using the account's aggregate basis.
 - F-X2.2 The basis falls in the same proportion as the balance. Money added to the account adds the same amount to basis.
 - F-X2.3 All gains are long-term at launch. Short-term gains and losses are not modeled; a note says so (F-P6).
-- F-X2.4 Interest and dividends (review finding 4, option A, approved December 2, 2026). Each year, the yield (F-W4.7) on each asset class's start-of-year balance in a taxable account, and the whole return of a cash account, are income in that year, even when they stay in the account. Bond yield and cash return are taxable interest (ordinary income, F-X1.1). Stock yield is qualified dividends (preferential bands, F-X1.2); non-qualified dividends are not modeled (note, F-P6). Both are net investment income (F-X7.1) and are in AGI and every MAGI (F-X5). Reinvested amounts add the same amount to basis (F-X2.2).
+- F-X2.4 Interest and dividends (review finding 4, option A, approved December 1, 2026). Each year, the yield (F-W4.7) on each asset class's start-of-year balance in a taxable account, and the whole return of a cash account, are income in that year, even when they stay in the account. Bond yield and cash return are taxable interest (ordinary income, F-X1.1). Stock yield is qualified dividends (preferential bands, F-X1.2); non-qualified dividends are not modeled (note, F-P6). Both are net investment income (F-X7.1) and are in AGI and every MAGI (F-X5). Reinvested amounts add the same amount to basis (F-X2.2).
 - F-X2.5 Tax-exempt interest (for example, municipal bonds) is a user-entered yearly amount. It is not in taxable income but is in the MAGI measures that add it (F-X5.2, F-X5.3).
 
 **Acceptance criteria**
@@ -110,7 +113,7 @@ Batch approved December 1, 2026. F-X14 and F-X15 added by O-1 (option A, Decembe
 ### F-X6 Roth conversion scenario with the pro rata rule
 
 **Basis:** users with large pre-tax balances test this often. Without pro rata, tax is wrong. The user enters the amount; a "bracket room" suggestion is F-G4 (Later) under D15.
-**Links:** C2-P23, C4-P06; case R04, HY3; [§12](../12_advice_boundary.md); PR #24 (pro rata rule research); F-S12; [IRS Pub 590-A](https://www.irs.gov/publications/p590a), "Required distributions" under conversions (opened December 2, 2026).
+**Links:** C2-P23, C4-P06; case R04, HY3; [§12](../12_advice_boundary.md); PR #24 (pro rata rule research); F-S12; [IRS Pub 590-A](https://www.irs.gov/publications/p590a), "Required distributions" under conversions (opened December 1, 2026).
 
 **Requirements**
 - F-X6.1 A Roth conversion is a scenario action (F-T9) with a year, a source account and an amount that the user enters.
@@ -119,8 +122,10 @@ Batch approved December 1, 2026. F-X14 and F-X15 added by O-1 (option A, Decembe
 - F-X6.4 The app shows the conversion's effect on tax, credit, IRMAA and outcomes. It never says a conversion amount is "best" or suggests an amount (D15; F-G4).
 - F-X6.5 In a year with an RMD from the source account (F-S12), the RMD is never part of the conversion: "You can't convert amounts that must be distributed" under the RMD rules (IRS Pub 590-A). The engine pays the RMD as a distribution and adds the conversion on top of it. The year detail shows the RMD and the conversion as separate lines, with a note that the RMD cannot be converted.
 
+- F-X6.6 The same pool rule applies to every distribution from a traditional IRA, not only to a conversion (Form 8606, lines 6 to 10). In a year with both, one nontaxable share applies to the distributions and the conversions together. The basis is the person's Traditional IRA basis (F-H4.10) (review 2 P1-03).
+
 **Acceptance criteria**
-- F-X6.AC1 Cases R04-a, R04-b and HY3 give their expected results.
+- F-X6.AC1 Cases R04-a, R04-b, R04-e and HY3 give their expected results.
 - F-X6.AC2 An owner with a $20,000 IRA RMD enters a $50,000 conversion in the same year: the year shows a $20,000 RMD (cash), a $50,000 conversion, $70,000 of taxable income from the IRA, and the note.
 
 <a id="f-x7"></a>
@@ -168,8 +173,8 @@ Batch approved December 1, 2026. F-X14 and F-X15 added by O-1 (option A, Decembe
 <a id="f-x17"></a>
 ### F-X17 Payroll tax on wages
 
-**Basis:** most users work for some years of the horizon. Without payroll tax, cash in work years is too high (review finding 2, option A, approved December 2, 2026).
-**Links:** C2-P33, C2-P34, C2-P35, C6-P05, C2-P30; F-I1, F-I2, F-S1; cases R14-a, R14-b, R14-c, HY1; [IRS Topic 751](https://www.irs.gov/taxtopics/tc751), [Topic 560](https://www.irs.gov/taxtopics/tc560) and [Topic 424](https://www.irs.gov/taxtopics/tc424) (opened December 2, 2026).
+**Basis:** most users work for some years of the horizon. Without payroll tax, cash in work years is too high (review finding 2, option A, approved December 1, 2026).
+**Links:** C2-P33, C2-P34, C2-P35, C6-P05, C2-P30; F-I1, F-I2, F-S1; cases R14-a, R14-b, R14-c, HY1; [IRS Topic 751](https://www.irs.gov/taxtopics/tc751), [Topic 560](https://www.irs.gov/taxtopics/tc560) and [Topic 424](https://www.irs.gov/taxtopics/tc424) (opened December 1, 2026).
 
 **Requirements**
 - F-X17.1 For each person and year, Social Security tax = C2-P33 × wages up to the wage base (C6-P05), and Medicare tax = C2-P34 × all wages.
@@ -193,3 +198,4 @@ Batch approved December 1, 2026. F-X14 and F-X15 added by O-1 (option A, Decembe
 | [F-X14](#summary) Head of household | Single and married filing jointly only (F-H1.5) | Unsupported-case warning (F-P6) | Single parents or caregivers who support a parent are a large share in research. Needs head-of-household rule data (brackets are not in C2-P25 yet) and a filing status for each year, because the status can end when a dependent leaves |
 | [F-X15](#summary) Married filing separately | Married filing jointly only | Unsupported-case warning (F-P6) | Research shows a user need. IRS: "Most couples save money by filing jointly"; many special limits apply ([IRS Pub 501](https://www.irs.gov/publications/p501)) |
 | [F-X16](#summary) Self-employment deductions and plans | Self-employment tax and the half deduction (F-I2.3, F-I2.4) | Warning: these deductions and plans are not modeled, so tax can be too high | Self-employed users are a large share in research. The health insurance deduction interacts with the premium tax credit (F-M) |
+| [F-X18](#summary) Alternative Minimum Tax | Regular tax only | "Regular income tax only. AMT is not calculated" (F-X1.3) | Research or tests show users with AMT items (for example incentive stock options, private activity bond interest) or income near the AMT exemption phase-out (Form 6251) |
