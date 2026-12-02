@@ -6,8 +6,8 @@
 
 | Item | Value |
 |---|---|
-| Status | **Draft for owner approval.** Not approved for Phase 3 |
-| Date | December 1, 2026 |
+| Status | **Approved** by the project owner December 2, 2026 (PR #28 merged to `dev`). Phase 3 may start |
+| Date | Drafted December 1, 2026; approved December 2, 2026 |
 | Jurisdiction | United States, federal rules only (D7) |
 | Owner | Project owner (approves each change of scope, tier or approved rule) |
 | Builds on | [Decision log](../planning/decisions_and_hypotheses.md) D1–D19; [cross-category synthesis](../planning/cross_category_synthesis.md); [calculation reference cases](../planning/calculation_reference_cases.md); [competitor walkthroughs](../research/competitor_walkthroughs.md); the category research files |
@@ -32,6 +32,7 @@ The PRD uses these approval names. Each was approved by the project owner, one i
 | Item 8b | December 1, 2026 | Return blank + reference panel; inflation pre-filled; COLA follows inflation | [F-W4](07_features/withdrawals_risk.md#f-w4), [§11.3](11_rule_data.md#113-assumption-reference-sources) |
 | Review findings 1–19 | December 2, 2026 | PRD review: owner choices for 1–7 (earnings test B; payroll tax A; employer offer A; yield A; health-cost growth as a reference-panel input, no pre-fill; quick-start Roth B; current-employer plan A); fixes 8–19. New features F-I15, F-X17, F-M12, F-M13 | Each feature's Basis; [§11.3 reference-panel input](11_rule_data.md#pattern-reference-panel-input); git commits "Review #n" |
 | Item 9b | December 1, 2026 | Text calculation trace Launch; flowchart Later; trace record in TDD | [F-P10](07_features/rules_transparency.md#f-p10), [§14](14_release_open_items.md#phase-3-handoff) |
+| PRD approval (G-1) | December 2, 2026 | Owner approved the whole PRD; PR #28 merged to `dev`; Phase 2 closed and Phase 3 may start | [§14 G-1](14_release_open_items.md) |
 
 ## Where to find a topic
 
