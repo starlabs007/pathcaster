@@ -115,6 +115,6 @@ These rules keep each change small, so that documentation changes do not hide th
 5. **IDs are permanent.** Never renumber or reuse a feature, requirement, criterion, NF or O ID. A dropped feature stays with tier Out and a reason.
 6. **Stable anchors.** Feature anchors (`<a id="f-x1"></a>`) do not change when a heading changes. Link to features by anchor.
 7. **Git history is the change log.** Do not add dated change notes, except the approval date of a tier or rule change.
-8. **Approval.** A change of scope, tier or an approved rule needs the project owner's approval before it is merged.
+8. **Approval.** A change of scope, tier or an approved rule needs the project owner's approval before it is merged. Follow the [feature-change workflow](../workflow.md): the approval is given in the issue, and the Basis names the date and the issue number.
 
 Feature-entry rules in detail: [07_features/README.md](07_features/README.md#rules-for-changing-a-feature). Finance terms: [glossary](../foundation/research/glossary.md).

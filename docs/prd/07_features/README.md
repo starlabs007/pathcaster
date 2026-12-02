@@ -46,6 +46,8 @@ Method source: Intercom, [RICE: Simple prioritization for product managers](http
 - **IDs are permanent.** Never reuse or renumber an ID. A dropped feature stays in its file with tier Out and the reason.
 - **A new feature** gets the next free number in its area letter, a summary row and its section, in the same file. No other PRD file changes, unless it has an advice flag (add its ID to the §12 list).
 - **A tier change** needs the project owner's approval. Change the row and the Basis, and give the approval date in the Basis. If the support level changes, change the one matching row in [§8](../08_support_matrix.md).
+- **A delayed feature** (Launch → Later) keeps its section, anchor and IDs, with a `**Tier: Later.**` line under its heading, and gets a row in the Later and Out table. A Later or Out feature with a section must have this tier line ([format](../../workflow.md#delayed-feature-format)).
+- **Steps for every feature change** (issue, impact, approval, pull request) and the checklist for the other layers: [feature-change workflow](../../workflow.md).
 - **Values are not written in the PRD.** A requirement names the parameter ID (for example C2-P11). Values, years and sources are in the category `## Parameters (United States)` tables. A yearly value update changes only the category file.
 - **Delivery status is not in the PRD.** "Built", "in progress" and release dates go in GitHub issues or milestones. The PRD changes only when a requirement changes.
 - **Git history is the change log.** Do not add dated change notes to the text, except an approval date in the Basis.

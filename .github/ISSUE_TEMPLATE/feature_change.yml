@@ -1,0 +1,81 @@
+name: Feature change
+description: Add, modify, delay, promote or remove a feature (docs/workflow.md)
+title: "Feature change: <ID or new> <short name>"
+labels: ["feature-change"]
+body:
+  - type: markdown
+    attributes:
+      value: |
+        Use this form for a change to what the app does. Steps and rules: [docs/workflow.md](https://github.com/starlabs007/pathcaster/blob/dev/docs/workflow.md).
+        A new parameter value for a new year is not a feature change.
+  - type: dropdown
+    id: type
+    attributes:
+      label: Change type
+      options:
+        - Add
+        - Modify
+        - Delay (Launch → Later)
+        - Promote (Later → Launch)
+        - Remove (→ Out)
+    validations:
+      required: true
+  - type: input
+    id: feature
+    attributes:
+      label: Feature ID
+      description: For example F-X3, or "new F-X" for a new feature in the tax area.
+    validations:
+      required: true
+  - type: textarea
+    id: change
+    attributes:
+      label: What changes
+      description: The new or changed requirements, criteria, tier or advice flag.
+    validations:
+      required: true
+  - type: textarea
+    id: reason
+    attributes:
+      label: Reason and evidence
+      description: Why. Give a source for each factual claim (prefer IRS, SSA, Medicare.gov, CMS, peer-reviewed research).
+    validations:
+      required: true
+  - type: input
+    id: scores
+    attributes:
+      label: Proposed tier and scores
+      description: "Tier / Reach / Impact / Confidence / Required by. For example: Launch / 0.75 / 2 / 80% / n/a"
+  - type: dropdown
+    id: advice
+    attributes:
+      label: Near the advice boundary (D15)?
+      options:
+        - "No"
+        - "Yes"
+        - Not sure
+    validations:
+      required: true
+  - type: textarea
+    id: trace
+    attributes:
+      label: Impact (trace output)
+      description: Output of `python3 tools/docs_check.py trace <ID>`.
+      render: text
+  - type: checkboxes
+    id: layers
+    attributes:
+      label: Layer checklist (top down; mark a layer when it is checked or not affected)
+      options:
+        - label: "Research: parameters (Cn-Pnn) with value, year and source; new research needed?"
+        - label: "Planning: new decision (Dn)? question (Qn) opened or closed? reference case (Rnn, HYn)?"
+        - label: "PRD: area file row and section; §8 row; §12.2 row; Later and Out table"
+        - label: "TDD: sections that cite the ID; data model; rule store; new ADR; Effort and RICE"
+        - label: "Design: screens that cite the ID; limit and warning text"
+        - label: "Code and tests: tests by Rnn or F-…ACn; code removed or behind a flag"
+        - label: "Handoff: session_handoff.md only if the phase or next step changes"
+  - type: textarea
+    id: decision
+    attributes:
+      label: Options and recommendation
+      description: An options table with a recommendation. The project owner approves in a comment on this issue.

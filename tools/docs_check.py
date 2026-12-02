@@ -237,6 +237,14 @@ def check(repo: Repo) -> int:
     for fid, locs in repo.headings.items():
         if fid not in repo.features:
             errors.append(f"{locs[0][0]}:{locs[0][1]}: heading for {fid} has no summary row")
+            continue
+        tier = repo.features[fid]["tier"]
+        if tier in ("Later", "Out"):
+            # A delayed feature keeps its section with a tier line (docs/workflow.md).
+            f, n = locs[0]
+            after = [x for x in repo.lines[f][n:n + 4] if x.strip()]
+            if not after or not after[0].startswith(f"**Tier: {tier}."):
+                errors.append(f"{f}:{n}: {fid} is tier {tier} but its section has no '**Tier: {tier}.**' line")
 
     # 3. Downstream layers do not cite Out features; Later only where marked deferred.
     heading = {}
