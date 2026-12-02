@@ -2,7 +2,28 @@
 
 This repository contains the working product definition, U.S. retirement-domain research, cross-category planning decisions, and session continuity notes for PathCaster, a personal retirement-planning application serving conventional pre-retirees and FIRE planners.
 
+## Find a topic
+
+| I want to… | Open |
+|---|---|
+| Know the current status and the next step | [`session_handoff.md`](session_handoff.md) |
+| Find a feature | `python3 tools/docs_check.py trace F-X1`, or `grep -rn "^| F-" docs/prd/07_features/` ([more grep commands](prd/README.md#find-a-feature-with-grep)) |
+| Find a rule value (limit, threshold, age, rate) | The category file, section `## Parameters (United States)`, by its `Cn-Pnn` ID ([category index](foundation/research/strategy_catalog_index.md)) |
+| Know why something was decided | [Decision log](foundation/planning/decisions_and_hypotheses.md) (`Dn`); tech decisions in `tdd/adr/` (`TD-nnn`, Phase 3) |
+| Find an open question | [Open questions](foundation/planning/open_questions.md) (`Qn`) |
+| Find the expected result of a calculation | [Reference cases](foundation/planning/calculation_reference_cases.md) (`Rnn`, `HYn`) |
+| Understand a finance term | [Glossary](foundation/research/glossary.md) |
+| Know what the app calculates, takes as input or only explains | [PRD §8 support matrix](prd/08_support_matrix.md) |
+| Know if a feature is near the advice boundary | [PRD §12](prd/12_advice_boundary.md) |
+| Add, change, delay or remove a feature | [Feature-change workflow](workflow.md) |
+| Know which IDs a document may cite | [Traceability](#traceability) |
+| See how a feature is built | `tdd/areas/<area>.md`, line `Implements:` (Phase 3) |
+| See a screen | `design/screens/`, line `Serves:` (Phase 4) |
+
 ## Start here
+
+Reading order for a first read:
+
 
 1. [`session_handoff.md`](session_handoff.md) — current status and next work item.
 2. [`foundation/product_vision.md`](foundation/product_vision.md) — product vision, P0 UX, project sequence, and initial product hypotheses.
@@ -82,6 +103,25 @@ foundation (D, Q, A, Cn-Pnn, R, HY)  →  PRD (F-, NF-, G-, O-)  →  TDD (TD-) 
 | TDD section | `Implements:` and `Uses:` | `Implements: F-X1, F-X2.4` / `Uses: C2-P25, R01` |
 | Screen file | `Serves:` | `Serves: F-T2, F-E3` |
 | Test | ID in the test name or docstring | `test_R01_a_mfj_under_65`, `F-X1.AC1` |
+
+**Where each ID is defined**
+
+| ID | What it is | Defined in |
+|---|---|---|
+| `F-X1`, `F-X1.2`, `F-X1.AC1` | Feature, requirement, acceptance criterion | [PRD §7](prd/07_features/README.md) area file: summary row (feature), section (requirement, criterion) |
+| `NF-n` | Non-functional requirement | [PRD §13](prd/13_nonfunctional.md) |
+| `G-n` | Release gate | [PRD §14](prd/14_release_open_items.md#14-release-gates) |
+| `O-n` | Open item found while writing the PRD | [PRD §15.1](prd/14_release_open_items.md#151-items-found-while-writing-this-draft) |
+| `Dn` | Product decision | [Decision log](foundation/planning/decisions_and_hypotheses.md) |
+| `Qn` | Question | [Open questions](foundation/planning/open_questions.md) |
+| `An` | Calculation assumption | [Reference cases, assumptions](foundation/planning/calculation_reference_cases.md#assumptions-and-unverified-items) |
+| `Cn-Pnn` | Rule parameter: value, year, source, change risk | Category file `n`, `## Parameters (United States)` ([index](foundation/research/strategy_catalog_index.md)) |
+| `Rnn`, `Rnn-x` | Single-rule reference case | [Reference cases, Part 1](foundation/planning/calculation_reference_cases.md) |
+| `HYn` | Household-year reference case | [Reference cases, Part 2](foundation/planning/calculation_reference_cases.md#part-2-household-year-cases) |
+| `TD-nnn` | Tech decision (ADR) | `tdd/adr/TD-nnn-<slug>.md` (Phase 3) |
+| `SC-nn` | Screen | `design/screens/SC-nn-<slug>.md` (Phase 4) |
+
+Named approvals (Approval 1–5, batches, review findings) are listed in the [PRD approval record](prd/README.md#approval-record).
 
 A TDD, design, code or test file cites a Later feature only in a section whose heading (or line) says "deferred", and never cites an Out feature.
 
