@@ -40,7 +40,7 @@ Each calculation step writes a trace record (item 9b, December 1, 2026). The use
 
 ### 9.4 Reference cases
 
-The hand-checked cases R01–R14 (one rule each) and HY1–HY7 with HY2-S and HY5-b (one household year each) are in [calculation_reference_cases.md](../planning/calculation_reference_cases.md). They are the acceptance fixtures for the engine features. Their Part 2 step order is a test assumption, not the TDD order.
+The hand-checked cases R01–R15 (one rule each) and HY1–HY7 with HY2-S and HY5-b (one household year each) are in [calculation_reference_cases.md](../planning/calculation_reference_cases.md). They are the acceptance fixtures for the engine features. Their Part 2 step order is a test assumption, not the TDD order.
 
 ## 10. Outcome definitions
 

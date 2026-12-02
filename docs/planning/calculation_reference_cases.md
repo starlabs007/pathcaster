@@ -1,6 +1,6 @@
 # Calculation reference cases
 
-Status: **Parts 1 and 2 complete.** Part 1: single-rule cases R01–R14 (R01-d, R07-d, R08–R11 added November 30, 2026; R12 added December 1, 2026; R13 and R14 added December 1, 2026). Part 2: household-year cases HY1–HY7, built from the Part 1 rules and the H1 test household.
+Status: **Parts 1 and 2 complete.** Part 1: single-rule cases R01–R15 (R01-d, R07-d, R08–R11 added November 30, 2026; R12 added December 1, 2026; R13 and R14 added December 1, 2026; R15 added December 1, 2026 by review 2). Part 2: household-year cases HY1–HY7, built from the Part 1 rules and the H1 test household.
 Last updated: December 1, 2026.
 
 ## Purpose
@@ -345,6 +345,30 @@ Tests how the engine derives months from dates. Inputs are test data.
   3. Reduced threshold for self-employment income = 250,000 − 240,000 = 10,000. Additional Medicare tax = 0.9% × (36,940 − 10,000) = 242.46.
 - **Expected:** Payroll tax A **$11,475**, B **$6,885**. Additional Medicare tax **$242.46**. (B's self-employment tax follows R12.)
 
+## R15: Designated Roth withdrawals (2026, review 2 P1-01)
+
+- **Inputs, common:** One person; one designated Roth account in a 401(k). Withdrawals in 2026. "Basis" is the designated Roth contributions still in the account.
+- **Parameters:** C4-P01, C4-P02, C4-P08.
+- **Notes:** A qualified withdrawal needs both the end of the 5-taxable-year period in that plan and age 59½, disability or death. A withdrawal that is not qualified is pro rata from basis and earnings (IRS FAQs on designated Roth accounts; R15-b uses the IRS FAQ numbers). This is not the Roth IRA order (contributions first, R10).
+
+### R15-a: Qualified
+
+- **Inputs:** Age 62. First designated Roth contribution to the plan in 2018. Balance $100,000; basis $60,000. Withdrawal $10,000.
+- **Steps:** The period (2018 to 2022) has ended and the person is over 59½, so the withdrawal is qualified.
+- **Expected:** Taxable **$0**. Additional tax **$0**. Not in any MAGI.
+
+### R15-b: Not qualified, before 59½
+
+- **Inputs:** Age 52. Left the employer at 50 (no Rule of 55). First contribution in 2015. Balance $10,000; basis $9,400. Withdrawal $5,000.
+- **Steps:** Under 59½, so not qualified. Basis part = 5,000 × 9,400 ÷ 10,000 = 4,700. Earnings part = 300. Additional tax = 10% (C4-P01) × 300 = 30.
+- **Expected:** Taxable **$300**. Additional tax **$30**. Remaining basis **$4,700**.
+
+### R15-c: Not qualified, period not ended
+
+- **Inputs:** Age 61. First contribution to this plan in 2023. Balance $20,000; basis $18,000. Withdrawal $10,000.
+- **Steps:** The period counts 2023, 2024, 2025, 2026 and 2027, so it ends after 2027; a 2026 withdrawal is not qualified. Basis part = 10,000 × 18,000 ÷ 20,000 = 9,000. Earnings part = 1,000. Over 59½, so no additional tax.
+- **Expected:** Taxable **$1,000**. Additional tax **$0**. Remaining basis **$9,000**.
+
 ## Part 2: household-year cases
 
 Each case is **one calendar year** for the H1 test household from the [competitor walkthroughs](../research/competitor_walkthroughs.md) (or a stated variant). The cases combine the Part 1 rules in one year, as the D11 shared annual layer must do.
@@ -540,6 +564,7 @@ Opened for this document (values in the category tables):
 - SSA, Receiving benefits while working (2026 limits and ratios; opened December 1, 2026, for R13): https://www.ssa.gov/benefits/retirement/planner/whileworking.html
 - SSA, Special earnings limit rule (2026 monthly limits; opened December 1, 2026, for R13): https://www.ssa.gov/benefits/retirement/planner/rule.html
 - SSA Handbook 1807, Grace year and non-service month (opened December 1, 2026, for R13-d): https://www.ssa.gov/OP_Home/handbook/handbook.18/handbook-1807.html
+- IRS, Retirement topics: designated Roth account, and IRS FAQs on designated Roth accounts (opened December 1, 2026, for R15): https://www.irs.gov/retirement-plans/plan-participant-employee/retirement-topics-designated-roth-account and https://www.irs.gov/retirement-plans/retirement-plans-faqs-on-designated-roth-accounts
 - IRS, Net Investment Income Tax (updated July 1, 2026) and Questions and Answers on the NIIT (updated September 14, 2026), opened November 30, 2026, for R11: https://www.irs.gov/individuals/net-investment-income-tax and https://www.irs.gov/newsroom/questions-and-answers-on-the-net-investment-income-tax
 - CMS 2026 Medicare Parts A & B premiums and deductibles fact sheet: https://www.cms.gov/newsroom/fact-sheets/2026-medicare-parts-b-premiums-deductibles
 - 26 U.S.C. §86 (Cornell LII): https://www.law.cornell.edu/uscode/text/26/86

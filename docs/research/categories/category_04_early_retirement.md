@@ -250,6 +250,7 @@ Values as checked November 14, 2026. They are snapshots: reverify each value aga
 | C4-P05 | SEPP / 72(t) minimum duration | Later of 5 years after the first payment or reaching age 59½ | 2026 | [IRS SEPP FAQs](https://www.irs.gov/retirement-plans/substantially-equal-periodic-payments); [IRS Pub 575](https://www.irs.gov/publications/p575) | Stable |
 | C4-P06 | Roth conversion early-distribution period | 5 tax years per conversion, starting January 1 of the conversion tax year | 2026 | [IRS Pub 590-B](https://www.irs.gov/publications/p590b) | Stable |
 | C4-P07 | Roth IRA qualified-distribution period | 5 tax years, starting with the first tax year for which any Roth IRA contribution was made for the owner | 2026 | [IRS Pub 590-B](https://www.irs.gov/publications/p590b) | Stable |
+| C4-P08 | Designated Roth qualified-distribution period | 5-taxable-year period of participation in the plan, starting the first day of the taxable year of the first designated Roth contribution to that plan (counting that year); not carried to a Roth IRA by a rollover | 2026 | [IRS FAQs on designated Roth accounts](https://www.irs.gov/retirement-plans/retirement-plans-faqs-on-designated-roth-accounts) (opened December 1, 2026) | Stable |
 
 ### Concept notes for these parameters
 

@@ -9,7 +9,7 @@
 | F-H1 | Household of 1 or 2 adults. Each adult has a birth date, work-exit date and planning horizon | Launch | 1.0 | 3 | 80% | Synthesis §5.1 #1, D3 | No |
 | F-H2 | Quick-start baseline: about 12 fields; a missing field shows "not entered" | Launch | 1.0 | 1 | 80% | Approval 1 | No |
 | F-H3 | Shared facts profile: a fact edit updates all timelines, with a notice | Launch | 1.0 | 1 | 80% | Approval 2b | No |
-| F-H4 | Account model: cash, taxable (aggregate basis), Traditional, SEP, SIMPLE and Roth IRA, 401(k)/403(b) pre-tax and Roth, governmental 457(b), HSA. One owner for each account; only cash and taxable can be joint | Launch | 1.0 | 3 | 80% | Synthesis §5.1 #4, D6 | No |
+| F-H4 | Account model: cash, taxable (aggregate basis), Traditional, SEP, SIMPLE and Roth IRA, 401(k)/403(b) and governmental 457(b), each pre-tax and designated Roth, HSA. One owner for each account; only cash and taxable can be joint | Launch | 1.0 | 3 | 80% | Synthesis §5.1 #4, D6 | No |
 | F-H5 | Dependents, used only for tax-family size and household income | Launch | 0.25 | 2 | 80% | A9 | No |
 | F-H6 | Account linking: aggregation, holdings, credentials | Out | 0.75 | 0.5 | 50% | n/a | No |
 | F-H7 | Child and multi-generation planning (education costs, dependent benefits) | Out | 0.25 | 0.5 | 50% | n/a | No |
@@ -92,11 +92,11 @@
 **Links:** D6; synthesis §5.1 #4; A10–A12; [§6.2](../05_journeys_household.md#62-accounts); matrix [household](../08_support_matrix.md#household-and-accounts); 26 U.S.C. §408(a) (an IRA is "for the exclusive benefit of an individual"), opened November 30, 2026.
 
 **Requirements**
-- F-H4.1 Supported account types: cash; taxable brokerage; Traditional IRA; SEP IRA; SIMPLE IRA; Roth IRA; 401(k) / 403(b) pre-tax; 401(k) / 403(b) designated Roth; governmental 457(b); HSA.
+- F-H4.1 Supported account types: cash; taxable brokerage; Traditional IRA; SEP IRA; SIMPLE IRA; Roth IRA; 401(k) / 403(b) pre-tax; 401(k) / 403(b) designated Roth; governmental 457(b) pre-tax; governmental 457(b) designated Roth; HSA.
 - F-H4.2 Each account stores owner, ownership type, account type, tax registration, plan type where relevant, balance, valuation date and provenance (D6, F-P4).
 - F-H4.3 An account has one owner. Only cash and taxable accounts can be joint. The app does not accept a joint IRA or a joint workplace plan.
 - F-H4.4 Taxable accounts store one aggregate cost basis (used by F-X2). No tax lots.
-- F-H4.5 Roth accounts store the contribution and conversion basis needed by F-S8.
+- F-H4.5 Roth accounts store the contribution and conversion basis needed by F-S8. A designated Roth account stores its own first contribution year and contribution basis (F-S8.5).
 - F-H4.6 HSA money is kept apart from general portfolio spending (F-M9).
 - F-H4.7 Pensions and annuities are income streams (F-I10), not account balances.
 - F-H4.8 The app does not infer tax or access rules for an asset type it does not support (D6). Such an asset gets an unsupported warning (F-P6).

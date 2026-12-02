@@ -13,7 +13,7 @@
 | F-S5 | Additional tax on withdrawals before 59½ | Launch | 0.5 | 2 | 80% | A12, Approval 4b | No |
 | F-S6 | Rule of 55: the user confirms the separation year and the plan | Launch | 0.25 | 2 | 80% | A12 | No |
 | F-S7 | Governmental 457(b) exception: no additional tax before 59½; a warning that rolled-in amounts may have the tax | Launch | 0.1 | 2 | 80% | A12 | No |
-| F-S8 | Roth ordering rules, both 5-year clocks, and the contribution and conversion basis | Launch | 0.5 | 2 | 80% | A11, D6 | No |
+| F-S8 | Roth ordering rules, both 5-year clocks, and the contribution and conversion basis; designated Roth withdrawals (pro rata) | Launch | 0.5 | 2 | 80% | A11, D6 | No |
 | F-S9 | Other additional-tax exceptions: the user marks "exception applies" | Launch | 0.1 | 1 | 80% | Support matrix §8 | No |
 | F-S10 | Rollover warnings, for example "this rollover can remove the Rule of 55 or 457(b) access" | Launch | 0.25 | 1 | 80% | D6 | No |
 | F-S11 | SEPP / 72(t) payments | Later | 0.1 | 1 | 50% | n/a | No |
@@ -122,10 +122,14 @@ Batch approved December 1, 2026 (F-S2 and F-S4 Impact changed to 2; F-S7 split b
 - F-S8.2 A qualified distribution (age 59½ and the 5-year period from the first contribution year, C4-P07) is not in gross income or any MAGI.
 - F-S8.3 A non-qualified distribution follows the ordering rule: contributions first, then conversions oldest first (taxable part first), then earnings.
 - F-S8.4 A conversion withdrawn within its own 5 years (C4-P06) before 59½ gets the additional tax on its taxable part. Earnings withdrawn early are taxable and get the additional tax.
-- F-S8.5 Designated Roth accounts in workplace plans are kept apart from Roth IRAs (D6).
+- F-S8.5 Designated Roth accounts in a 401(k), 403(b) or governmental 457(b) are kept apart from Roth IRAs (D6) and follow their own rules, not the Roth IRA order of F-S8.3 (review 2 P1-01, option A, approved December 1, 2026; [IRS, Retirement topics: designated Roth account](https://www.irs.gov/retirement-plans/plan-participant-employee/retirement-topics-designated-roth-account) and [IRS FAQs on designated Roth accounts](https://www.irs.gov/retirement-plans/retirement-plans-faqs-on-designated-roth-accounts), opened December 1, 2026). Inputs for each account: the first year of designated Roth contributions to that plan, and the contribution basis. Designated Roth contributions in the projection (F-S1) add to the basis.
+- F-S8.6 A withdrawal is qualified when the 5-taxable-year period of participation in that plan has ended (C4-P08) and the owner is 59½ or older, disabled, or has died. A qualified withdrawal is not in gross income or any MAGI. (The Roth IRA first-home reason does not apply.)
+- F-S8.7 A withdrawal that is not qualified comes pro rata from basis and earnings: basis part = withdrawal × basis ÷ account balance before the withdrawal. The earnings part is taxable. Before 59½ it also gets the additional tax (C4-P01), unless a supported exception applies (F-S6, F-S7, F-S9). The basis goes down by the basis part.
+- F-S8.8 A rollover from a designated Roth account to a Roth IRA is not modeled (F-P6 warning): the plan's period of participation does not carry over to the Roth IRA.
 
 **Acceptance criteria**
 - F-S8.AC1 Case R10 gives its expected result.
+- F-S8.AC2 Cases R15-a (qualified), R15-b (not qualified, before 59½) and R15-c (not qualified, period not ended) give their expected results.
 
 <a id="f-s9"></a>
 ### F-S9 Other exceptions, user-marked
@@ -160,7 +164,7 @@ Batch approved December 1, 2026 (F-S2 and F-S4 Impact changed to 2; F-S7 split b
 **Links:** D10; A6, A10; C7-P01, C7-P07; cases R07, HY6. C7-P01 is Pending ([§11.2](../11_rule_data.md#112-rules-with-high-change-risk)).
 
 **Requirements**
-- F-S12.1 RMDs are calculated only for original owners of supported account types (D10), from the applicable age by birth year (C7-P01). Only pre-tax balances count. Roth IRAs and designated Roth accounts in a 401(k) or 403(b) have no RMD while the owner is alive ([IRS RMD topics](https://www.irs.gov/retirement-plans/plan-participant-employee/retirement-topics-required-minimum-distributions-rmds), opened December 1, 2026).
+- F-S12.1 RMDs are calculated only for original owners of supported account types (D10), from the applicable age by birth year (C7-P01). Only pre-tax balances count. Roth IRAs and designated Roth accounts in a 401(k) or 403(b) have no RMD while the owner is alive ([IRS RMD topics](https://www.irs.gov/retirement-plans/plan-participant-employee/retirement-topics-required-minimum-distributions-rmds), opened December 1, 2026). A designated Roth account in a governmental 457(b) is treated the same way (no RMD while the owner is alive), labeled "assumed": the IRS RMD page names only 401(k) and 403(b) plans for this rule (opened December 1, 2026, review 2 P1-01). Recheck at gate G-2.
 - F-S12.2 RMD = prior December 31 balance ÷ the Uniform Lifetime Table period (C7-P07). The engine stores the table version with each result (A6).
 - F-S12.3 Traditional, SEP and SIMPLE IRAs of one owner are added together; the RMD can come from any of them. Each workplace plan has its own RMD from that plan (A10).
 - F-S12.4 The RMD is a gross required distribution, kept apart from the spending need and from the taxable amount (D10). An RMD above the spending need goes to cash or taxable (as in case HY6).
