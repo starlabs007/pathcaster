@@ -56,7 +56,7 @@ Every L and O row gets the unsupported-case warning when the user's facts touch 
 | AGI, taxable income and four MAGI measures (credit, IRMAA, senior deduction, NIIT) | C | A4, A7, 3a; R08 | F-X5 |
 | Roth conversions with pro rata rule | C | R04 | F-X6 |
 | Net investment income tax | C | 3a: NII = interest + dividends + realized gains; rental and passive income out (warning); R11 | F-X7 |
-| Payroll tax on wages: Social Security, Medicare and Additional Medicare tax | C | Review finding 2, option A (December 1, 2026); C2-P33 to C2-P35; R14 | F-X17 |
+| Payroll tax on wages: Social Security, Medicare and Additional Medicare tax | C | Review finding 2, option A (December 1, 2026); C2-P33 to C2-P35; R14. Job covered by Social Security: user input, default yes (#47, December 2, 2026) | F-X17 |
 | Alternative Minimum Tax (AMT) | L | Review 2 P2-04, option A (December 1, 2026); launch label "AMT is not calculated" (F-X1.3) | F-X18 |
 | Itemized deductions | U | 3b: one Schedule A total per year; engine takes the larger. Full Schedule A is L | F-X8, F-X10 |
 | State income tax | U | Cash-flow amount only (D7) | F-X9, F-X11 |
