@@ -33,7 +33,7 @@ Reading order for a first read:
 5. [`foundation/planning/decisions_and_hypotheses.md`](foundation/planning/decisions_and_hypotheses.md) — canonical text of all accepted and deferred decisions, plus remaining hypotheses.
 6. [`foundation/planning/open_questions.md`](foundation/planning/open_questions.md) — unresolved product and integration questions.
    Also in `foundation/planning/`: [`calculation_reference_cases.md`](foundation/planning/calculation_reference_cases.md) — hand-checked D17 calculation reference cases (2026 values): rule cases and household-year cases.
-7. [`prd/README.md`](prd/README.md) — the PRD (approved December 1, 2026): index, approval record, feature grep commands and the rules for keeping it current.
+7. [`prd/README.md`](prd/README.md) — the PRD (approved December 1, 2026): index, feature grep commands and the rules for keeping it current.
 8. [`foundation/research/personas_and_market_observations.md`](foundation/research/personas_and_market_observations.md), [`foundation/research/competitor_landscape.md`](foundation/research/competitor_landscape.md) and [`foundation/research/regulatory_considerations.md`](foundation/research/regulatory_considerations.md) — validation and boundary context.
 9. [`foundation/research/glossary.md`](foundation/research/glossary.md) — short definitions of the finance and project terms, with owner categories and sources.
 
@@ -122,7 +122,7 @@ foundation (D, Q, A, Cn-Pnn, R, HY)  →  PRD (F-, NF-, G-, O-)  →  TDD (TD-) 
 | `TD-nnn` | Tech decision (ADR) | `tdd/adr/TD-nnn-<slug>.md` (Phase 3) |
 | `SC-nn` | Screen | `design/screens/SC-nn-<slug>.md` (Phase 4) |
 
-Named approvals (Approval 1–5, batches, review findings) are listed in the [PRD approval record](prd/README.md#approval-record).
+Named approvals (Approval 1–5, batches, review findings) are listed in the [PRD approval record](prd/approvals.md).
 
 A TDD, design, code or test file cites a Later feature only in a section whose heading (or line) says "deferred", and never cites an Out feature.
 
