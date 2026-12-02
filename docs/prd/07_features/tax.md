@@ -106,16 +106,18 @@ Batch approved December 1, 2026. F-X14 and F-X15 added by O-1 (option A, Decembe
 ### F-X6 Roth conversion scenario with the pro rata rule
 
 **Basis:** users with large pre-tax balances test this often. Without pro rata, tax is wrong. The user enters the amount; a "bracket room" suggestion is F-G4 (Later) under D15.
-**Links:** C2-P23, C4-P06; case R04, HY3; [§12](../12_advice_boundary.md); PR #24 (pro rata rule research).
+**Links:** C2-P23, C4-P06; case R04, HY3; [§12](../12_advice_boundary.md); PR #24 (pro rata rule research); F-S12; [IRS Pub 590-A](https://www.irs.gov/publications/p590a), "Required distributions" under conversions (opened December 2, 2026).
 
 **Requirements**
 - F-X6.1 A Roth conversion is a scenario action (F-T9) with a year, a source account and an amount that the user enters.
 - F-X6.2 The taxable part uses the pro rata rule: nontaxable share = IRA basis ÷ (December 31 value of all the person's traditional, SEP and SIMPLE IRAs + distributions + conversions in the year) (C2-P23). Remaining basis carries to the next year.
 - F-X6.3 Each conversion starts its own 5-year clock (C4-P06, used by F-S8).
 - F-X6.4 The app shows the conversion's effect on tax, credit, IRMAA and outcomes. It never says a conversion amount is "best" or suggests an amount (D15; F-G4).
+- F-X6.5 In a year with an RMD from the source account (F-S12), the RMD is never part of the conversion: "You can't convert amounts that must be distributed" under the RMD rules (IRS Pub 590-A). The engine pays the RMD as a distribution and adds the conversion on top of it. The year detail shows the RMD and the conversion as separate lines, with a note that the RMD cannot be converted.
 
 **Acceptance criteria**
 - F-X6.AC1 Cases R04-a, R04-b and HY3 give their expected results.
+- F-X6.AC2 An owner with a $20,000 IRA RMD enters a $50,000 conversion in the same year: the year shows a $20,000 RMD (cash), a $50,000 conversion, $70,000 of taxable income from the IRA, and the note.
 
 <a id="f-x7"></a>
 ### F-X7 Net investment income tax (simple)
