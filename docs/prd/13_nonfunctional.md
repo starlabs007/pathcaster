@@ -31,7 +31,7 @@ Still open (Q50): technical controls, retention periods, vendors and the threat 
 
 ## 13.4 Accessibility
 
-- NF-15 The app has a stated accessibility target with a named standard, version and level. Walkthrough finding 7: only MaxiFi names one (WCAG 2.1 AA, as an aim), so a clear target is a low-cost difference. The target is open item [O-9](14_release_open_items.md#15-open-questions-and-deferred-items).
+- NF-15 Accessibility target: **WCAG 2.2 Level AA** (O-9, option B, approved December 1, 2026). WCAG 2.2 is a W3C Recommendation (December 12, 2024), and content that conforms to it also conforms to WCAG 2.0 and 2.1 ([W3C](https://www.w3.org/TR/WCAG22/)). Walkthrough finding 7: only MaxiFi names a target (WCAG 2.1 AA, as an aim). The 2024 ADA Title II rule uses WCAG 2.1 AA for state and local governments ([DOJ](https://www.ada.gov/resources/2024-03-08-web-rule/)); it does not apply to the app directly. Gate G-4 checks the target before public launch; gate G-5 confirms any legal requirement. WCAG 3 is a draft and is not a target.
 - NF-16 Charts and the timeline tree have a text or table alternative (the year detail and the compare table can serve).
 
 ## 13.5 Calculation quality

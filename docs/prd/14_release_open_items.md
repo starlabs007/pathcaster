@@ -11,7 +11,7 @@ Base: D14, D17, D18, D19. Decision text is in the [decision log](../planning/dec
 | G-1 PRD approval | Phase 3 starts | D17 approvals: launch journeys (1), branch semantics (2), support matrix (3), annual orchestration (4), outcome definitions (5); assumptions A1–A12 closed; §7 scored | Approvals 1–5 done November 30, 2026; A1–A12 closed; §7 done December 1, 2026. PRD draft awaits owner approval |
 | G-2 Rule verification | A rule drives a user-facing result | Each rule rechecked against its primary source (D18: category research must be reverified); reference cases pass; formula and boundary checks (D17) | Reference cases R01–R11, HY1–HY7 exist; product-wide verification open (Q49) |
 | G-3 Privacy and security | Any real household data is used, including a beta | NF-4 to NF-11 and F-P8 defined and tested (D14, D19) | Not started (Phase 3) |
-| G-4 Usability evaluation | Public launch | D17: usability evaluation of baseline creation and recursive fork / compare tasks; checks F-T2 / F-T3 Reach | Not started |
+| G-4 Usability evaluation | Public launch | D17: usability evaluation of baseline creation and recursive fork / compare tasks; checks F-T2 / F-T3 Reach; accessibility check against NF-15 (WCAG 2.2 AA) | Not started |
 | G-5 Specialist legal review | Public launch, marketing or public claims, monetization, compensation / referral arrangements; also before expanding functionality (D17, D19) | Securities / investment, tax, insurance and elder-law review of functionality, wording (F-P7, F-G1), marketing, compensation and referrals | Deferred by D17 / D19; required before public launch |
 | G-6 Rule QA policy | Public launch | Source hierarchy, last-verified policy, review process (Q49, [§11.5](11_rule_data.md#115-rule-updates)) | Open |
 
@@ -48,7 +48,7 @@ Each item needs the project owner's choice. The draft uses the proposed handling
 | O-6 | HSA qualified premiums | **Closed December 1, 2026 (option B).** IRS Pub 969 (2025) premium list read word for word and put in the education text. Two warnings: a qualified draw larger than the year's entered health costs; a draw in a year with Marketplace or Medigap premiums. Not read: the spouse rule when the account holder is 65 or older | F-M9.3, F-M9.5 |
 | O-7 | Projection while the return field is blank | **Closed December 1, 2026 (option B).** Cash-flow view for every year (stages 1–5, gap to fund from savings); no withdrawals, balances, RMDs or outcome strip until the user enters a return. The app never uses a return the user did not enter | F-W4.6, F-W4.AC2, F-P5.2 |
 | O-8 | Indexed values for years with no published value (brackets, deductions, limits) | **Closed December 1, 2026 (option B).** Each rule value stores its index pattern and rounding. Indexed values grow with the timeline's inflation, labeled "projected"; values that are not indexed stay fixed; end dates in law apply. Own index for each pattern is Later (F-P12) | §11.1, §11.4, F-P12 |
-| O-9 | Accessibility target | Not yet set (a named WCAG version and level) | NF-15 |
+| O-9 | Accessibility target | **Closed December 1, 2026 (option B).** WCAG 2.2 Level AA, checked at gate G-4 | NF-15 |
 
 ### 15.2 Open questions from the project list that the PRD does not close
 
