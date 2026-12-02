@@ -13,7 +13,7 @@
 - `docs/planning/open_questions.md` holds questions 1–52. It groups them into open / partly open and closed; status tags name the closing decisions.
 - Domain category research is sufficiently complete for Phase 2 PRD discovery. Persona / market validation and deeper competitor workflow research remain incomplete. D18 closes Phase 1 and carries these items forward: competitor walkthroughs continue under D17, and formal interviews stay deferred.
 - The launch journeys are accepted (D2). The candidate first-release capability scope (synthesis §5.2, moved there from the archived PRD pass §5) is still a working baseline, not an approved decision.
-- **PRD draft (December 1, 2026):** `docs/prd/`. Start at `docs/prd/README.md` (index, approval record, grep commands, rules for keeping it current). It holds the five D17 approvals (journeys, branch semantics, support matrix, orchestration, outcomes), assumptions A1–A12 (closed, in the reference cases), and 109 features (76 Launch, 17 Later, 16 Out) with tier, Reach / Impact / Confidence and advice flags. Effort and the full RICE rank are Phase 3 work. New parameters C7-P08 (inflation pre-fill, SSA 2026 Trustees Report) and C7-P09 to C7-P11 (return reference panel) are in Category 7. Open items O-1 to O-9 are in PRD §15.
+- **PRD draft (December 1, 2026):** `docs/prd/`. Start at `docs/prd/README.md` (index, approval record, grep commands, rules for keeping it current). It holds the five D17 approvals (journeys, branch semantics, support matrix, orchestration, outcomes), assumptions A1–A12 (closed, in the reference cases), and 114 features (76 Launch, 21 Later, 17 Out) with tier, Reach / Impact / Confidence and advice flags. Effort and the full RICE rank are Phase 3 work. New parameters C7-P08 (inflation pre-fill, SSA 2026 Trustees Report) and C7-P09 to C7-P11 (return reference panel) are in Category 7. Open items O-1 to O-9 were closed on December 1, 2026, one at a time (PRD §15.1 has each decision). They added parameters C2-P29 to C2-P32 (self-employment tax, 2026 Schedule SE) and reference case R12.
 - The November 24, 2026 docs cleanup review is complete (November 25, 2026). New reference tables: key ages, trigger types and the category file template in `docs/research/strategy_catalog_index.md`; the working event catalog in `docs/planning/cross_category_synthesis.md` §4.1; and `docs/research/glossary.md`.
 
 ## Context to preserve
@@ -30,9 +30,9 @@ Follow the reading order in `docs/README.md` ("Start here"). For the D17 validat
 
 ## Next step
 
-**Resume point (December 1, 2026):** branch `docs/prd-draft` (PRD draft commit 0002f44; this handoff update is the commit after it). No PR yet; a PR to `dev` needs the owner's approval. The owner is reviewing the draft and will discuss the open items in a new thread.
+**Resume point (December 1, 2026):** branch `docs/prd-draft`. Open items O-1 to O-9 are closed (one commit each, then this handoff update). No PR yet; a PR to `dev` needs the owner's approval.
 
-1. Project owner reviews the PRD draft (`docs/prd/`) and decides the open items O-1 to O-9 (`docs/prd/14_release_open_items.md`, §15.1), one at a time, with an options table and a recommendation for each.
+1. Project owner approves the PRD draft (`docs/prd/`) and the PR to `dev`.
 2. After approval: merge the PRD to `dev`. Then Phase 3 (tech stack, TAD / TDD), starting from the Phase 3 handoff list in PRD §14. Proposal: the TDD mirrors the 8 feature areas of PRD §7.
 3. Later D17 gates stay open: usability evaluation, regression tests and fixtures, privacy / security controls (PRD §14).
 

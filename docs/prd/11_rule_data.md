@@ -65,6 +65,6 @@ In today's dollars (approval 5b), an indexed limit stays flat. The law's chained
 ## 11.5 Rule updates
 
 - A rule set is released as a version. A timeline shows the version it used (F-P2).
-- Before a rule set is used in a user-facing result, it must pass the reference-case regression suite (R01–R11, HY1–HY7) and the formula and boundary checks that D17 requires.
+- Before a rule set is used in a user-facing result, it must pass the reference-case regression suite (R01–R12, HY1–HY7) and the formula and boundary checks that D17 requires.
 - Each changed value records its new source and last-verified date.
 - **Still open (Q49):** the source hierarchy, the last-verified policy and the review process. They are owned by product / domain QA and must be set before public launch ([§14](14_release_open_items.md#14-release-gates)).
