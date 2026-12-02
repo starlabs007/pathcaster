@@ -133,7 +133,7 @@
 
 | Feature | At launch in its place | What the user sees | Reconsider when |
 |---|---|---|---|
-| [F-E8](#summary) Next-year tax settlement | Same-year tax (4c) | Tax label "tax for this year, paid by next April" | Users or tests show that the cash timing misleads (ProjectionLab and Boldin settle next year, per their help pages read November 30, 2026) |
+| [F-E8](#summary) Next-year tax settlement | Same-year tax (4c) | Tax label "tax for this year, paid by next April" | Users or tests show that the cash timing misleads (ProjectionLab settles next year: [ProjectionLab help, "Why is tax withheld different from tax owed?"](https://projectionlab.com/help/tax-withheld-vs-tax-owed), opened December 2, 2026) |
 | [F-E9](#summary) Single success score | The 4-measure strip (F-E4) | No score | Never in this form (D12). A future probability must disclose its model (D12, F-W6) |
 
 Notes: the fast what-if loop (pillar 3) is a non-functional requirement in [§13](../13_nonfunctional.md). Monte Carlo is F-W6; export is F-P8 and F-P9.
