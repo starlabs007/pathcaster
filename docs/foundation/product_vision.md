@@ -1,6 +1,6 @@
 # Product vision and foundational requirements
 
-> Extracted from the November 14, 2026 handoff, which predates the product name PathCaster. Since then: the handoff's session header was removed, Section 3.3 was replaced by a pointer to the strategy index, the Section 3.2 examples were moved to the Key ages table in `research/strategy_catalog_index.md`, and dated status notes link superseded statements to decisions D1–D17 in [`decisions_and_hypotheses.md`](../planning/decisions_and_hypotheses.md). See `archive/source_handoff_through_category_4.md` for the complete original.
+> Extracted from the November 14, 2026 handoff, which predates the product name PathCaster. Since then: the handoff's session header was removed, Section 3.3 was replaced by a pointer to the strategy index, the Section 3.2 examples were moved to the Key ages table in `docs/foundation/research/strategy_catalog_index.md`, and dated status notes link superseded statements to decisions D1–D17 in [`decisions_and_hypotheses.md`](planning/decisions_and_hypotheses.md). See `docs/archive/source_handoff_through_category_4.md` for the complete original.
 
 **Scope assumption:** United States retirement and tax system unless the project owner changes this.
 
@@ -89,7 +89,7 @@ Working product hypothesis: use one underlying household/financial model, with c
 
 ### 3.2 Useful age- and condition-based examples
 
-The app's strategy layer should distinguish the rule trigger from the user's age alone. The age-based rule examples (catch-up contributions, Rule of 55, age 59½, Social Security claiming ages, Medicare, QCDs and RMDs) are in the [Key ages table](../research/strategy_catalog_index.md#key-ages). Each row links to the parameter ID that holds the value, year and source.
+The app's strategy layer should distinguish the rule trigger from the user's age alone. The age-based rule examples (catch-up contributions, Rule of 55, age 59½, Social Security claiming ages, Medicare, QCDs and RMDs) are in the [Key ages table](research/strategy_catalog_index.md#key-ages). Each row links to the parameter ID that holds the value, year and source.
 
 These are examples, not a complete eligibility specification. The app will need to account for birth date, tax year, filing status, plan rules, account type, employment/separation status, household income, state, and other facts.
 
@@ -97,8 +97,8 @@ In addition, the app should allow the user to introduce other scenarios, such as
 
 ### 3.3 Strategy taxonomy
 
-The eight-category working taxonomy and its detailed research are maintained in [`research/strategy_catalog_index.md`](../research/strategy_catalog_index.md). The original pre-research strategy brainstorm from this section is preserved in `archive/source_handoff_through_category_4.md`; its items are covered by the category research files.
+The eight-category working taxonomy and its detailed research are maintained in [`docs/foundation/research/strategy_catalog_index.md`](research/strategy_catalog_index.md). The original pre-research strategy brainstorm from this section is preserved in `docs/archive/source_handoff_through_category_4.md`; its items are covered by the category research files.
 
 ## 4. Initial product implications / hypotheses
 
-The open hypotheses, and the November 14 hypotheses that decisions have since adopted, are in the [decision log](../planning/decisions_and_hypotheses.md#working-hypotheses--recommendations-not-final-decisions). The earlier list from this section, with its status tags, is in the git history of this file (before November 24, 2026).
+The open hypotheses, and the November 14 hypotheses that decisions have since adopted, are in the [decision log](planning/decisions_and_hypotheses.md#working-hypotheses--recommendations-not-final-decisions). The earlier list from this section, with its status tags, is in the git history of this file (before November 24, 2026).

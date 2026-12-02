@@ -4,7 +4,7 @@
 
 ## 14. Release gates
 
-Base: D14, D17, D18, D19. Decision text is in the [decision log](../planning/decisions_and_hypotheses.md).
+Base: D14, D17, D18, D19. Decision text is in the [decision log](../foundation/planning/decisions_and_hypotheses.md).
 
 | Gate | Must be true before… | Items | Status (December 1, 2026) |
 |---|---|---|---|
@@ -52,7 +52,7 @@ Each item needs the project owner's choice. The draft uses the proposed handling
 
 ### 15.2 Open questions from the project list that the PRD does not close
 
-Question text and status are in [open_questions.md](../planning/open_questions.md). The PRD narrows these; it does not close them:
+Question text and status are in [open_questions.md](../foundation/planning/open_questions.md). The PRD narrows these; it does not close them:
 
 | Question | What the PRD settles | Still open |
 |---|---|---|

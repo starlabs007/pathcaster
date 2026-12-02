@@ -43,7 +43,7 @@ Each meaning is one line and describes the concept only. Values (limits, thresho
 | Term | Meaning |
 |---|---|
 | FIRE | Financial Independence, Retire Early: a planning approach that aims to stop paid work well before the conventional retirement age. One of the two target audiences (D1). |
-| P0 | The highest-priority product requirement: the year-stepped, recursively forkable multi-timeline view ([product vision §1.1](../project/product_vision.md)). |
+| P0 | The highest-priority product requirement: the year-stepped, recursively forkable multi-timeline view ([product vision §1.1](../product_vision.md)). |
 | PRD | Product requirements document: the Phase 2 output. |
 | TAD / TDD | Technical architecture document / technical design document: the Phase 3 outputs. |
 | Dn | A product decision ID in the [decision log](../planning/decisions_and_hypotheses.md). |

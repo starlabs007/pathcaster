@@ -4,7 +4,7 @@
 
 ## 2. Problem and product promise
 
-**Problem.** People who are about 5–10 years from leaving work, and people who plan to retire early (FIRE), must make linked choices: when to stop work, when to claim Social Security, how to pay for health coverage before Medicare, which accounts to draw from, and how taxes change. Each choice changes the others. A 2026 Federal Reserve report found that 73% of adults aged 55–64 had tax-preferred retirement accounts, but only 35% of non-retirees said their retirement savings were on track ([personas file](../research/personas_and_market_observations.md), source checked November 14, 2026). This shows a planning gap; it does not by itself prove demand for a new app.
+**Problem.** People who are about 5–10 years from leaving work, and people who plan to retire early (FIRE), must make linked choices: when to stop work, when to claim Social Security, how to pay for health coverage before Medicare, which accounts to draw from, and how taxes change. Each choice changes the others. A 2026 Federal Reserve report found that 73% of adults aged 55–64 had tax-preferred retirement accounts, but only 35% of non-retirees said their retirement savings were on track ([personas file](../foundation/research/personas_and_market_observations.md), source checked November 14, 2026). This shows a planning gap; it does not by itself prove demand for a new app.
 
 **Promise (D1).** Help households understand how other retirement choices change projected cash flows, health coverage, taxes and portfolio outcomes, and explain the assumptions and trade-offs. The app does not claim to predict outcomes and does not decide for the user.
 
@@ -28,7 +28,7 @@ D1 sets two primary research cohorts with one shared household model. Personas a
 | Analytical DIY user | Interaction depth (D1) | Year detail, "why this number", calculation trace |
 | Late starter; self-employed planner | Secondary test cases (D1) | Catch-up limits; irregular income (partly unsupported, O-2) |
 
-Reach scores in §7 use these cohorts: "share of target households (both D1 cohorts)". Persona detail: [personas file](../research/personas_and_market_observations.md).
+Reach scores in §7 use these cohorts: "share of target households (both D1 cohorts)". Persona detail: [personas file](../foundation/research/personas_and_market_observations.md).
 
 ## 4. Goals, non-goals and success measures
 

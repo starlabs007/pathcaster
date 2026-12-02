@@ -4,7 +4,7 @@
 
 ## 5. User journeys
 
-D2 sets three connected journeys for the first release. Approval 1 (November 30, 2026) adds the launch flow and the point at which each journey is "done". D2 text is in the [decision log](../planning/decisions_and_hypotheses.md); it is not repeated here.
+D2 sets three connected journeys for the first release. Approval 1 (November 30, 2026) adds the launch flow and the point at which each journey is "done". D2 text is in the [decision log](../foundation/planning/decisions_and_hypotheses.md); it is not repeated here.
 
 | Journey | User question | Launch flow | Done when the user can… | Main features |
 |---|---|---|---|---|

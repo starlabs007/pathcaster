@@ -39,7 +39,7 @@ Method source: Intercom, [RICE: Simple prioritization for product managers](http
    - **Links:** decisions, approvals, parameter IDs (`Cn-Pnn`), reference cases (`Rnn`, `HYn`) and the support-matrix row.
    - **Requirements:** numbered `F-X3.1`, `F-X3.2` and so on.
    - **Acceptance criteria:** numbered `F-X3.AC1`, `F-X3.AC2` and so on. A criterion that names a reference case means: the engine gives the expected result of that case.
-4. **Later and Out features.** One table. It gives, for each feature, what the user gets at launch in its place, what the user sees as the limit, and when to reconsider it. This is the scoped-deferral rule in [open questions, process rules](../../planning/open_questions.md#process-rules).
+4. **Later and Out features.** One table. It gives, for each feature, what the user gets at launch in its place, what the user sees as the limit, and when to reconsider it. This is the scoped-deferral rule in [open questions, process rules](../../foundation/planning/open_questions.md#process-rules).
 
 ## Rules for changing a feature
 

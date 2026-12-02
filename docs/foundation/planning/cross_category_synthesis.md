@@ -5,7 +5,7 @@
 **Status:** Current reference for category ownership, calculation dependencies, cross-category seams and candidate release scope. Canonical decision text is in [`decisions_and_hypotheses.md`](decisions_and_hypotheses.md). Recommendations not adopted by a decision are not approved product decisions.  
 **Scope:** U.S. retirement and tax system; eight completed category research passes
 
-The November 21 assessment, the market-research readiness review, the PRD decision register and the other history sections are in [`archive/prd_readiness_review_2026-11-21.md`](../archive/prd_readiness_review_2026-11-21.md). The release sequence and scope rules came from the archived [`implementation_priorities.md`](../archive/implementation_priorities.md). Section numbers are kept as they were, so the gaps in numbering are intentional: other documents link to §2–§5.
+The November 21 assessment, the market-research readiness review, the PRD decision register and the other history sections are in [`archive/prd_readiness_review_2026-11-21.md`](../../archive/prd_readiness_review_2026-11-21.md). The release sequence and scope rules came from the archived [`implementation_priorities.md`](../../archive/implementation_priorities.md). Section numbers are kept as they were, so the gaps in numbering are intentional: other documents link to §2–§5.
 
 ---
 
@@ -224,7 +224,7 @@ Set by **D12** in the [decision log](decisions_and_hypotheses.md). Do not restat
 
 **Status:** D15 sets the advice and strategy-discovery boundary and D14 the privacy / data requirements. D17 defers specialist legal review to a later phase (revisit before expanding functionality, making claims, establishing compensation / referral arrangements or engaging in activities requiring legal clearance); D15 separately describes specialist review as a pre-launch gate; **D19** resolves the timing (required before public launch, marketing / public claims, monetization or compensation / referral arrangements). The list below is kept as the cross-category gate checklist.
 
-The PRD should carry forward the preliminary boundary in `research/regulatory_considerations.md` and category-specific safety constraints:
+The PRD should carry forward the preliminary boundary in `docs/foundation/research/regulatory_considerations.md` and category-specific safety constraints:
 
 - No securities / ETF selection, personalized portfolio recommendations, account management, trade execution or custody in the initial model.
 - User-directed broad asset-class assumptions and transparent scenario comparisons are the current lower-risk working direction, pending specialist legal review.
