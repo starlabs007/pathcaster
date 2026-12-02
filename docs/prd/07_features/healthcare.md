@@ -17,8 +17,9 @@
 | F-M9 | HSA: the user sets the yearly qualified draw (tax-free); a non-qualified draw is separate; the premium rules are education | Launch | 0.1 | 1 | 80% | Approval 3c | No |
 | F-M10 | Plan selection or recommendation, networks and formularies, enrollment | Out | 0.75 | 0.5 | 50% | n/a | **Yes** |
 | F-M11 | Medicaid, Medicare Savings Program and state-assistance eligibility | Out | 0.1 | 1 | 50% | n/a | **Yes** |
+| F-M12 | Affordability of an employer coverage offer calculated from employee premiums and household income (C5-P16) | Later | 0.25 | 1 | 50% | n/a | No |
 
-Batch approved December 1, 2026 (F-M9 Reach changed to 0.1).
+Batch approved December 1, 2026 (F-M9 Reach changed to 0.1). F-M3.7 and F-M12 added by review finding 3 (option A, December 2, 2026).
 
 **Common rule:** the app does not recommend plans, read networks or formularies, submit enrollment, or decide state program eligibility (D8, D15). The coverage year, the tax year and the Medicare income lookback are separate time concepts (D8).
 
@@ -56,20 +57,22 @@ Batch approved December 1, 2026 (F-M9 Reach changed to 0.1).
 ### F-M3 Premium tax credit estimate
 
 **Basis:** users who leave work before 65 without employer coverage. The credit income ceiling (C5-P18) is a cliff. C5-P18 and C5-P19 are Pending: high change risk ([§11.2](../11_rule_data.md#112-rules-with-high-change-risk)).
-**Links:** D8; A1, A2, A4, A9; C5-P17, C5-P18, C5-P19, C5-P21; cases R05, R08, HY2, HY2-S, HY4, HY7.
+**Links:** D8; A1, A2, A4, A9; C5-P16, C5-P17, C5-P18, C5-P19, C5-P21; cases R05, R08, HY2, HY2-S, HY4, HY7; [IRS PTC Q&A](https://www.irs.gov/affordable-care-act/individuals-and-families/questions-and-answers-on-the-premium-tax-credit), Q1 and Q11–Q12 (opened December 2, 2026).
 
 **Requirements**
-- F-M3.1 The estimate runs only when all inputs are present: tax-family size, coverage months, location, plan premium, benchmark premium (F-M4) and credit MAGI (F-X5). Otherwise the app shows which inputs are missing and gives no credit (D8).
+- F-M3.1 The estimate runs only when all inputs are present: tax-family size, coverage months, location, plan premium, benchmark premium (F-M4), the employer-offer answer (F-M3.7) and credit MAGI (F-X5). Otherwise the app shows which inputs are missing and gives no credit (D8).
 - F-M3.2 The calculation follows the Form 8962 method, including its rounding (A2): % of the poverty line from the guidelines in effect at the start of the open enrollment before the coverage year (A1, C5-P21), the applicable percentage (C5-P17), and the required contribution rounded to whole dollars.
 - F-M3.3 Family size and household income use the tax family. The benchmark covers only the coverage family (A9).
 - F-M3.4 A person's credit months end at their first full month of Medicare eligibility, even if not enrolled. A warning shows if they keep the Marketplace plan (A9).
 - F-M3.5 The advance credit equals the final credit. A warning shows the repayment risk, because there is no repayment cap (C5-P19; approval 4c).
 - F-M3.6 Above the income ceiling (C5-P18), the credit is $0.
+- F-M3.7 Employer coverage offer (review finding 3, option A, approved December 2, 2026). A person cannot get the credit for a month in which they can get employer coverage that is affordable and gives minimum value, from their own job or a family member's job (IRS PTC Q&A, Q1, Q11–Q12). For each Marketplace person, the app asks for the months in which a person in the tax family has wages (F-I3): "Is there an offer of affordable, minimum-value employer coverage for this person?" The answer is yes, no or unknown. **Yes:** no credit for that person in those months, and the person is not in the coverage family for the benchmark (F-M3.3). **No:** the estimate runs. **Unknown or blank:** no credit estimate for the year, and the app names the missing input. Education text explains the test (C5-P16) with the source; the app does not decide whether an offer is affordable (F-M12, Later).
 
 **Acceptance criteria**
 - F-M3.AC1 Cases R05, R08, HY2, HY2-S, HY4 and HY7 give their expected credit.
 - F-M3.AC2 With no benchmark premium, the year shows "credit not estimated: benchmark premium not entered".
 - F-M3.AC3 Case HY3 (conversion above the ceiling) gives a credit of $0.
+- F-M3.AC4 A couple where A works all year and B has Marketplace coverage all year: with "yes" for B, the year shows a credit of $0 and the label "employer offer: yes"; with "unknown", it shows "credit not estimated: employer offer not answered"; with "no", the estimate runs.
 
 <a id="f-m4"></a>
 ### F-M4 Benchmark premium, user-entered
@@ -153,3 +156,4 @@ Batch approved December 1, 2026 (F-M9 Reach changed to 0.1).
 | [F-M5](#summary) Benchmark premium from CMS data | User-entered value (F-M4) | Field with "where to find it" help | A reliable, maintained data source is shown (Q11); the result is the same when the user enters the value |
 | [F-M10](#summary) Plan selection, networks, formularies, enrollment | User-entered premiums (F-M2) | No plan list | Never at launch (D8, D15); later only after D19 legal review |
 | [F-M11](#summary) Medicaid, MSP and state-assistance eligibility | None | Education text: "the app does not check eligibility for state programs" | Never at launch (D8, D15) |
+| [F-M12](#summary) Affordability of an employer offer, calculated | User answers yes / no / unknown (F-M3.7) | Question and education text on the test (C5-P16) | Users often answer "unknown", or tests show wrong answers; needs the employee premium inputs and the household-income loop (D11) |

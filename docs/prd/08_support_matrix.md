@@ -89,6 +89,7 @@ Every L and O row gets the unsupported-case warning when the user's facts touch 
 | Premiums and cost sharing | U | D8 | F-M2 |
 | Premium tax credit (Form 8962 method) | C | Only with all inputs (D8); A1, A2, A4, A9 | F-M3 |
 | Benchmark premium (SLCSP) | U | A3; CMS data source is L | F-M4, F-M5 |
+| Offer of affordable, minimum-value employer coverage (credit eligibility) | U | Review finding 3, option A (December 2, 2026): yes / no / unknown; affordability calculation is L | F-M3, F-M12 |
 | Credit months end at Medicare eligibility, with warning | C | A9 | F-M3 |
 | Medicare start months | C | A8; C5-P22 | F-M6 |
 | Part B premium and IRMAA (2-year lookback) | C | R06, HY4 | F-M7 |
