@@ -24,7 +24,7 @@ Marketing claims (review counts, awards, user numbers) are not used as evidence.
 |---|---|
 | Adults | Adult A, born 1968 (age 58 in 2026); Adult B, born 1971 (age 55 in 2026); married filing jointly |
 | Work exit | A stops work at 62 (2030); B stops work at 60 (2031). Staggered retirement with a pre-Medicare gap |
-| Accounts | A: 401(k) $650,000. B: traditional IRA $250,000. Joint: Roth IRA total $80,000, taxable brokerage $200,000 (cost basis $120,000), cash $40,000 |
+| Accounts | A: 401(k) $650,000. B: traditional IRA $250,000. A: Roth IRA $40,000. B: Roth IRA $40,000 (corrected November 30, 2026: an IRA has one owner, 26 U.S.C. §408(a); the earlier text said a joint Roth IRA of $80,000). Joint: taxable brokerage $200,000 (cost basis $120,000), cash $40,000 |
 | Spending | Essential $60,000 and desired $25,000 per year, in 2026 dollars |
 | Social Security | Made-up estimates at full retirement age: A $2,800 per month, B $1,900 per month |
 | State | No state income tax, to keep the first comparison federal-only |

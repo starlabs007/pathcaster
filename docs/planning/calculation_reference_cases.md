@@ -1,7 +1,7 @@
 # Calculation reference cases
 
-Status: **Parts 1 and 2 complete.** Part 1: single-rule cases R01–R07. Part 2: household-year cases HY1–HY7, built from the Part 1 rules and the H1 test household.
-Last updated: November 29, 2026.
+Status: **Parts 1 and 2 complete.** Part 1: single-rule cases R01–R14 (R01-d, R07-d, R08–R11 added November 30, 2026; R12 added December 1, 2026; R13 and R14 added December 2, 2026). Part 2: household-year cases HY1–HY7, built from the Part 1 rules and the H1 test household.
+Last updated: December 2, 2026.
 
 ## Purpose
 
@@ -30,17 +30,17 @@ Rules for this document:
 
 ## Assumptions and unverified items
 
-These items are in the cases but are not verified from an opened primary source. Each one is a gate item before the PRD treats the case as final.
+These items are in the cases but are not verified from an opened primary source. Each one is a gate item before the PRD treats the case as final. An item marked **Verified** is closed; its sources are in the Sources section.
 
 | # | Item | What the cases assume | Used in |
 |---|---|---|---|
-| A1 | Poverty guideline year for the 2026 premium tax credit | The 2025 guidelines (published in the year before the coverage year) | R05 |
-| A2 | Rounding of the applicable percentage and the required contribution | No rounding until the final cent | R05 |
-| A3 | Benchmark (second-lowest-cost silver) premium | A fixed input of $24,000 a year. Real values depend on the rating area and ages | R05 |
-| A4 | MAGI definition for IRMAA and for the premium tax credit | Given directly as an input. The cases do not build MAGI from AGI | R05, R06 |
-| A5 | First RMD deadline (required beginning date) | The first RMD is for the year the owner reaches the applicable age. The April 1 deadline of the next year changes the payment date, not the RMD year. Not verified from the current Pub 590-B | R07 |
-| A6 | Uniform Lifetime Table applicability | The current eCFR table applies to 2026 and later distribution years | R07 |
-| A7 | Enhanced senior deduction phaseout rate | Not used. R01-b keeps MAGI below the phaseout start (C2-P05) | R01 |
+| A1 | Poverty guideline year for the 2026 premium tax credit | **Verified November 30, 2026.** The credit uses the guidelines in effect on the first day of the open enrollment period before the coverage year (26 CFR 1.36B-1(h)). Open enrollment for 2026 coverage started November 1, 2025, so the 2025 guidelines (C5-P21) apply | R05 |
+| A2 | Rounding of the applicable percentage and the required contribution | **Verified November 30, 2026 (method approved: Form 8962).** % FPL drops the digits after the decimal point; the applicable figure has 4 decimals for that whole %; the required contribution is rounded to the nearest whole dollar (Form 8962 instructions, Worksheet 2 and lines 5, 7, 8a). The 2026 Table 2 is not yet published: until it is, the figure is the straight-line value at the whole % rounded to 4 decimals, which is how the 2025 table reads. Check against the published 2026 table | R05, HY2, HY2-S, HY4, HY7 |
+| A3 | Benchmark (second-lowest-cost silver) premium | **Closed November 30, 2026: input by design (D8).** The benchmark is a user-entered input at launch; with no value, the app gives no credit estimate and shows the missing input. The cases use fixed test inputs ($24,000 for 2 people, $12,000 for 1). Real values depend on the rating area, ages and year. An app data source for benchmark premiums is a Later candidate in the PRD | R05, HY2, HY4, HY7 |
+| A4 | MAGI definition for IRMAA and for the premium tax credit | **Closed November 30, 2026 (engine builds both).** Credit MAGI = AGI + tax-exempt interest + non-taxable Social Security + excluded foreign earned income (HealthCare.gov; IRS MAGI page). IRMAA MAGI = AGI + tax-exempt interest + the other tax-exempt items in 20 CFR 418.1010(b)(6), not non-taxable Social Security. Launch supports AGI, tax-exempt interest and non-taxable Social Security; foreign, U.S. territory and savings-bond tuition items, and dependents who must file, are unsupported and shown as a warning. R08 tests the difference. R05 and R06 still take MAGI as an input to test one rule each | R05, R06, R08 |
+| A5 | First RMD deadline (required beginning date) | **Verified November 30, 2026.** The first RMD is for the year the owner reaches the applicable age and may be paid by April 1 of the next year; that next year then has two RMDs, each taxed in the year paid (IRS RMD topics page). **Engine (approved):** pay the first RMD in its own year by default; the user can choose to delay it to April 1. R07-d tests the delay | R07 |
+| A6 | Uniform Lifetime Table applicability | **Verified November 30, 2026.** The current table applies to distribution years from 2022 (T.D. 9930). No automatic updates; a review is expected by about 2030 or after a new mortality study. For years after 2026 the cases use the current table as a test value (rule 1A); the engine stores the table version with each result | R07, HY6 |
+| A7 | Enhanced senior deduction phaseout rate | **Verified November 30, 2026 (draft 2026 Schedule 1-A).** 6% of MAGI above the C2-P05 start, per eligible person (C2-P28). This MAGI is a third measure: AGI + excluded foreign and possession income, without tax-exempt interest. R01-b stays below the start; R01-d tests the phaseout. Recheck against the final 2026 form | R01 |
 
 ## R01: Ordinary income tax
 
@@ -68,6 +68,18 @@ These items are in the cases but are not verified from an opened primary source.
 - **Steps:** Taxable income = 60,000 − 16,100 = 43,900. Tax = 10% × 12,400 + 12% × (43,900 − 12,400) = 1,240 + 3,780.
 - **Expected:** Taxable income $43,900. Tax $5,020.
 - **Parameters:** C2-P02, C2-P25.
+
+### R01-d: MFJ, both 65 or older, senior deduction phaseout (A7)
+
+- **Inputs:** Married filing jointly. Both spouses 65 or older, not blind, both with valid SSNs. Ordinary income $200,000. No excluded foreign or possession income, so senior-deduction MAGI = AGI = $200,000.
+- **Steps:**
+  1. Excess over the joint start (C2-P05) = 200,000 − 150,000 = 50,000. Reduction per person = 6% × 50,000 = 3,000 (C2-P28). Senior amount per person = 6,000 − 3,000 = 3,000.
+  2. Deductions = standard 32,200 + additional 2 × 1,650 + senior 2 × 3,000 = 41,500.
+  3. Taxable income = 200,000 − 41,500 = 158,500.
+  4. Tax = 2,480 + 12% × (100,800 − 24,800) + 22% × (158,500 − 100,800) = 2,480 + 9,120 + 12,694.
+- **Expected:** Deductions $41,500. Taxable income $158,500. Tax **$24,294**.
+- **Parameters:** C2-P01, C2-P04, C2-P05, C2-P25, C2-P26, C2-P28.
+- **Notes:** The senior amount reaches $0 at MAGI $250,000 (MFJ, both eligible) or $175,000 (single). The deduction is not available after 2028 (C2-P04).
 
 ## R02: Long-term capital gains stacking
 
@@ -136,19 +148,19 @@ All cases are for one person. The ratios are exact, so the Form 8606 rounding ru
 
 Household of 2. Poverty line $21,150 (C5-P21, see A1). Benchmark premium $24,000 a year (A3). MAGI is an input (A4).
 
-Steps: % FPL = MAGI ÷ 21,150. Applicable % = initial % + (final % − initial %) × (position in the band). Required contribution = applicable % × MAGI. Credit = benchmark premium − required contribution, not less than zero.
+Steps (Form 8962 method, A2): % FPL = MAGI ÷ 21,150 × 100, digits after the decimal point dropped. Applicable figure = initial % + (final % − initial %) × (position in the band), at that whole %, to 4 decimals. Required contribution = applicable figure × MAGI, rounded to the nearest whole dollar. Credit = benchmark premium − required contribution, not less than zero.
 
 | ID | MAGI | % FPL | Applicable % | Required contribution | Expected credit |
 |---|---|---|---|---|---|
-| R05-a | 58,162.50 | 275% | 8.44 + (9.96 − 8.44) × 0.5 = 9.20% | 5,350.95 | **$18,649.05** |
-| R05-b | 84,600.00 | 400% | 9.96% | 8,426.16 | **$15,573.84** |
+| R05-a | 58,162.50 | 275% | 8.44 + (9.96 − 8.44) × 0.5 = 9.20% (0.0920) | 5,351 (5,350.95 rounded) | **$18,649** |
+| R05-b | 84,600.00 | 400% | 9.96% (0.0996) | 8,426 (8,426.16 rounded) | **$15,574** |
 | R05-c | 84,601.00 | above 400% | Not eligible | — | **$0** |
 
 - **Parameters:** C5-P17, C5-P18, C5-P19, C5-P21.
 - **Notes:**
-  - R05-b and R05-c show the cliff: $1 more MAGI removes $15,573.84 of credit. The engine must show this effect. It must not suggest a way to reduce MAGI (D15).
+  - R05-b and R05-c show the cliff: $1 more MAGI removes $15,574 of credit. The engine must show this effect. It must not suggest a way to reduce MAGI (D15).
   - With no repayment cap (C5-P19), the full advance credit is repaid if final MAGI is above 400%.
-  - See A2 for rounding.
+  - Rounding follows A2 (Form 8962 method).
 
 ## R06: Medicare IRMAA (2026 premiums)
 
@@ -183,13 +195,152 @@ RMD = prior December 31 balance ÷ Uniform Lifetime Table period for the owner's
   - C7-P01 is *Pending* for the 1959 birth year. Add a 1959 case when the final regulations are out.
   - See A5 for the first-year deadline.
 
+### R07-d: First RMD delayed to April 1 (A5)
+
+- **Inputs:** As R07-a (born 1953, first RMD year 2026, RMD $18,867.92). The user chooses to delay the first RMD to April 1, 2027. December 31, 2026 balance (input; it includes the unpaid first RMD): $520,000. Period at age 74: 25.5 (C7-P07).
+- **Steps:** 2027 RMD = 520,000 ÷ 25.5 = 20,392.16. RMD income in 2026 = 0. RMD income in 2027 = 18,867.92 + 20,392.16.
+- **Expected:** 2026 RMD income **$0**. 2027 RMD income **$39,260.08** (two distributions).
+- **Notes:** The case gives the December 31, 2026 balance as an input, so it does not depend on investment growth. The engine must keep the RMD year (2026) and the payment and tax year (2027) as two fields. It must not say which choice is better (D15).
+
+## R08: Two MAGI measures in one year (2026)
+
+Tests A4: the premium tax credit and IRMAA use different MAGI measures. The difference is non-taxable Social Security.
+
+- **Inputs:** MFJ, both under 65. Marketplace coverage for both all year; household of 2; benchmark premium $24,000 (A3). Social Security benefits $24,000 (one spouse). Traditional IRA withdrawal $28,000 (no basis). Tax-exempt interest $2,000. Standard deduction.
+- **Steps:**
+  1. Taxable benefits (R03 rule): provisional income = 28,000 + 2,000 + ½ × 24,000 = 42,000. Between the base and the adjusted base (C2-P27): taxable = min(12,000, ½ × (42,000 − 32,000)) = 5,000. Non-taxable benefits = 19,000.
+  2. AGI = 28,000 + 5,000 = 33,000. Taxable income = 33,000 − 32,200 = 800. Tax = 10% × 800 = 80.
+  3. IRMAA MAGI = AGI + tax-exempt interest = 35,000. SSA uses it for the 2028 premium year (C2-P20).
+  4. Credit MAGI = AGI + tax-exempt interest + non-taxable benefits = 33,000 + 2,000 + 19,000 = 54,000.
+  5. Credit (R05 rule, A2 method): 54,000 ÷ 21,150 = 255.3% → 255. Applicable figure = 8.44 + 1.52 × 5 ÷ 50 = 8.592% → 0.0859. Contribution = 4,638.60 → 4,639. Credit = 24,000 − 4,639 = 19,361.
+- **Expected:** Taxable benefits $5,000. AGI $33,000. Tax $80. IRMAA MAGI $35,000. Credit MAGI $54,000. Credit **$19,361**.
+- **Parameters:** C2-P01, C2-P20, C2-P25, C2-P27, C5-P17, C5-P18, C5-P21.
+- **Notes:** An engine that uses the IRMAA MAGI ($35,000, 165% FPL, figure 0.0491) for the credit gives a contribution of $1,719 and a credit of $22,281: $2,920 too high. The two measures must stay separate (D7).
+
+## R09: Start months in a transition year (A8)
+
+Tests how the engine derives months from dates. Inputs are test data.
+
+| ID | Birth date | Choice | Derivation | Expected |
+|---|---|---|---|---|
+| R09-a (Social Security) | July 20, 1964 | Claim at the earliest month; $2,000 a month (input) | Attains 62 on July 19, 2026, so is not 62 for all of July. First benefit month: August 2026. Paid one month later: September. 2026 payments: September–December (benefits for August–November). The December benefit is paid in January 2027 | 2026 cash and taxable benefits **$8,000** (4 payments) |
+| R09-a (Medicare) | July 20, 1964 | Signs up for Part B in April 2029 (before the birthday month) | Part B starts July 1, 2029. Base premium $202.90 (C5-P07; 2026 value under rule 1A) | 2029 Part B months **6**; premium **$1,217.40** |
+| R09-b (Social Security) | March 1, 1964 | Claim at the earliest month | Attains 62 on February 28, 2026, so is 62 for all of March. First benefit month: March 2026, paid in April | First benefit month **March 2026**; 2026 payments **9** |
+| R09-b (Medicare) | March 1, 1964 | Premium-free Part A | Birthday on the 1st: Part A starts the month before the 65th birthday | Part A start **February 1, 2029** |
+
+- **Parameters:** C5-P07, C5-P22, C6-P01, C6-P22.
+- **Notes:** The engine stores the dates; the annual row shows the month count. A user override replaces the derived month count for that year only and is shown as an override. Part B for a birthday on the 1st follows the sign-up table in C5-P22; the case does not test it.
+
+## R10: Early withdrawals before 59½ (2026, A11 and A12)
+
+- **Inputs:** Single, born 1970 (age 56 in 2026). Separates from employer X in 2026. Standard deduction. No other income.
+  - Roth IRA: first contribution year 2015; total regular contributions $30,000; conversions $40,000 in 2020 and $40,000 in 2023, each fully taxable when converted. Roth withdrawal in 2026: $90,000.
+  - Employer X 401(k) withdrawal: $30,000 (no basis). Traditional IRA withdrawal: $10,000 (no basis).
+- **Steps:**
+  1. Roth: not qualified (age under 59½). Ordering (A11): $30,000 from contributions (no tax, no extra tax); $40,000 from the 2020 conversion (its 5-year period 2020–2024 has ended: no extra tax); $20,000 from the 2023 conversion (inside its 2023–2027 period: extra tax 10% × 20,000 = 2,000). No earnings reached. Roth income = 0.
+  2. 401(k): taxable $30,000. Rule of 55 applies (separation in 2026, the year of age 56; plan of that employer): no extra tax.
+  3. IRA: taxable $10,000. The Rule of 55 does not apply to IRAs: extra tax 10% × 10,000 = 1,000.
+  4. Ordinary income 40,000. Taxable income = 40,000 − 16,100 = 23,900. Tax = 1,240 + 12% × 11,500 = 2,620.
+- **Expected:** Roth income **$0**. Ordinary income $40,000. Income tax **$2,620**. Additional tax **$3,000** ($2,000 Roth conversion + $1,000 IRA). Total federal tax $5,620.
+- **Parameters:** C2-P02, C2-P25, C4-P01, C4-P02, C4-P03, C4-P06, C4-P07.
+- **Notes:** The engine shows the additional tax as a separate line, not as income tax. It must not suggest a different withdrawal order to avoid the tax (D15). Governmental 457(b) withdrawals are not in this case; amounts rolled into a 457(b) from other plans stay subject to the additional tax.
+
+## R11: Net investment income tax (2026)
+
+- **Inputs:** MFJ. Realized long-term gains $60,000. Roth conversion from a traditional IRA $220,000 (no basis). No other income. No foreign income.
+- **Steps:**
+  1. Net investment income (NII) = gains 60,000. The conversion is not NII (IRS NIIT Q&A #9), but it is in AGI.
+  2. NIIT MAGI = AGI = 220,000 + 60,000 = 280,000. Excess over the MFJ threshold (C2-P11) = 30,000.
+  3. NIIT = 3.8% (C2-P10) × lesser of (60,000, 30,000) = 3.8% × 30,000.
+- **Expected:** NIIT MAGI $280,000. NIIT **$1,140**.
+- **Parameters:** C2-P10, C2-P11.
+- **Notes:** Launch scope (support matrix 3a): NII = interest + dividends + realized gains, with no expense allocation; rental, royalty and passive income are out of scope and shown as a warning. NIIT MAGI is a fourth MAGI measure (AGI + foreign earned income exclusion adjustments). The thresholds are not indexed. Without the conversion, MAGI is $60,000 and NIIT is $0; the case does not say whether the conversion is a good choice (D15).
+
+## R12: Self-employment tax (2026, O-2)
+
+- **Inputs, common:** One adult. Net self-employment earnings are after business costs. No other income unless stated.
+- **Parameters:** C2-P29, C2-P30, C2-P31, C2-P32, C6-P05.
+- **Notes:** The wages in R12-b are Social Security wages (Form W-2 boxes 3 and 7), as on Schedule SE line 8a. The QBI deduction, the self-employed health insurance deduction, SEP / solo 401(k) contributions and the Additional Medicare Tax are not in these cases (F-X16). The cases test the tax and the AGI only; income tax follows R01.
+
+### R12-a: Self-employment only
+
+- **Inputs:** Net self-employment earnings $40,000.
+- **Steps:** 1. Subject to SE tax = 40,000 × 92.35% = 36,940. 2. Social Security part = 12.4% × 36,940 = 4,580.56 (below the wage base). 3. Medicare part = 2.9% × 36,940 = 1,071.26. 4. Half deduction = 5,651.82 ÷ 2.
+- **Expected:** SE tax **$5,651.82**. Deduction $2,825.91. AGI **$37,174.09**.
+
+### R12-b: Wages and self-employment in the same year
+
+- **Inputs:** Social Security wages $150,000 (January to June), then net self-employment earnings $40,000.
+- **Steps:** 1. Subject to SE tax = 36,940. 2. Wage base room = 184,500 − 150,000 = 34,500. 3. Social Security part = 12.4% × smaller of (36,940, 34,500) = 4,278.00. 4. Medicare part = 1,071.26. 5. Half deduction = 5,349.26 ÷ 2.
+- **Expected:** SE tax **$5,349.26**. Deduction $2,674.63. AGI **$187,325.37**.
+
+### R12-c: Below the minimum
+
+- **Inputs:** Net self-employment earnings $430.
+- **Steps:** 430 × 92.35% = 397.11, less than $400 (C2-P31).
+- **Expected:** SE tax **$0**. AGI $430.
+
+## R13: Social Security earnings test (2026, review finding 1)
+
+- **Inputs, common:** One person who gets retirement benefits before full retirement age (FRA) and has earnings. Benefit amounts are inputs. "Benefits paid" is the cash in the year and the amount that the taxable-benefit rule (R03) uses.
+- **Parameters:** C6-P02, C6-P06, C6-P07, C6-P22, C6-P23.
+- **Notes:** The engine withholds an annual dollar amount in the same year (PRD F-I5.8). SSA holds back whole monthly payments, so its timing can differ. The increase at FRA for withheld months is not calculated (PRD F-I5.9). Earnings count for the whole calendar year, also before the benefit starts; that is why R13-c needs the monthly rule.
+
+### R13-a: Under FRA all year
+
+- **Inputs:** Born March 10, 1963 (FRA 67, in 2030). Benefits $1,000 a month, 12 payments in 2026. Wages $34,480 in 2026. Not the first year of benefits.
+- **Steps:** Excess = 34,480 − 24,480 (C6-P06) = 10,000. Withheld = 10,000 ÷ 2 = 5,000.
+- **Expected:** Withheld **$5,000**. Benefits paid **$7,000**.
+
+### R13-b: Year FRA is reached
+
+- **Inputs:** Born July 2, 1959. FRA is 66 and 10 months (C6-P02). The person attains 66 on July 1, 2025 (C6-P22), so FRA is reached on May 1, 2026: the FRA month is May 2026. Benefits $2,000 a month, 12 payments in 2026. Wages $70,160 in January to April and $40,000 in May to December. Not the first year of benefits.
+- **Steps:** Only January to April count. Excess = 70,160 − 65,160 (C6-P07) = 5,000. Withheld = 5,000 ÷ 3 = 1,666.67 (to the cent). The $40,000 from May does not count.
+- **Expected:** Withheld **$1,666.67**. Benefits paid **$22,333.33**.
+
+### R13-c: First-year monthly rule
+
+- **Inputs:** Born June 15, 1964. Attains 62 on June 14, 2026, so is 62 for all of July: first benefit month July 2026 (C6-P22). Wages $60,000 in January to June; leaves work June 30; no earnings after. Benefits $1,500 a month from July. No self-employment.
+- **Steps:**
+  1. Annual test alone: excess = 60,000 − 24,480 = 35,520; withheld = 17,760, more than all 2026 benefits. This is the result the monthly rule prevents.
+  2. Monthly rule (C6-P23): 2026 is the first year of benefits. July to December each have earnings $0, at or below $2,040, and no self-employment, so each is a full-benefit month. Withheld = 0.
+  3. Payment timing (C6-P22): benefits for July to November are paid in August to December; the December benefit is paid in January 2027.
+- **Expected:** Withheld **$0**. 2026 benefits paid **$7,500** (5 payments).
+
+## R14: Payroll tax on wages (2026, review finding 2)
+
+- **Inputs, common:** Wages are Form W-2 wages before pre-tax plan deferrals. One employer for each person.
+- **Parameters:** C2-P30, C2-P33, C2-P34, C2-P35, C6-P05.
+- **Notes:** Employer shares are not the employee's cost and are not in these cases. Withholding of the Additional Medicare tax is a payment, not a second cost.
+
+### R14-a: Wages with a pre-tax deferral
+
+- **Inputs:** Single. Wages $100,000; pre-tax 401(k) deferral 10% ($10,000).
+- **Steps:** Social Security tax = 6.2% × 100,000 = 6,200. Medicare tax = 1.45% × 100,000 = 1,450. The deferral lowers income-tax wages to 90,000 but not payroll-tax wages.
+- **Expected:** Payroll tax **$7,650**. Additional Medicare tax $0. Wages for income tax $90,000.
+
+### R14-b: Wages above the wage base and the threshold
+
+- **Inputs:** Single. Wages $210,000.
+- **Steps:** Social Security tax = 6.2% × 184,500 (C6-P05) = 11,439. Medicare tax = 1.45% × 210,000 = 3,045. Additional Medicare tax = 0.9% × (210,000 − 200,000) = 90.
+- **Expected:** Payroll tax **$14,484**. Additional Medicare tax **$90**. Total **$14,574**.
+
+### R14-c: Married couple, wages and self-employment
+
+- **Inputs:** Married filing jointly. A: wages $150,000. B: wages $90,000, and net self-employment earnings $40,000 (self-employment income 40,000 × 92.35% = 36,940).
+- **Steps:**
+  1. A: 6.2% × 150,000 = 9,300; 1.45% × 150,000 = 2,175. B: 6.2% × 90,000 = 5,580; 1.45% × 90,000 = 1,305.
+  2. Additional Medicare tax on wages: 240,000 is below 250,000, so 0.
+  3. Reduced threshold for self-employment income = 250,000 − 240,000 = 10,000. Additional Medicare tax = 0.9% × (36,940 − 10,000) = 242.46.
+- **Expected:** Payroll tax A **$11,475**, B **$6,885**. Additional Medicare tax **$242.46**. (B's self-employment tax follows R12.)
+
 ## Part 2: household-year cases
 
 Each case is **one calendar year** for the H1 test household from the [competitor walkthroughs](../research/competitor_walkthroughs.md) (or a stated variant). The cases combine the Part 1 rules in one year, as the D11 shared annual layer must do.
 
 ### Rules for Part 2
 
-- **Law and values (choice 1A, approved November 29, 2026):** every year uses the 2026 values from the category tables without change. Only end dates already in law apply. So the enhanced senior deduction (C2-P04) is not available after 2028, and the 2026 poverty guidelines (C5-P21) and premiums (C5-P07, C5-P10) are used for later years. The results are test fixtures, not forecasts.
+- **Law and values (choice 1A, approved November 29, 2026):** every year uses the 2026 values from the category tables without change. Only end dates already in law apply. So the enhanced senior deduction (C2-P04) is not available after 2028, and the poverty guidelines for 2026 coverage (the 2025 guidelines, C5-P21) and the 2026 premiums (C5-P07, C5-P10) are used for later years. The results are test fixtures, not forecasts.
 - **Spending and benefits:** H1 spending ($85,000) and Social Security amounts are used as nominal amounts in each case year, with no inflation and no cost-of-living increase.
 - **Balances:** start-of-year balances are given as inputs when a case needs them. No case depends on investment growth.
 - **Withdrawals (choice 2C, approved November 29, 2026):** gross withdrawals are fixed inputs. One pass calculates tax, premiums and the cash result. Case HY2-S also solves for the withdrawal that pays spending, tax and premiums.
@@ -215,29 +366,29 @@ H1 taxable account basis ratio: $120,000 ÷ $200,000 = 60%. So a sale with proce
 
 | # | Item | What the cases assume | Used in |
 |---|---|---|---|
-| A8 | Coverage months and claim months | Given as inputs (for example, "Medicare for all 12 months"). The cases do not derive them from birth dates or enrollment rules | HY4, HY5, HY6 |
-| A9 | Marketplace credit when one spouse has Medicare | Household income and family size still include both spouses. Only the Marketplace-enrolled spouse's benchmark premium counts | HY4 |
-| A10 | RMD from a 401(k) | A's plan RMD uses the same Uniform Lifetime Table, is due for the year A reaches 75 (A is retired), and must come from the plan. Not verified from an opened source | HY6 |
-| A11 | Roth IRA withdrawals | Qualified distributions: not income and not in MAGI | HY6 |
-| A12 | Age 59½ rule | No withdrawal in these cases is before age 59½, so no additional tax applies. The additional-tax rule is not in the parameter tables | All |
+| A8 | Coverage months and claim months | **Closed November 30, 2026 (engine derives; user can override).** The engine derives default benefit and coverage months from the birth date and the chosen start dates (C6-P22, C5-P22), and counts Social Security cash and taxable benefits by the month paid. The user can override the months for a year. HY4–HY6 keep full-year inputs; R09 tests the derivation | HY4, HY5, HY6, R09 |
+| A9 | Marketplace credit when one spouse has Medicare | **Verified November 30, 2026.** Family size and household income use the tax family (both spouses on a joint return), whatever their coverage (26 CFR 1.36B-1(d), (e)). The benchmark covers only the coverage family: members enrolled in a Marketplace plan and not eligible for other minimum essential coverage for the full month (26 CFR 1.36B-3(b)(2), (c)(1), (f)). Medicare is minimum essential coverage (26 CFR 1.36B-2(c)(2)). **Engine (approved):** a person's credit months end at their first full month of Medicare eligibility, even if not enrolled, with a warning if they keep the Marketplace plan | HY4 |
+| A10 | RMD from a 401(k) | **Verified November 30, 2026.** Plans use the same Uniform Lifetime Table; each plan's RMD must come from that plan (403(b)s and IRAs can be added together within their own type). A plan may let a non-5% owner who still works there wait until retirement; A is retired, so the age rule applies (IRS RMD topics page; IRS RMD comparison chart). **Engine (approved):** no "still working" delay at launch. If a person has wages from a plan employer past the applicable age, the engine warns and lets the user enter the plan's actual RMD as a labelled user-entered distribution (D10). The delay is a Later candidate | HY6 |
+| A11 | Roth IRA withdrawals | **Verified November 30, 2026 (26 U.S.C. §408A(d)).** Qualified distributions are not in gross income, so not in AGI or any MAGI. Qualified = age 59½, death, disability or first-home purchase, and after the 5-year period from the first Roth contribution year (C4-P07). Non-qualified: ordering (contributions, then conversions first-in first-out with the taxable part first, then earnings); a conversion withdrawn within its own 5 years gets the additional tax (C4-P01, C4-P06). **Engine (approved):** full ordering with both clocks. HY6 assumes A's 5-year period is met. R10 tests the ordering | HY6, R10 |
+| A12 | Age 59½ rule | **Closed November 30, 2026.** The rule is in the parameter tables (C4-P01 to C4-P05); rechecked in IRS Topic 558. The additional tax is 10% of the taxable part of a distribution before 59½. **Engine (approved):** supported exceptions are the Rule of 55 (user confirms the separation year and that the plan belongs to that employer; plans only, not IRAs), governmental 457(b) (amounts rolled in from other plans stay subject to the tax; **changed December 1, 2026:** at launch the engine does not track rolled-in amounts and shows a warning that they may be subject to the tax; separate tracking is a Later feature, PRD F-S16), and Roth contributions and conversions past their own 5 years (A11). For any other exception the user marks the withdrawal "exception applies", shown as user-entered. SEPP is out of launch scope. The Part 2 cases have no withdrawal before 59½. R10 tests the rule | All, R10 |
 
 ### Case summary
 
 | ID | Year | Filing | What it tests | Expected federal tax | Expected credit / IRMAA | Expected cash result |
 |---|---|---|---|---|---|---|
 | HY1 | 2030 | MFJ | Staggered retirement: wages + 401(k) withdrawal | 8,840.00 | Employer coverage | +3,275.00 |
-| HY2 | 2032 | MFJ | Pre-Medicare gap year: three account types, 0% gains band, credit for 2 | 467.50 | Credit 19,537.35 | +1,944.85 |
-| HY2-S | 2032 | MFJ | HY2 with a solved IRA withdrawal (D11 loop) | 2,198.99 | Credit 17,009.08 | 0.00 |
+| HY2 | 2032 | MFJ | Pre-Medicare gap year: three account types, 0% gains band, credit for 2 | 467.50 | Credit 19,537 | +1,944.50 |
+| HY2-S | 2032 | MFJ | HY2 with a solved IRA withdrawal (D11 loop) | 2,199.00 | Credit 17,009 | 0.00 |
 | HY3 | 2032 | MFJ | HY2 + $40,000 Roth conversion | 4,865.00 | Credit 0 (above 400% FPL) | −21,990.00 |
-| HY4 | 2033 | MFJ | A on Medicare, B on the Marketplace; IRMAA lookback | 302.50 | Credit 7,537.35; IRMAA tier 1 for A | −6,473.35 |
+| HY4 | 2033 | MFJ | A on Medicare, B on the Marketplace; IRMAA lookback | 302.50 | Credit 7,537; IRMAA tier 1 for A | −6,473.70 |
 | HY5 | 2038 | MFJ | Both on Social Security and Medicare | 1,597.00 | No IRMAA | +4,933.40 |
 | HY5-b | 2038 | MFJ | HY5 + $10,000 more 401(k) withdrawal | 3,640.40 | No IRMAA | +12,890.00 |
 | HY6 | 2043 | MFJ | A's first RMD | 147.00 | No IRMAA | +24,383.40 |
-| HY7 | 2031 | Single | Individual, pre-Medicare, credit for 1 | 2,494.00 | Credit 7,323.78 | +11,779.78 |
+| HY7 | 2031 | Single | Individual, pre-Medicare, credit for 1 | 2,494.00 | Credit 7,324 | +11,780.00 |
 
 ### HY1: staggered retirement year (2030)
 
-- **Inputs:** A (62) stopped work before 2030 and has no wages. B (59) works all year: Form W-2 wages $90,000; payroll tax and other payroll deductions $6,885 (input, not a parameter). Family coverage through B's employer: $6,000 employee premium, paid after tax (input). A's 401(k) withdrawal $20,000. No other withdrawals.
+- **Inputs:** A (62) stopped work before 2030 and has no wages. B (59) works all year: Form W-2 wages $90,000; payroll tax and other payroll deductions $6,885 (input; it equals B's payroll tax by the R14 rule, 7.65% × 90,000). Family coverage through B's employer: $6,000 employee premium, paid after tax (input). A's 401(k) withdrawal $20,000. No other withdrawals.
 - **Steps:**
   1. Ordinary income = 90,000 + 20,000 = 110,000. Both under 65: deduction 32,200.
   2. Taxable income 77,800. Tax = 2,480 + 12% × 53,000 = 8,840.
@@ -251,9 +402,9 @@ H1 taxable account basis ratio: $120,000 ÷ $200,000 = 60%. So a sale with proce
 - **Steps:**
   1. Gain = 0.4 × 40,000 = 16,000. Ordinary income = 36,875.
   2. Ordinary taxable = 36,875 − 32,200 = 4,675. Tax = 10% × 4,675 = 467.50. Gains fill taxable income from 4,675 to 20,675: all at 0%.
-  3. MAGI = 36,875 + 16,000 = 52,875 = 250% of 21,150. Applicable % = 8.44. Required contribution = 4,462.65. Credit = 24,000 − 4,462.65 = 19,537.35.
-  4. Cash in = 15,000 + 40,000 + 36,875 = 91,875. Cash out = 85,000 + 467.50 + 4,462.65 (premium after credit) = 89,930.15.
-- **Expected:** Tax $467.50. Credit $19,537.35. Cash result +$1,944.85.
+  3. MAGI = 36,875 + 16,000 = 52,875 = 250% of 21,150. Applicable figure 0.0844. Required contribution = 4,462.65, rounded to 4,463 (A2). Credit = 24,000 − 4,463 = 19,537.
+  4. Cash in = 15,000 + 40,000 + 36,875 = 91,875. Cash out = 85,000 + 467.50 + 4,463 (premium after credit) = 89,930.50.
+- **Expected:** Tax $467.50. Credit $19,537. Cash result +$1,944.50.
 - **Parameters:** C2-P01, C2-P12, C2-P25, C5-P17, C5-P18, C5-P21.
 - **Notes:** MAGI is exactly at a band edge (250%). Both bands give 8.44% there, so the engine must give the same result from either side.
 
@@ -262,21 +413,21 @@ H1 taxable account basis ratio: $120,000 ÷ $200,000 = 60%. So a sale with proce
 - **Inputs:** As HY2, but no cash withdrawal. The taxable sale ($40,000 proceeds) is fixed. B's IRA withdrawal W is solved so that the cash result is zero. Order assumption: the IRA fills the remaining need.
 - **Steps:**
   1. Need: 85,000 + tax(W) + contribution(W) = 40,000 + W.
-  2. In the solution range, tax(W) = 10% × (W − 32,200) and MAGI = W + 16,000 is between 300% and 400% FPL, so contribution(W) = 9.96% × (W + 16,000).
-  3. So 85,000 − 3,220 + 1,593.60 − 40,000 = W × (1 − 0.10 − 0.0996). W = 43,373.60 ÷ 0.8004 = 54,189.905…
-  4. Round W to the cent: 54,189.91. Check: MAGI 70,189.91 is 331.9% FPL (in the flat band); ordinary taxable 21,989.91 is in the 10% bracket. Tax 2,198.99; contribution 6,990.92; credit 17,009.08. Cash in 94,189.91 = cash out 94,189.91.
-- **Expected:** W = $54,189.91. Tax $2,198.99. Credit $17,009.08. Cash result $0.00.
+  2. In the solution range, tax(W) = 10% × (W − 32,200) and MAGI = W + 16,000 is between 300% and 400% FPL, so contribution(W) = 0.0996 × (W + 16,000), rounded to the nearest whole dollar (A2).
+  3. Without the rounding: 85,000 − 3,220 + 1,593.60 − 40,000 = W × (1 − 0.10 − 0.0996). W = 43,373.60 ÷ 0.8004 = 54,189.905…
+  4. With the rounding, the smallest W to the cent that gives a cash result of zero or more is 54,190.00. Check: MAGI 70,190.00 is 331% FPL (in the flat band); ordinary taxable 21,990.00 is in the 10% bracket. Tax 2,199.00; contribution 6,990.92, rounded to 6,991; credit 17,009. Cash in 94,190.00 = cash out 94,190.00. At W = 54,189.99 the result is −$0.01.
+- **Expected:** W = $54,190.00. Tax $2,199.00. Credit $17,009. Cash result $0.00.
 - **Fixed-point check** (start W = 45,000; next W = 45,000 + tax + contribution):
 
   | Iteration | W in | Tax | Contribution | W out |
   |---|---|---|---|---|
-  | 1 | 45,000.00 | 1,280.00 | 5,860.79 | 52,140.79 |
-  | 2 | 52,140.79 | 1,994.08 | 6,786.82 | 53,780.90 |
-  | 3 | 53,780.90 | 2,158.09 | 6,950.18 | 54,108.27 |
-  | 4 | 54,108.27 | 2,190.83 | 6,982.78 | 54,173.61 |
-  | 5 | 54,173.61 | 2,197.36 | 6,989.29 | 54,186.65 |
+  | 1 | 45,000.00 | 1,280.00 | 5,856 | 52,136.00 |
+  | 2 | 52,136.00 | 1,993.60 | 6,786 | 53,779.60 |
+  | 3 | 53,779.60 | 2,157.96 | 6,950 | 54,107.96 |
+  | 4 | 54,107.96 | 2,190.80 | 6,983 | 54,173.80 |
+  | 5 | 54,173.80 | 2,197.38 | 6,989 | 54,186.38 |
 
-  The loop converges toward 54,189.91. Each pass closes about 80% of the remaining gap. The tolerance and the iteration cap are for the TAD (D11); this table only checks the direction and the end value.
+  The loop reaches 54,190.00 at iteration 8 and stays there. In iteration 1, % FPL is 288 and the applicable figure is 0.0960 (A2). Each pass closes about 80% of the remaining gap. The tolerance and the iteration cap are for the TAD (D11); this table only checks the direction and the end value.
 - **Parameters:** as HY2.
 - **Notes:** In iteration 1, MAGI is 61,000 (288% FPL, sloped band). From iteration 2 it is in the flat band. An engine that uses the band from the first pass only gives a wrong result.
 
@@ -288,7 +439,7 @@ H1 taxable account basis ratio: $120,000 ÷ $200,000 = 60%. So a sale with proce
   2. MAGI = 92,875 = 439% FPL. Above 400%: credit 0. Premium paid = 24,000.
   3. Cash in = 91,875 (the conversion is not cash). Cash out = 85,000 + 4,865 + 24,000 = 113,865.
 - **Expected:** Tax $4,865.00. Credit $0. Cash result −$21,990.00.
-- **Difference from HY2:** tax +$4,397.50; credit −$19,537.35; total +$23,934.85 for the year.
+- **Difference from HY2:** tax +$4,397.50; credit −$19,537; total +$23,934.50 for the year.
 - **Parameters:** C2-P01, C2-P12, C2-P23, C2-P25, C5-P17, C5-P18, C5-P19, C5-P21.
 - **Notes:** The case shows the cost in the conversion year only. It does not show later-year effects and does not say whether the conversion is a good choice (D15). A later household-projection case (not in this document) is necessary for multi-year effects.
 
@@ -298,10 +449,10 @@ H1 taxable account basis ratio: $120,000 ÷ $200,000 = 60%. So a sale with proce
 - **Steps:**
   1. Deduction = 32,200 + 1,650 (A only is 65+; the enhanced senior deduction ended after 2028) = 33,850.
   2. Ordinary taxable = 36,875 − 33,850 = 3,025. Tax = 302.50. Gain 16,000 at 0%.
-  3. MAGI 2033 = 52,875 = 250% FPL. Contribution = 4,462.65. Credit = 12,000 − 4,462.65 = 7,537.35.
+  3. MAGI 2033 = 52,875 = 250% FPL. Contribution = 4,462.65, rounded to 4,463 (A2). Credit = 12,000 − 4,463 = 7,537.
   4. IRMAA for A uses 2031 MAGI $225,000: tier 1. A's Part B = 284.10 × 12 = 3,409.20. Part D adjustment = 14.50 × 12 = 174.00.
-  5. Cash in = 86,875. Cash out = 85,000 + 302.50 + 4,462.65 + 3,409.20 + 174.00 = 93,348.35.
-- **Expected:** Tax $302.50. Credit $7,537.35. A's IRMAA: tier 1 ($81.20 Part B + $14.50 Part D a month). Cash result −$6,473.35.
+  5. Cash in = 86,875. Cash out = 85,000 + 302.50 + 4,463 + 3,409.20 + 174.00 = 93,348.70.
+- **Expected:** Tax $302.50. Credit $7,537. A's IRMAA: tier 1 ($81.20 Part B + $14.50 Part D a month). Cash result −$6,473.70.
 - **Parameters:** C2-P01, C2-P04, C2-P20, C2-P25, C2-P26, C5-P07, C5-P10, C5-P17, C5-P21.
 - **Notes:** IRMAA comes from a work year, not from 2033 income. A life-changing-event appeal (work stoppage) can change this. Not modeled.
 
@@ -326,7 +477,7 @@ H1 taxable account basis ratio: $120,000 ÷ $200,000 = 60%. So a sale with proce
 
 ### HY6: first RMD year (2043)
 
-- **Inputs:** A (75) and B (72): Social Security and Medicare as in HY5. MAGI for 2041 (input): $100,000. A's 401(k) balance on December 31, 2042: $590,400. Planned withdrawals: Roth IRA $34,000 (A11). B was born in 1971, so B's applicable age is 75 and B has no RMD in 2043. B is 3 years younger than A, so the Uniform Lifetime Table applies (C7-P02).
+- **Inputs:** A (75) and B (72): Social Security and Medicare as in HY5. MAGI for 2041 (input): $100,000. A's 401(k) balance on December 31, 2042: $590,400. Planned withdrawals: Roth IRA $34,000 (A11: qualified, because A is over 59½ and A's first Roth contribution year was more than 5 years earlier). B was born in 1971, so B's applicable age is 75 and B has no RMD in 2043. B is 3 years younger than A, so the Uniform Lifetime Table applies (C7-P02).
 - **Steps:**
   1. RMD = 590,400 ÷ 24.6 = 24,000 (A10).
   2. Provisional income = 24,000 + 28,200 = 52,200. Tier 1 = min(28,200, 10,100) = 10,100. Taxable benefits = 85% × 8,200 + min(10,100, 6,000) = 6,970 + 6,000 = 12,970.
@@ -342,9 +493,9 @@ H1 taxable account basis ratio: $120,000 ÷ $200,000 = 60%. So a sale with proce
 - **Inputs:** Variant H1-S: one adult, born 1968 (63), single filer, retired in 2030. No Social Security. Marketplace coverage all year; household of 1; benchmark premium $12,000 (input). Spending $50,000 (input). Withdrawals: cash $10,000; taxable sale proceeds $20,000 (basis ratio 60%, gain 8,000); 401(k) $38,950.
 - **Steps:**
   1. Ordinary taxable = 38,950 − 16,100 = 22,850. Tax = 1,240 + 12% × 10,450 = 2,494. Taxable income 30,850 is below 49,450, so the gain is at 0%.
-  2. MAGI = 46,950 = 300% of 15,650. Applicable % = 9.96. Contribution = 4,676.22. Credit = 12,000 − 4,676.22 = 7,323.78.
-  3. Cash in = 10,000 + 20,000 + 38,950 = 68,950. Cash out = 50,000 + 2,494 + 4,676.22 = 57,170.22.
-- **Expected:** Tax $2,494.00. Credit $7,323.78. Cash result +$11,779.78.
+  2. MAGI = 46,950 = 300% of 15,650. Applicable figure 0.0996. Contribution = 4,676.22, rounded to 4,676 (A2). Credit = 12,000 − 4,676 = 7,324.
+  3. Cash in = 10,000 + 20,000 + 38,950 = 68,950. Cash out = 50,000 + 2,494 + 4,676 = 57,170.00.
+- **Expected:** Tax $2,494.00. Credit $7,324. Cash result +$11,780.00.
 - **Parameters:** C2-P02, C2-P12, C2-P25, C5-P17, C5-P18, C5-P21.
 
 ## Sources
@@ -354,6 +505,30 @@ Opened for this document (values in the category tables):
 - IRS Rev. Proc. 2025-32 (2026 inflation adjustments), §4.01, §4.03, §4.14: https://www.irs.gov/pub/irs-drop/rp-25-32.pdf
 - IRS Rev. Proc. 2025-25 (2026 applicable percentage table), §3.01 and §3.02: https://www.irs.gov/pub/irs-drop/rp-25-25.pdf
 - HHS ASPE 2025 poverty guidelines: https://aspe.hhs.gov/sites/default/files/documents/dd73d4f00d8a819d10b2fdb70d254f7b/detailed-guidelines-2025.pdf
+- 26 CFR 1.36B-1(h), federal poverty line definition (Cornell LII mirror; the eCFR page blocks automated reading; opened November 30, 2026, for A1): https://www.law.cornell.edu/cfr/text/26/1.36B-1
+- CMS, Plan Year 2026 Marketplace Plans and Prices fact sheet (open enrollment November 1, 2025 – January 15, 2026; opened November 30, 2026, for A1): https://www.cms.gov/newsroom/fact-sheets/plan-year-2026-marketplace-plans-prices-fact-sheet
+- Federal Register, 2025 HHS poverty guidelines, 90 FR 5917 (January 17, 2025; opened November 30, 2026, for A1): https://www.govinfo.gov/content/pkg/FR-2025-01-17/html/2025-01377.htm
+- IRS, Instructions for Form 8962 (2025), Worksheet 2 and lines 5, 7, 8a (opened November 30, 2026, for A2): https://www.irs.gov/instructions/i8962
+- IRS, draft Form 8962 (2026), lines 5, 7, 8a, 8b (opened November 30, 2026, for A2): https://www.irs.gov/pub/irs-dft/f8962--dft.pdf
+- SSA, 20 CFR 418.1010(b)(6), IRMAA MAGI (reviewed August 20, 2026; opened November 30, 2026, for A4): https://www.ssa.gov/OP_Home/cfr20/418/418-1010.htm
+- HealthCare.gov, Modified Adjusted Gross Income (MAGI) (opened November 30, 2026, for A4): https://www.healthcare.gov/glossary/modified-adjusted-gross-income-magi/
+- IRS, Modified adjusted gross income (updated November 27, 2026; opened November 30, 2026, for A4): https://www.irs.gov/credits-deductions/modified-adjusted-gross-income
+- IRS, Retirement topics: Required minimum distributions (updated April 8, 2026; opened November 30, 2026, for A5): https://www.irs.gov/retirement-plans/plan-participant-employee/retirement-topics-required-minimum-distributions-rmds
+- IRS, RMD comparison chart: IRAs vs. defined contribution plans (marked historical; updated November 13, 2026; opened November 30, 2026, for A5 and A10): https://www.irs.gov/retirement-plans/rmd-comparison-chart-iras-vs-defined-contribution-plans
+- Federal Register, T.D. 9930, updated life expectancy and distribution period tables, 85 FR 72472 (November 12, 2020; opened November 30, 2026, for A6): https://www.govinfo.gov/content/pkg/FR-2020-11-12/html/2020-24723.htm
+- IRS, draft 2026 Schedule 1-A (Form 1040), Parts I and V (created June 16, 2026; opened November 30, 2026, for A7): https://www.irs.gov/pub/irs-dft/f1040s1a--dft.pdf
+- SSA POMS RS 00615.015, How the day of birth affects benefits (opened November 30, 2026, for A8): https://secure.ssa.gov/POMS.NSF/LNX/0300615015
+- SSA, iClaim help: when benefits start (opened November 30, 2026, for A8): https://www.ssa.gov/help/iClaim_startBenefits.html
+- SSA blog, Get your Social Security benefit statement (SSA-1099) (January 30, 2025; opened November 30, 2026, for A8): https://www.ssa.gov/blog/en/posts/2025-01-30.html
+- Medicare.gov, When does Medicare coverage start? (opened November 30, 2026, for A8): https://www.medicare.gov/basics/get-started-with-medicare/sign-up/when-does-medicare-coverage-start
+- 26 CFR 1.36B-2(c)(2) and 1.36B-3(b), (c), (f) (Cornell LII mirror; opened November 30, 2026, for A9): https://www.law.cornell.edu/cfr/text/26/1.36B-2 and https://www.law.cornell.edu/cfr/text/26/1.36B-3
+- 26 U.S.C. §408A(d), Roth IRA distribution rules (Cornell LII mirror; opened November 30, 2026, for A11): https://www.law.cornell.edu/uscode/text/26/408A
+- IRS Topic 558, Additional tax on early distributions from retirement plans other than IRAs (updated November 9, 2026; opened November 30, 2026, for A12): https://www.irs.gov/taxtopics/tc558
+- IRS, Schedule SE (Form 1040) 2026, Part I lines 4a–13 (opened December 1, 2026, for R12): https://www.irs.gov/pub/irs-pdf/f1040sse.pdf
+- IRS Topic 751, Topic 560 and Topic 424 (payroll tax rates, Additional Medicare tax, 401(k) deferrals; opened December 2, 2026, for R14): https://www.irs.gov/taxtopics/tc751, https://www.irs.gov/taxtopics/tc560, https://www.irs.gov/taxtopics/tc424
+- SSA, Receiving benefits while working (2026 limits and ratios; opened December 2, 2026, for R13): https://www.ssa.gov/benefits/retirement/planner/whileworking.html
+- SSA, Special earnings limit rule (2026 monthly limits; opened December 2, 2026, for R13): https://www.ssa.gov/benefits/retirement/planner/rule.html
+- IRS, Net Investment Income Tax (updated July 1, 2026) and Questions and Answers on the NIIT (updated September 14, 2026), opened November 30, 2026, for R11: https://www.irs.gov/individuals/net-investment-income-tax and https://www.irs.gov/newsroom/questions-and-answers-on-the-net-investment-income-tax
 - CMS 2026 Medicare Parts A & B premiums and deductibles fact sheet: https://www.cms.gov/newsroom/fact-sheets/2026-medicare-parts-b-premiums-deductibles
 - 26 U.S.C. §86 (Cornell LII): https://www.law.cornell.edu/uscode/text/26/86
 - 26 CFR 1.401(a)(9)-9(c), Uniform Lifetime Table (eCFR): https://www.ecfr.gov/current/title-26/chapter-I/subchapter-A/part-1/subject-group-ECFR6f8c3724b50e44d/section-1.401(a)(9)-9
@@ -363,4 +538,4 @@ Opened but not usable for the needed text: IRS Pub 590-B web page (the 2025 edit
 
 Part 2 uses no new sources; the H1 inputs are test data from the competitor walkthroughs.
 
-All arithmetic in this document was checked with a script on November 29, 2026.
+All arithmetic in this document was checked with a script on November 29, 2026. The premium-tax-credit results were recalculated with the Form 8962 method (A2), and R01-d, R07-d and R08–R11 were added; all were checked with a script on November 30, 2026. R12 was checked with a script on December 1, 2026.
