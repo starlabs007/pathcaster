@@ -6,4 +6,5 @@ dist
 .env.*
 !.env.example
 supporting_materials/
-.claude/__pycache__/
+.claude/
+__pycache__/
