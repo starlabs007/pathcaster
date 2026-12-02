@@ -30,7 +30,7 @@ Follow the reading order in `docs/README.md` ("Start here"). For the D17 validat
 
 ## Next step
 
-**Resume point (December 1, 2026):** branch `docs/prd-draft`. Open items O-1 to O-9 are closed (one commit each, then this handoff update). No PR yet; a PR to `dev` needs the owner's approval.
+**Resume point (December 2, 2026):** branch `docs/prd-draft`. Open items O-1 to O-9 are closed (one commit each). PR #28 (`docs/prd-draft` → `dev`) is open. The PRD review of December 2, 2026 (19 findings) is being fixed on the same branch, one commit per finding; findings that need an owner choice are decided one at a time.
 
 1. Project owner approves the PRD draft (`docs/prd/`) and the PR to `dev`.
 2. After approval: merge the PRD to `dev`. Then Phase 3 (tech stack, TAD / TDD), starting from the Phase 3 handoff list in PRD §14. Proposal: the TDD mirrors the 8 feature areas of PRD §7.
