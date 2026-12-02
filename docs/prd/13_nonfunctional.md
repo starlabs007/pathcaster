@@ -37,7 +37,7 @@ Still open (Q50): technical controls, retention periods, vendors and the threat 
 ## 13.5 Calculation quality
 
 - NF-17 Deterministic engine: the same inputs and rule version give the same results and the same trace (F-E1.6).
-- NF-18 Every reference case (R01–R12, HY1–HY7) is an automated regression test. A rule update or engine change that breaks one is not released (D17, §11.5).
+- NF-18 Every reference case in the [reference-case file](../planning/calculation_reference_cases.md) (R01–R12 and HY1–HY7, with all their variants such as HY2-S and HY5-b) is an automated regression test. A rule update or engine change that breaks one is not released (D17, §11.5).
 - NF-19 Every result keeps its calculation status, input set and rule version (D11).
 - NF-20 Every calculation step writes a trace record (item 9b, [§14 Phase 3 handoff](14_release_open_items.md#phase-3-handoff)).
 

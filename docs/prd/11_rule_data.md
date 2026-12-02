@@ -60,11 +60,11 @@ The category tables hold values for 2026 and some for 2027. A projection runs fo
 3. **End dates in law** (§11.2) apply.
 4. Each projected value is labeled "projected" with the inflation rate used (F-P4). A published value always replaces a projected one at the next rule update (§11.5).
 
-In today's dollars (approval 5b), an indexed limit stays flat. The law's chained CPI usually grows a little slower than the inflation pre-fill (C7-P08, CPI-W), so projected limits can grow slightly faster than the law makes them grow. A separate projected index for each pattern is F-P12 (Later). The reference cases keep frozen 2026 values (rule 1A) as test fixtures only.
+In today's dollars (approval 5b), an indexed limit stays flat. The law uses the chained CPI, and the inflation pre-fill is a CPI-W value (C7-P08). If the chained CPI grows more slowly than the CPI-W, projected limits grow slightly faster than the law makes them grow. This gap is an assumption: it is not yet measured from an opened source (F-P12 "reconsider when"). A separate projected index for each pattern is F-P12 (Later). The reference cases keep frozen 2026 values (rule 1A) as test fixtures only.
 
 ## 11.5 Rule updates
 
 - A rule set is released as a version. A timeline shows the version it used (F-P2).
-- Before a rule set is used in a user-facing result, it must pass the reference-case regression suite (R01–R12, HY1–HY7) and the formula and boundary checks that D17 requires.
+- Before a rule set is used in a user-facing result, it must pass the reference-case regression suite (all cases in the reference-case file, NF-18) and the formula and boundary checks that D17 requires.
 - Each changed value records its new source and last-verified date.
 - **Still open (Q49):** the source hierarchy, the last-verified policy and the review process. They are owned by product / domain QA and must be set before public launch ([§14](14_release_open_items.md#14-release-gates)).

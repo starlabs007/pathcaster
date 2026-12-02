@@ -56,7 +56,7 @@ These measures apply to the internal build and the limited non-public beta. Nume
 
 | Measure | How it is checked | Linked gate |
 |---|---|---|
-| Calculation accuracy: every reference case (R01–R12, HY1–HY7) gives its expected result | Automated regression tests (NF-18) | G-2 |
+| Calculation accuracy: every reference case (R01–R12 and HY1–HY7, with all their variants such as HY2-S and HY5-b) gives its expected result | Automated regression tests (NF-18) | G-2 |
 | Journey completion: test users finish journeys A, B and C to their "done" point | D17 usability evaluation | G-4 |
 | Tree understanding: test users can fork a fork and say what changed and from which year | D17 usability evaluation; checks F-T2 / F-T3 Reach | G-4 |
 | Time to first result with the quick start | Usability evaluation | G-4 |
