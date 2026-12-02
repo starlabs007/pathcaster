@@ -78,7 +78,7 @@
 - F-E4.1 Each timeline shows a fixed strip of 4 measures: (1) essential coverage: years at 100% out of all years; (2) desired coverage: the same; (3) first shortfall year and depletion year, or "none"; (4) ending assets against the optional user target.
 - F-E4.2 Every compare view shows the same strip, with deltas (F-T5).
 - F-E4.3 Each measure links to the years that it counts.
-- F-E4.4 The strip shows only after essential spending is entered (F-P5).
+- F-E4.4 The strip shows only after essential spending and a return (F-W4.6) are entered (F-P5.2).
 - F-E4.5 There is no single score (D12, F-E9).
 
 **Acceptance criteria**
@@ -103,7 +103,7 @@
 ### F-E6 Display dollars
 
 **Basis:** makes amounts across decades easy to compare.
-**Links:** Approval 5b ([§10.2](../09_calculation_outcomes.md#103-display-dollars)).
+**Links:** Approval 5b ([§10.3](../09_calculation_outcomes.md#103-display-dollars)).
 
 **Requirements**
 - F-E6.1 The engine calculates in future (nominal) dollars in all cases.
