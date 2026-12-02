@@ -1,0 +1,72 @@
+name: Rule update
+description: New parameter values (yearly update, law change, source refresh, correction). docs/workflow.md#rule-updates
+title: "Rule update: <year or law> <source group>"
+labels: ["rule-update"]
+body:
+  - type: markdown
+    attributes:
+      value: |
+        Use this form for new or corrected parameter values (`Cn-Pnn`). Steps: [docs/workflow.md, Rule updates](https://github.com/starlabs007/pathcaster/blob/dev/docs/workflow.md#rule-updates).
+        If a rule now works in a new way, also open a Feature change issue and link it here.
+  - type: dropdown
+    id: type
+    attributes:
+      label: Update type
+      options:
+        - Yearly update
+        - Law change
+        - Source refresh
+        - Correction
+    validations:
+      required: true
+  - type: dropdown
+    id: group
+    attributes:
+      label: Source group
+      options:
+        - IRS
+        - SSA
+        - CMS / Medicare
+        - Other
+    validations:
+      required: true
+  - type: input
+    id: year
+    attributes:
+      label: Year the values apply to
+      description: For example 2028 (tax year, coverage year or plan year).
+    validations:
+      required: true
+  - type: textarea
+    id: changes
+    attributes:
+      label: Values
+      description: One row for each parameter.
+      value: |
+        | ID | Parameter | Old value | New value | Applies to | Source (link) | Published | Last verified |
+        |---|---|---|---|---|---|---|---|
+        |  |  |  |  |  |  |  |  |
+    validations:
+      required: true
+  - type: dropdown
+    id: shape
+    attributes:
+      label: Does a rule now work in a new way (new input, new rule, rule ends early)?
+      options:
+        - "No: values only"
+        - "Yes: Feature change issue linked below"
+    validations:
+      required: true
+  - type: input
+    id: feature
+    attributes:
+      label: Linked Feature change issue (if Yes)
+  - type: checkboxes
+    id: checks
+    attributes:
+      label: Checklist
+      options:
+        - label: Each value checked against its primary source; source link and publication date recorded
+        - label: Last-verified date (Pacific time) and change risk updated
+        - label: One source group in this issue and its PR
+        - label: "`python3 tools/docs_check.py check` gives 0 errors; reference cases still pass"

@@ -9,7 +9,7 @@ Use it for a change to **what the app does**: a feature, a requirement, an accep
 Do not use it for:
 
 - **Building a feature as written.** Code and tests cite the feature IDs; no PRD file changes (PRD rule 3).
-- **A new value for a parameter** (for example, a new tax year). It changes only the parameter table (PRD rule 2). If a new law changes how a rule works, that is a feature change: use this workflow.
+- **A new value for a parameter** (for example, a new tax year). Use the [rule-update steps](#rule-updates) below. If a new law changes how a rule works, that is also a feature change: use both.
 - **A fix that does not change the meaning** (a typo, a broken link, clearer words).
 
 ## Change types
@@ -58,3 +58,34 @@ A delayed feature keeps its section and anchor, so its requirement and criterion
 ```
 
 Also change the summary row tier to Later, and add a row to the area file's Later and Out table that links to the section. A Later feature that never had a section has only its table row, as before. `docs_check.py check` gives an error for a Later or Out feature with a section but no tier line.
+
+## Rule updates
+
+Approved December 2, 2026 (docs reorganization, Decision 7, option B). A rule update changes **parameter values** (`Cn-Pnn`), not what the app does. It does not use the feature steps above, and it changes no PRD, TDD or design file.
+
+**Where the values live:** now, the `## Parameters (United States)` table of each category file. After the Phase 3 move, the data files in `rules/` ([PRD §14](prd/14_release_open_items.md#phase-3-handoff), item 5). "Parameter home" below means the one that applies.
+
+### Update types
+
+| Type | Trigger | What changes | Owner approval |
+|---|---|---|---|
+| **Yearly update** | A new tax, benefit or premium year is published | The new year's values for parameters with change risk Annual | Review of the PR |
+| **Law change** | A new law or final rule; a sunset date comes near | Values, end dates, change risk. If a rule works in a new way, also open a [feature change](#steps) and link the two | Yes |
+| **Source refresh** | A new edition of a reference source (for example a Trustees Report or a return panel source, [PRD §11.3](prd/11_rule_data.md#113-assumption-reference-sources)) | One parameter each | Review of the PR |
+| **Correction** | A value or a source is found wrong | One parameter | Review of the PR; say it in the release notes |
+
+### Rule-update steps
+
+1. **Issue.** Open a [Rule update](../.github/ISSUE_TEMPLATE/rule_update.yml) issue for one source group (IRS; SSA; CMS / Medicare; other). From Phase 3, a scheduled job opens the yearly issue and lists every Annual parameter with its source.
+2. **Check against the primary source.** For each changed value, record the value, the year it applies to, the source link and its publication date, and the last-verified date (Pacific time). Keep the change risk current (Annual / Sunset YYYY / Pending / Stable).
+3. **Pull request.** One PR for each source group, so that a reviewer checks it against one source. Values only.
+4. **Checks.** `python3 tools/docs_check.py check` gives 0 errors. The reference cases keep their fixed 2026 values (rule 1A) and must still pass. From Phase 3, CI also checks every record in `rules/`: source and last-verified date are present; warning when a new value is far from the projected value (§11.4), when a sunset is less than 12 months away, when a Pending parameter has not been checked for 6 months, and when an Annual parameter has no next-year value after its expected publication date.
+5. **Merge.** The merge makes a new rule-set version (F-P2, [PRD §11.5](prd/11_rule_data.md#115-rule-updates)).
+
+### Publication calendar
+
+Each parameter gets an "expected publication" field. It is filled at the first yearly update from the source's own past publication dates, not from memory. The scheduled job then opens one issue for each publication window.
+
+### Still open (Q49)
+
+The limits are proposals until the project owner sets them before public launch (gate G-6): how old a last-verified date may be; the sunset warning window (proposal: 12 months); the Pending check interval (proposal: 6 months); how far from the projected value a new value may be before a warning.
