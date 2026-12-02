@@ -13,7 +13,7 @@
 | F-M5 | Benchmark premium from CMS data | Later | 0.5 | 0.5 | 50% | n/a | No |
 | F-M6 | Medicare start months from the birth date | Launch | 1.0 | 2 | 80% | D8, A8 | No |
 | F-M7 | Part B premium and IRMAA, from the MAGI two years earlier. In the first two years, the user enters the past MAGI | Launch | 1.0 | 2 | 80% | D8, Approval 4a | No |
-| F-M8 | Deadline warnings: Medicare enrollment, Part B special enrollment, COBRA, Marketplace, and "the credit ends at Medicare" | Launch | 0.75 | 1 | 80% | D8, A9 | No |
+| F-M8 | Deadline warnings: Medicare enrollment, Part B special enrollment, Part D creditable-coverage gap, COBRA, Marketplace, and "the credit ends at Medicare" | Launch | 0.75 | 1 | 80% | D8, A9 | No |
 | F-M9 | HSA: the user sets the yearly qualified draw (tax-free); a non-qualified draw is separate; the premium rules are education | Launch | 0.1 | 1 | 80% | Approval 3c | No |
 | F-M10 | Plan selection or recommendation, networks and formularies, enrollment | Out | 0.75 | 0.5 | 50% | n/a | **Yes** |
 | F-M11 | Medicaid, Medicare Savings Program and state-assistance eligibility | Out | 0.1 | 1 | 50% | n/a | **Yes** |
@@ -120,12 +120,13 @@ Batch approved December 1, 2026 (F-M9 Reach changed to 0.1).
 **Links:** D8; A9; C5-P02, C5-P03, C5-P05, C5-P11, C5-P14.
 
 **Requirements**
-- F-M8.1 The timeline warns before these windows: Medicare initial enrollment (C5-P02), Part B special enrollment after current employment ends (C5-P03), COBRA election (C5-P11), Marketplace special enrollment after loss of job coverage (C5-P14).
+- F-M8.1 The timeline warns before these windows: Medicare initial enrollment (C5-P02), Part B special enrollment after current employment ends (C5-P03), COBRA election (C5-P11), Marketplace special enrollment after loss of job coverage (C5-P14), and a gap in Part D or other creditable drug coverage after Medicare eligibility (C5-P05), which can cause a late-enrollment penalty.
 - F-M8.2 The timeline warns when a person with Marketplace coverage becomes eligible for Medicare: "the credit ends at Medicare" (A9).
 - F-M8.3 Warnings explain the rule with a source link. They do not tell the user which plan to pick.
 
 **Acceptance criteria**
 - F-M8.AC1 A person who leaves work at 66 with employer coverage gets the Part B special-enrollment warning in the exit year.
+- F-M8.AC2 A person on Medicare with no Part D and no other drug coverage entered (F-M2) gets the creditable-coverage warning.
 
 <a id="f-m9"></a>
 ### F-M9 HSA draws
@@ -137,8 +138,8 @@ Batch approved December 1, 2026 (F-M9 Reach changed to 0.1).
 - F-M9.1 For each year, the user enters "HSA pays $X of qualified medical costs". The engine treats it as tax-free, lowers the HSA balance and lowers the health costs paid from other money by $X.
 - F-M9.2 A non-qualified HSA draw is a separate input. It is taxable income, plus the additional tax before 65 (C5-P20).
 - F-M9.3 The engine does not decide which costs qualify (D10, D15). Education text gives the IRS list of premiums that can be qualified, with the source: long-term care insurance (limits by age, adjusted each year); continuation coverage such as COBRA; coverage while the person receives unemployment compensation; and Medicare and other coverage at 65 or older, but not a Medicare supplemental policy such as Medigap. It also says that, for an account holder under 65, Medicare premiums for a spouse or dependent aged 65 or older are generally not qualified. The text states only rules read from the source.
-- F-M9.5 Warnings (O-6, option B, approved December 1, 2026). (1) The qualified draw for a year is more than the health costs entered for that year (F-M2): "the qualified draw is more than this year's health costs". (2) A year with a qualified draw also has Marketplace coverage months (F-M1) or a Medigap premium (F-M2): "Marketplace and Medigap premiums are generally not qualified HSA expenses", with the source. Each warning says "generally" and never tells the user to pay a cost from the HSA.
 - F-M9.4 HSA contributions stop when Medicare coverage starts (synthesis §4.1).
+- F-M9.5 Warnings (O-6, option B, approved December 1, 2026). (1) The qualified draw for a year is more than the health costs entered for that year (F-M2): "the qualified draw is more than this year's health costs". (2) A year with a qualified draw also has Marketplace coverage months (F-M1) or a Medigap premium (F-M2): "Marketplace and Medigap premiums are generally not qualified HSA expenses", with the source. Each warning says "generally" and never tells the user to pay a cost from the HSA.
 
 **Acceptance criteria**
 - F-M9.AC1 A $5,000 qualified draw lowers the HSA balance by $5,000, lowers other spending need by $5,000 and does not change AGI.
