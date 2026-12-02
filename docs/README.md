@@ -27,6 +27,7 @@ prd/                     PRD: index, product, journeys, support matrix, calculat
   07_features/           Features by area (one file per area; one grep-able row per feature)
 archive/                 History: original handoff, PRD discovery pass, PRD-readiness review, implementation priorities
 session_handoff.md       Compact continuity document
+workflow.md              Feature-change workflow: change types, steps, layer checklist
 ```
 
 ## Research and planning status
