@@ -1,24 +1,24 @@
 # Implementation priorities — consolidated working baseline
 
-> **Archived November 24, 2026** (findings #15 and #26). §2 (sequencing) and §4 (interpretation rules) now live in [cross-category synthesis §5.4 and §5.5](../planning/cross_category_synthesis.md#54-cross-category-release-sequencing). §1 is replaced by [synthesis §5.2](../planning/cross_category_synthesis.md#52-candidate-first-release-capability-boundary). The release gates in §3 are closed by decisions D1–D19. This file is history only. Do not update it.
+> **Archived November 24, 2026** (findings #15 and #26). §2 (sequencing) and §4 (interpretation rules) now live in [cross-category synthesis §5.4 and §5.5](../foundation/planning/cross_category_synthesis.md#54-cross-category-release-sequencing). §1 is replaced by [synthesis §5.2](../foundation/planning/cross_category_synthesis.md#52-candidate-first-release-capability-boundary). The release gates in §3 are closed by decisions D1–D19. This file is history only. Do not update it.
 
 **Last consolidated:** November 21, 2026  
 **Status:** Provisional product recommendations; not approved release commitments, engineering estimates, or sprint sequencing.
 
-This register consolidates the eight category-level priority discussions. Use [cross-category synthesis](../planning/cross_category_synthesis.md) as the source for shared dependencies, calculation ownership, candidate vertical slice, and PRD readiness. Detailed capability definitions remain in the category documents.
+This register consolidates the eight category-level priority discussions. Use [cross-category synthesis](../foundation/planning/cross_category_synthesis.md) as the source for shared dependencies, calculation ownership, candidate vertical slice, and PRD readiness. Detailed capability definitions remain in the category documents.
 
 ## 1. Category priority references
 
 | Category | Working Priority 1 focus | Detailed priority register |
 |---|---|---|
-| 1. Accumulation and savings | Employer match, contribution-rate choices, common Traditional / Roth and IRA decisions, HSA funding, taxable savings | [Category 1](../research/categories/category_01_accumulation.md#proposed-first-release-prioritization) |
-| 2. Tax optimization | Common multi-year federal tax projections, Roth conversion scenarios, capital gains / losses, shared AGI and program-specific MAGI outputs | [Category 2](../research/categories/category_02_tax_optimization.md#proposed-first-release-prioritization) |
-| 3. Retirement timing | Compare work-exit years, phased income, staggered couple retirement, transition-year cash flows | [Category 3](../research/categories/category_03_retirement_timing.md#proposed-first-release-prioritization) |
-| 4. Early retirement and bridge funding | Cash / taxable bridge, supported Rule-of-55 awareness, governmental 457(b) distinction, Roth basis, rollover warnings | [Category 4](../research/categories/category_04_early_retirement.md#proposed-first-release-prioritization) |
-| 5. Healthcare planning | Person-level coverage timeline, common employer / COBRA / Marketplace / Medicare costs, ACA / IRMAA estimates, enrollment warnings | [Category 5](../research/categories/category_05_healthcare_planning.md#proposed-first-release-prioritization) |
-| 6. Social Security and guaranteed income | SSA estimate inputs and common worker-claiming comparisons, work / earnings context, user-entered pension estimates | [Category 6](../research/categories/category_06_social_security_guaranteed_income.md#proposed-first-release-prioritization) |
-| 7. Withdrawal and portfolio strategies | Spending-gap calculation, basic withdrawal policies and RMDs, account-level balances / withdrawals, transparent deterministic stress cases | [Category 7](../research/categories/category_07_withdrawal_portfolio_strategies.md#proposed-first-release-prioritization) |
-| 8. Risk, protection, and legacy | User-selected longevity and care-cost assumptions, basic first-death / survivor context, protection and beneficiary readiness | [Category 8](../research/categories/category_08_risk_protection_legacy.md#proposed-first-release-prioritization) |
+| 1. Accumulation and savings | Employer match, contribution-rate choices, common Traditional / Roth and IRA decisions, HSA funding, taxable savings | [Category 1](../foundation/research/categories/category_01_accumulation.md#proposed-first-release-prioritization) |
+| 2. Tax optimization | Common multi-year federal tax projections, Roth conversion scenarios, capital gains / losses, shared AGI and program-specific MAGI outputs | [Category 2](../foundation/research/categories/category_02_tax_optimization.md#proposed-first-release-prioritization) |
+| 3. Retirement timing | Compare work-exit years, phased income, staggered couple retirement, transition-year cash flows | [Category 3](../foundation/research/categories/category_03_retirement_timing.md#proposed-first-release-prioritization) |
+| 4. Early retirement and bridge funding | Cash / taxable bridge, supported Rule-of-55 awareness, governmental 457(b) distinction, Roth basis, rollover warnings | [Category 4](../foundation/research/categories/category_04_early_retirement.md#proposed-first-release-prioritization) |
+| 5. Healthcare planning | Person-level coverage timeline, common employer / COBRA / Marketplace / Medicare costs, ACA / IRMAA estimates, enrollment warnings | [Category 5](../foundation/research/categories/category_05_healthcare_planning.md#proposed-first-release-prioritization) |
+| 6. Social Security and guaranteed income | SSA estimate inputs and common worker-claiming comparisons, work / earnings context, user-entered pension estimates | [Category 6](../foundation/research/categories/category_06_social_security_guaranteed_income.md#proposed-first-release-prioritization) |
+| 7. Withdrawal and portfolio strategies | Spending-gap calculation, basic withdrawal policies and RMDs, account-level balances / withdrawals, transparent deterministic stress cases | [Category 7](../foundation/research/categories/category_07_withdrawal_portfolio_strategies.md#proposed-first-release-prioritization) |
+| 8. Risk, protection, and legacy | User-selected longevity and care-cost assumptions, basic first-death / survivor context, protection and beneficiary readiness | [Category 8](../foundation/research/categories/category_08_risk_protection_legacy.md#proposed-first-release-prioritization) |
 
 ## 2. Cross-category sequencing recommendation
 
@@ -53,4 +53,4 @@ The candidate initial release should not be treated as implementation-ready unti
 - A shared value has one calculation owner. Other categories consume it through a documented handoff rather than re-implementing the formula.
 - Revisit this register after PRD decisions and validation. Add estimates and engineering sequencing only during the appropriate planning phase.
 
-See [cross-category synthesis and PRD-readiness review](../planning/cross_category_synthesis.md) for the rationale and detailed integration rules.
+See [cross-category synthesis and PRD-readiness review](../foundation/planning/cross_category_synthesis.md) for the rationale and detailed integration rules.

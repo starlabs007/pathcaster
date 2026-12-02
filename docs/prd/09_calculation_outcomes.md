@@ -4,7 +4,7 @@
 
 ## 9. Annual calculation orchestration
 
-D11 sets one shared projection layer with 8 stages in a fixed order, a repeat loop for tax and withdrawals, and visible non-convergence. Solver, tolerance, iteration cap, rounding and payment ordering are for the TAD / TDD (D11). D11 text is in the [decision log](../planning/decisions_and_hypotheses.md).
+D11 sets one shared projection layer with 8 stages in a fixed order, a repeat loop for tax and withdrawals, and visible non-convergence. Solver, tolerance, iteration cap, rounding and payment ordering are for the TAD / TDD (D11). D11 text is in the [decision log](../foundation/planning/decisions_and_hypotheses.md).
 
 ### 9.1 Stage map
 
@@ -40,7 +40,7 @@ Each calculation step writes a trace record (item 9b, December 1, 2026). The use
 
 ### 9.4 Reference cases
 
-The hand-checked cases R01–R15 (one rule each) and HY1–HY7 with HY2-S and HY5-b (one household year each) are in [calculation_reference_cases.md](../planning/calculation_reference_cases.md). They are the acceptance fixtures for the engine features. Their Part 2 step order is a test assumption, not the TDD order.
+The hand-checked cases R01–R15 (one rule each) and HY1–HY7 with HY2-S and HY5-b (one household year each) are in [calculation_reference_cases.md](../foundation/planning/calculation_reference_cases.md). They are the acceptance fixtures for the engine features. Their Part 2 step order is a test assumption, not the TDD order.
 
 ## 10. Outcome definitions
 

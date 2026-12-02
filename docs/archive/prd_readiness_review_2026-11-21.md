@@ -1,6 +1,6 @@
 # PRD-readiness review (November 21, 2026)
 
-> **Archived November 24, 2026.** These sections were moved from `planning/cross_category_synthesis.md` (findings #15 and #26). They record the assessment before the D1–D19 decisions. The current reference is [`cross_category_synthesis.md`](../planning/cross_category_synthesis.md), and the canonical decision text is in [`decisions_and_hypotheses.md`](../planning/decisions_and_hypotheses.md). Section numbers are the original synthesis numbers. This file is history only. Do not update it.
+> **Archived November 24, 2026.** These sections were moved from `planning/cross_category_synthesis.md` (findings #15 and #26). They record the assessment before the D1–D19 decisions. The current reference is [`cross_category_synthesis.md`](../foundation/planning/cross_category_synthesis.md), and the canonical decision text is in [`decisions_and_hypotheses.md`](../foundation/planning/decisions_and_hypotheses.md). Section numbers are the original synthesis numbers. This file is history only. Do not update it.
 
 ## 1. Executive assessment
 
@@ -40,7 +40,7 @@ Three scope dependencies need explicit resolution before the candidate becomes a
 
 - **First-death capability:** Category 8 places a basic first-death scenario in its proposed Priority 1, while Category 6 places automated survivor benefit scenarios in Priority 2. Either promote a narrow, validated survivor calculation into the initial scope or limit the first release to user-entered survivor benefit assumptions and clearly label the result. Do not imply statutory entitlement calculations exist when they do not. *(Deferred by D13: no first-death / survivor projections in the initial release.)*
 - **RMD / inherited-account coverage:** define which owner types, account types and beneficiary classes are supported. Category 7's basic RMD scope is not sufficient to imply comprehensive inherited-account distribution logic. Category 8 should provide beneficiary context; Category 2 handles tax. *(Bounded by D10: validated original-owner lifetime cases only; the supported-case matrix remains open, see Q44.)*
-- **Tax / healthcare / withdrawal coordination:** an annual projection with withdrawals and income-sensitive healthcare costs is not complete until the feedback loop in [synthesis §3.2](../planning/cross_category_synthesis.md#32-the-tax--healthcare--withdrawal-feedback-loop) is specified and tested. *(Contract accepted as D11; representative calculation tests remain required.)*
+- **Tax / healthcare / withdrawal coordination:** an annual projection with withdrawals and income-sensitive healthcare costs is not complete until the feedback loop in [synthesis §3.2](../foundation/planning/cross_category_synthesis.md#32-the-tax--healthcare--withdrawal-feedback-loop) is specified and tested. *(Contract accepted as D11; representative calculation tests remain required.)*
 
 ## 6. Simulation and outcome semantics
 

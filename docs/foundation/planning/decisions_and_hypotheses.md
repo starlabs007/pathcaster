@@ -2,7 +2,7 @@
 
 This log separates user-designated requirements from working hypotheses and recommendations. It is intentionally conservative: an exploratory recommendation is not treated as an accepted decision.
 
-This log is the canonical text of each decision. Other documents should reference decisions by ID (D1–D19) rather than restate them. The rationale behind D1–D17 is in the [PRD discovery and decision pass](../archive/prd_discovery_decision_pass.md) (archived). Transfer an item into confirmed decisions only after the project owner explicitly accepts it; record deferrals with rationale and a revisit condition.
+This log is the canonical text of each decision. Other documents should reference decisions by ID (D1–D19) rather than restate them. The rationale behind D1–D17 is in the [PRD discovery and decision pass](../../archive/prd_discovery_decision_pass.md) (archived). Transfer an item into confirmed decisions only after the project owner explicitly accepts it; record deferrals with rationale and a revisit condition.
 
 ## Decision summary
 
@@ -80,7 +80,7 @@ Decisions are in ID order. All were recorded on November 23, 2026.
 
 ## Confirmed project requirements / constraints documented in the handoff
 
-The user-designated requirements (P0 multi-timeline UX, the three product pillars, the two target audiences, U.S. scope and the regulatory constraint) are in [product vision §1](../project/product_vision.md#1-product-brief).
+The user-designated requirements (P0 multi-timeline UX, the three product pillars, the two target audiences, U.S. scope and the regulatory constraint) are in [product vision §1](../product_vision.md#1-product-brief).
 
 ## Working hypotheses / recommendations (not final decisions)
 

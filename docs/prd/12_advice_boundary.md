@@ -2,7 +2,7 @@
 
 > Part of the [PathCaster PRD](README.md). This file has the rules that keep the product user-directed and educational (D15), and the list of features with an advice flag. It is product research, not a legal opinion.
 
-Base: D15 (advice and strategy discovery), D19 (when specialist legal review is required), [regulatory considerations](../research/regulatory_considerations.md), and the [walkthrough advice-territory flags](../research/competitor_walkthroughs.md#advice-territory-flags-d15). D15 and D19 text is in the [decision log](../planning/decisions_and_hypotheses.md).
+Base: D15 (advice and strategy discovery), D19 (when specialist legal review is required), [regulatory considerations](../foundation/research/regulatory_considerations.md), and the [walkthrough advice-territory flags](../foundation/research/competitor_walkthroughs.md#advice-territory-flags-d15). D15 and D19 text is in the [decision log](../foundation/planning/decisions_and_hypotheses.md).
 
 ## 12.1 Rules for every feature
 

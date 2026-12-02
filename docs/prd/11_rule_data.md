@@ -1,6 +1,6 @@
 # §11 Rule data and source governance
 
-> Part of the [PathCaster PRD](README.md). This file has the rules for tax, benefit and premium values ("rule data"): what each value stores, which values are likely to change, the assumption sources for inflation and returns, and how rule updates are released. **Values are not written here.** They are in the `## Parameters (United States)` table of each [category file](../research/strategy_catalog_index.md), with ID, value, year, source and change risk.
+> Part of the [PathCaster PRD](README.md). This file has the rules for tax, benefit and premium values ("rule data"): what each value stores, which values are likely to change, the assumption sources for inflation and returns, and how rule updates are released. **Values are not written here.** They are in the `## Parameters (United States)` table of each [category file](../foundation/research/strategy_catalog_index.md), with ID, value, year, source and change risk.
 
 Features: [F-P1](07_features/rules_transparency.md#f-p1), [F-P2](07_features/rules_transparency.md#f-p2), [F-W10](07_features/withdrawals_risk.md#f-w10). Base: synthesis §5.1 #6 and §8; D7; D11; D17; Q49.
 
@@ -38,7 +38,7 @@ Also watch (not Pending, but with an open review): C7-P07 Uniform Lifetime Table
 
 ## 11.3 Assumption reference sources
 
-These are not rules. They are published assumptions that the app shows as reference (item 8b). Each one is a parameter in its category table ([Category 5](../research/categories/category_05_healthcare_planning.md#parameters-united-states), [Category 7](../research/categories/category_07_withdrawal_portfolio_strategies.md#parameters-united-states)), so that a yearly update changes one table row.
+These are not rules. They are published assumptions that the app shows as reference (item 8b). Each one is a parameter in its category table ([Category 5](../foundation/research/categories/category_05_healthcare_planning.md#parameters-united-states), [Category 7](../foundation/research/categories/category_07_withdrawal_portfolio_strategies.md#parameters-united-states)), so that a yearly update changes one table row.
 
 | Parameter | Use in the app | Source (opened December 1, 2026) |
 |---|---|---|

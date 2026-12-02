@@ -11,7 +11,7 @@
 | Dates | All dates in the PRD and the docs are Pacific time (America/Los_Angeles), the owner's time zone. A date is the local date of the event, not the UTC date (review P3-01) |
 | Jurisdiction | United States, federal rules only (D7) |
 | Owner | Project owner (approves each change of scope, tier or approved rule) |
-| Builds on | [Decision log](../planning/decisions_and_hypotheses.md) D1–D19; [cross-category synthesis](../planning/cross_category_synthesis.md); [calculation reference cases](../planning/calculation_reference_cases.md); [competitor walkthroughs](../research/competitor_walkthroughs.md); the category research files |
+| Builds on | [Decision log](../foundation/planning/decisions_and_hypotheses.md) D1–D19; [cross-category synthesis](../foundation/planning/cross_category_synthesis.md); [calculation reference cases](../foundation/planning/calculation_reference_cases.md); [competitor walkthroughs](../foundation/research/competitor_walkthroughs.md); the category research files |
 | Not in scope | Tax, legal, investment or financial advice. This is product research ([§12](12_advice_boundary.md)) |
 
 ### Approval record
@@ -22,7 +22,7 @@ The PRD uses these approval names. Each was approved by the project owner, one i
 |---|---|---|---|
 | Outline; layout | November 30, 2026; December 1, 2026 | 15 sections + traceability; then split into this file set (layout A: links by ID, no global feature list, no values in the PRD) | This file |
 | Scales; 2b | November 30, 2026 | Tier + Reach / Impact / Confidence; all features scored with "Required by"; Effort and RICE rank in Phase 3 | [07_features/README.md](07_features/README.md) |
-| A1–A12 | November 30, 2026 | Calculation assumptions closed | [Reference cases](../planning/calculation_reference_cases.md#assumptions-and-unverified-items) |
+| A1–A12 | November 30, 2026 | Calculation assumptions closed | [Reference cases](../foundation/planning/calculation_reference_cases.md#assumptions-and-unverified-items) |
 | Approval 1 | November 30, 2026 | Launch journeys and quick start | [§5](05_journeys_household.md#5-user-journeys) |
 | Approval 2 (2a–2d) | November 30, 2026 | Branch semantics, facts profile | [§6](05_journeys_household.md#64-timeline-tree-and-branch-rules) |
 | Approval 3 (3a–3e) | November 30, 2026 | Support matrix | [§8](08_support_matrix.md) |
@@ -67,7 +67,7 @@ The approved outline had a traceability appendix. Under layout A, each feature h
 | F-W, F-G, F-L | Withdrawals, stress cases, strategy discovery, risk and legacy | [07_features/withdrawals_risk.md](07_features/withdrawals_risk.md) |
 | F-P | Rule data, transparency and privacy | [07_features/rules_transparency.md](07_features/rules_transparency.md) |
 
-Other ID types used in the PRD: `Dn` decisions and `Qn` questions ([planning/](../planning/)); `Cn-Pnn` parameters (category files); `Rnn`, `HYn` reference cases; `An` assumptions; `NF-n` non-functional requirements (§13); `G-n` release gates and `O-n` open items (§14–§15); `F-X3.2` a requirement and `F-X3.AC1` an acceptance criterion of a feature.
+Other ID types used in the PRD: `Dn` decisions and `Qn` questions ([planning/](../foundation/planning/)); `Cn-Pnn` parameters (category files); `Rnn`, `HYn` reference cases; `An` assumptions; `NF-n` non-functional requirements (§13); `G-n` release gates and `O-n` open items (§14–§15); `F-X3.2` a requirement and `F-X3.AC1` an acceptance criterion of a feature.
 
 ## Find a feature with grep
 
@@ -115,4 +115,4 @@ These rules keep each change small, so that documentation changes do not hide th
 7. **Git history is the change log.** Do not add dated change notes, except the approval date of a tier or rule change.
 8. **Approval.** A change of scope, tier or an approved rule needs the project owner's approval before it is merged.
 
-Feature-entry rules in detail: [07_features/README.md](07_features/README.md#rules-for-changing-a-feature). Finance terms: [glossary](../research/glossary.md).
+Feature-entry rules in detail: [07_features/README.md](07_features/README.md#rules-for-changing-a-feature). Finance terms: [glossary](../foundation/research/glossary.md).
