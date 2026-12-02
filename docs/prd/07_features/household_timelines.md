@@ -100,6 +100,7 @@
 - F-H4.6 HSA money is kept apart from general portfolio spending (F-M9).
 - F-H4.7 Pensions and annuities are income streams (F-I10), not account balances.
 - F-H4.8 The app does not infer tax or access rules for an asset type it does not support (D6). Such an asset gets an unsupported warning (F-P6).
+- F-H4.9 Each workplace plan stores the job (employer and exit date) that it belongs to, and the user flag "allows in-service withdrawals" (F-W3.5).
 
 **Acceptance criteria**
 - F-H4.AC1 An attempt to mark a Roth IRA as joint is refused with a short reason.

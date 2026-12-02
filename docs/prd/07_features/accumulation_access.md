@@ -109,7 +109,7 @@ Batch approved December 1, 2026 (F-S2 and F-S4 Impact changed to 2; F-S7 split b
 - F-S7.2 The account shows a warning: amounts rolled in from other plans or IRAs may have the additional tax; the app does not track them at launch.
 
 **Acceptance criteria**
-- F-S7.AC1 A withdrawal at 52 from a governmental 457(b) has no additional tax and shows the rolled-in warning.
+- F-S7.AC1 A withdrawal at 52 from a governmental 457(b), after the owner left that job, has no additional tax and shows the rolled-in warning.
 
 <a id="f-s8"></a>
 ### F-S8 Roth ordering and the two 5-year clocks

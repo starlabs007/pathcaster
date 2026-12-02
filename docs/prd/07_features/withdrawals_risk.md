@@ -72,9 +72,11 @@ Batch 8 approved December 1, 2026 (F-G1 Impact changed to 2). F-W10 approved in 
 - F-W3.2 The engine follows the order strictly. If the next account has an extra cost (for example the additional tax before 59½), it uses the account, adds the cost to the gap, and marks the year.
 - F-W3.3 The engine never skips an account or changes the order (D10, D15). A strategy note (F-G1) may say that other accounts exist; only the user changes the order.
 - F-W3.4 The note that other accounts exist is an F-G1 strategy card and follows all F-G1 controls: no amount, no saving, no "should", the F-P7 notice and the banned-words check ([§12](../12_advice_boundary.md)). Advice flag approved December 2, 2026 (review finding 10).
+- F-W3.5 Plan of a current employer (review finding 7, option A, approved December 2, 2026). A workplace plan can limit withdrawals while the person still works for the employer that sponsors it; each plan decides which events it allows ([IRS, When can a retirement plan distribute benefits?](https://www.irs.gov/retirement-plans/plan-participant-employee/when-can-a-retirement-plan-distribute-benefits) (opened December 2, 2026)). Before the owner is 59½, a 401(k), 403(b) or 457(b) whose employer the owner still works for (before that job's exit date, F-I1) is not available, unless the user marks the plan "allows in-service withdrawals" (labeled "user-entered"). The engine then goes to the next account in the user's order and marks the year "<plan> not available while working". From 59½, the plan is available, with a note to check the plan's rules. Hardship withdrawals and plan loans are not modeled (F-P6).
 
 **Acceptance criteria**
 - F-W3.AC1 Order "taxable → Traditional IRA → Roth", age 56, taxable empty: the IRA pays, the additional tax is added to the gap, and the year shows the mark.
+- F-W3.AC2 Order "current employer's 401(k) → Traditional IRA", age 55, still working there: the IRA pays and the year shows "401(k) not available while working". With the plan marked "allows in-service withdrawals", the 401(k) pays. In the year after the exit date, the 401(k) pays without a mark.
 
 <a id="f-w4"></a>
 ### F-W4 Return, inflation and fee assumptions
