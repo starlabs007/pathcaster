@@ -30,7 +30,7 @@ Do not use it for:
 4. **Pull request.** One PR for the change. Edit from the top layer down. The [PR template](../.github/pull_request_template.md) repeats the checklist. In the feature's **Basis**, write the approval date and the issue number, for example "Tier Later, approved December 5, 2026 (#41)".
 5. **Merge.** CI (`docs-check`) must pass. Close the issue. Delivery status ("built", release dates) stays in issues and milestones, not in the docs.
 
-A large batch of changes (for example, a review with many findings) can use one issue with one row for each finding, and one PR. The PRD README approval record gets a row only for a batch or a release-level approval.
+A large batch of changes (for example, a review with many findings) can use one issue with one row for each finding, and one PR. The [PRD approval record](prd/approvals.md) gets a row only for a batch or a release-level approval.
 
 ## Layer checklist
 
