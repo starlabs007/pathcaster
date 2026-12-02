@@ -89,6 +89,7 @@ Every L and O row gets the unsupported-case warning when the user's facts touch 
 |---|---|---|---|
 | Coverage timeline per person (employer, COBRA, Marketplace, Medicare) | C | D8 | F-M1 |
 | Premiums and cost sharing | U | D8 | F-M2 |
+| Health-cost growth (premiums, cost sharing, future Part B and IRMAA amounts) | U | Review finding 5 (December 2, 2026): reference-panel input, C5-P23, C5-P24; blank = inflation, labeled | F-M13 |
 | Premium tax credit (Form 8962 method) | C | Only with all inputs (D8); A1, A2, A4, A9 | F-M3 |
 | Benchmark premium (SLCSP) | U | A3; CMS data source is L | F-M4, F-M5 |
 | Offer of affordable, minimum-value employer coverage (credit eligibility) | U | Review finding 3, option A (December 2, 2026): yes / no / unknown; affordability calculation is L | F-M3, F-M12 |

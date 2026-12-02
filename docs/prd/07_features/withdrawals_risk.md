@@ -122,6 +122,7 @@ Batch 8 approved December 1, 2026 (F-G1 Impact changed to 2). F-W10 approved in 
 - F-W10.2 Nothing is pre-selected. The user types their own value; the panel has no "use this" button that fills the field (8b, D15).
 - F-W10.3 The panel says that the sources disagree and that the values are not forecasts by the app.
 - F-W10.4 The source list and values are rule data (F-P1), updated when the sources publish.
+- F-W10.5 The return input and this panel follow the reference-panel input pattern ([§11.3](../11_rule_data.md#pattern-reference-panel-input)).
 
 **Acceptance criteria**
 - F-W10.AC1 The panel shows at least 3 sources with dates. The return field stays blank after the panel is opened.

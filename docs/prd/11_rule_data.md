@@ -38,7 +38,7 @@ Also watch (not Pending, but with an open review): C7-P07 Uniform Lifetime Table
 
 ## 11.3 Assumption reference sources
 
-These are not rules. They are published assumptions that the app shows as reference (item 8b). Each one is a parameter in [Category 7](../research/categories/category_07_withdrawal_portfolio_strategies.md#parameters-united-states), so that a yearly update changes one table row.
+These are not rules. They are published assumptions that the app shows as reference (item 8b). Each one is a parameter in its category table ([Category 5](../research/categories/category_05_healthcare_planning.md#parameters-united-states), [Category 7](../research/categories/category_07_withdrawal_portfolio_strategies.md#parameters-united-states)), so that a yearly update changes one table row.
 
 | Parameter | Use in the app | Source (opened December 1, 2026) |
 |---|---|---|
@@ -46,10 +46,31 @@ These are not rules. They are published assumptions that the app shows as refere
 | C7-P09 | Return reference panel entry (F-W10) | Vanguard return forecasts (10-year) |
 | C7-P10 | Return reference panel entry (F-W10) | J.P. Morgan 2027 Long-Term Capital Market Assumptions (10–15 years) |
 | C7-P11 | Return reference panel entry (F-W10) | Schwab 2026 Long-Term Capital Market Expectations (10 years) |
+| C5-P23 | Health-cost growth panel entry (F-M13); opened December 2, 2026 | 2026 Medicare Trustees Report: per capita Part B + Part D cost growth; total Part B cost growth |
+| C5-P24 | Health-cost growth panel entry (F-M13); opened December 2, 2026 | CMS National Health Expenditure Projections 2025–34 (totals, not per person) |
 
 **Why SSA for inflation (item 8b allowed SSA or CBO):** the Trustees Report states one long-run CPI assumption with low, intermediate and high values. The CBO page opened ([The Budget and Economic Outlook: 2026 to 2036](https://www.cbo.gov/publication/61882), February 11, 2026) states its inflation path for PCE inflation ("roughly in line with the Federal Reserve's long-run goal of 2 percent in 2030"), not for the CPI; CBO's CPI series is in a data file that was not opened. SSA's measure is the CPI-W, which also drives the Social Security COLA, so "COLA follows inflation" uses the same index.
 
 **Experts disagree on returns.** The three panel sources give different U.S. stock values for different horizons and dates (see C7-P09 to C7-P11). The panel must show each value with its source, horizon and date, and must not average them or pick one (D15, F-W10.2). The panel list is a starting set, not final; Phase 4 designs the panel.
+
+### Pattern: reference-panel input
+
+Named and approved December 2, 2026 (review finding 5). Use this pattern for every user assumption about the future that published sources estimate and that the app must not choose (D15).
+
+1. **Blank start.** The input starts blank. The app does not pre-fill, average or pick a value.
+2. **Panel.** Next to the input, a panel lists published, dated sources. Each entry shows the source, what it measures, the period, the value or range, the publication date and a link.
+3. **The user types the value.** There is no "use this" button and nothing is pre-selected.
+4. **Disclosure.** The panel says that the sources measure different things and disagree, and that the values are not forecasts by the app.
+5. **Rule data.** Each panel entry is a research-reference parameter in a category table. The panel is rule data (F-P1): a new source edition changes one table row.
+6. **While blank.** Each input states what the engine does while the input is blank, and labels it on every result that it affects (F-P5).
+7. **Advice flag.** A feature that uses this pattern has Advice = Yes, with the controls in [§12](12_advice_boundary.md).
+
+| Input | Feature | While blank | Panel parameters |
+|---|---|---|---|
+| Expected return for each asset class | F-W4.2, F-W10 | No withdrawals, balances or outcome strip: cash-flow view only (F-W4.6) | C7-P09, C7-P10, C7-P11 |
+| Health-cost growth | F-M13 | Health costs grow with the timeline inflation, labeled "health-cost growth not entered: grows with inflation" | C5-P23, C5-P24 |
+
+Not this pattern: inflation is pre-filled from one official source (approved exception, item 8b), and COLA follows inflation (F-I7). Candidates to review later: yield (F-W4.7) and fees (F-W4.1), which have no panel sources yet.
 
 ## 11.4 Values for future years
 
@@ -59,6 +80,8 @@ The category tables hold values for 2026 and some for 2027. A projection runs fo
 2. **Values that are not indexed** stay at their value in law. Examples: NIIT thresholds (C2-P11), Social Security taxation base amounts (C2-P27), the SE tax minimum (C2-P31).
 3. **End dates in law** (§11.2) apply.
 4. Each projected value is labeled "projected" with the inflation rate used (F-P4). A published value always replaces a projected one at the next rule update (§11.5).
+
+The Part B standard premium (C5-P07) and the IRMAA amounts (C5-P10) are set each year from program costs, not by a price index. For years with no published value they grow with the timeline's health-cost growth (F-M13), not with general inflation. The IRMAA income thresholds (C5-P09) are price-indexed and follow rule 1.
 
 In today's dollars (approval 5b), an indexed limit stays flat. The law uses the chained CPI, and the inflation pre-fill is a CPI-W value (C7-P08). If the chained CPI grows more slowly than the CPI-W, projected limits grow slightly faster than the law makes them grow. This gap is an assumption: it is not yet measured from an opened source (F-P12 "reconsider when"). A separate projected index for each pattern is F-P12 (Later). The reference cases keep frozen 2026 values (rule 1A) as test fixtures only.
 

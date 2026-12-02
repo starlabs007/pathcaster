@@ -18,8 +18,9 @@
 | F-M10 | Plan selection or recommendation, networks and formularies, enrollment | Out | 0.75 | 0.5 | 50% | n/a | **Yes** |
 | F-M11 | Medicaid, Medicare Savings Program and state-assistance eligibility | Out | 0.1 | 1 | 50% | n/a | **Yes** |
 | F-M12 | Affordability of an employer coverage offer calculated from employee premiums and household income (C5-P16) | Later | 0.25 | 1 | 50% | n/a | No |
+| F-M13 | Health-cost growth assumption: blank input with a panel of dated official projections (reference-panel input); applies to entered premiums and cost sharing, and to Part B and IRMAA amounts in future years | Launch | 1.0 | 1 | 80% | Review finding 5 | **Yes** |
 
-Batch approved December 1, 2026 (F-M9 Reach changed to 0.1). F-M3.7 and F-M12 added by review finding 3 (option A, December 2, 2026).
+Batch approved December 1, 2026 (F-M9 Reach changed to 0.1). F-M3.7 and F-M12 added by review finding 3 (option A, December 2, 2026). F-M13 added by review finding 5 (option B without a pre-fill, December 2, 2026).
 
 **Common rule:** the app does not recommend plans, read networks or formularies, submit enrollment, or decide state program eligibility (D8, D15). The coverage year, the tax year and the Medicare income lookback are separate time concepts (D8).
 
@@ -148,6 +149,23 @@ Batch approved December 1, 2026 (F-M9 Reach changed to 0.1). F-M3.7 and F-M12 ad
 - F-M9.AC1 A $5,000 qualified draw lowers the HSA balance by $5,000, lowers other spending need by $5,000 and does not change AGI.
 - F-M9.AC2 A $2,000 non-qualified draw at 60 adds $2,000 to AGI and the additional tax.
 - F-M9.AC3 A person aged 62 on Marketplace coverage all year with a $3,000 qualified draw sees warning (2). With $2,500 of health costs entered for that year, the same person also sees warning (1).
+
+<a id="f-m13"></a>
+### F-M13 Health-cost growth assumption
+
+**Basis:** health costs often grow faster than general inflation. CMS sets the Part B premium each year from program costs (C5-P07), and the Medicare Trustees project Medicare costs to grow faster than prices (C5-P23). Without this input, health costs over 20–30 years can be much too low (review finding 5, approved December 2, 2026: official sources listed, no pre-fill).
+**Links:** C5-P07, C5-P09, C5-P10, C5-P23, C5-P24; [§11.3 reference-panel input](../11_rule_data.md#pattern-reference-panel-input); [§11.4](../11_rule_data.md#114-values-for-future-years); F-M2, F-M7; [§12](../12_advice_boundary.md).
+
+**Requirements**
+- F-M13.1 Each timeline has a "health-cost growth" assumption: a yearly rate. It follows the reference-panel input pattern (§11.3): it starts blank, and a panel next to it shows the dated official projections C5-P23 and C5-P24, each with what it measures (total or per person; Medicare or all health spending), the period, the value and the date. Nothing is pre-selected and there is no "use this" button.
+- F-M13.2 The rate applies to the premiums and cost sharing that the user enters (F-M2), from the year after the year they are entered for, and to the Part B standard premium and IRMAA amounts (C5-P07, C5-P10) in years with no published value (§11.4). IRMAA income thresholds (C5-P09) are not changed by it.
+- F-M13.3 While the input is blank, health costs grow with the timeline inflation, and each result that uses a grown health cost shows "health-cost growth not entered: grows with inflation" (F-P5).
+- F-M13.4 The panel says that the sources measure different things and disagree, and that the values are not forecasts by the app (D15).
+
+**Acceptance criteria**
+- F-M13.AC1 A new household shows a blank health-cost growth field and the panel with C5-P23 and C5-P24 and their dates. The field stays blank after the panel is opened.
+- F-M13.AC2 A Marketplace premium of $1,000 a month entered for 2027, with growth 6%, gives $12,720 for 2028. With the field blank and inflation 2.4%, it gives $12,288 for 2028 and the label shows.
+- F-M13.AC3 In the first year with no published Part B premium, the standard premium is the last published value × (1 + the health-cost growth rate), labeled "projected".
 
 ## Later and Out features
 

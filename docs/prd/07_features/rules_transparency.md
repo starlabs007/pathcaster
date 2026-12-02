@@ -89,7 +89,7 @@ Batch 9 approved December 1, 2026 (F-P9 Impact changed to 1). F-P10 and F-P11 ad
 **Requirements**
 - F-P5.1 Each result shows the missing inputs that affect it, next to the result.
 - F-P5.2 The outcome strip (F-E4) is not shown until essential spending and a return (F-W4.6) are entered.
-- F-P5.3 The app does not fill a missing input with a hidden default. The only pre-filled assumptions are inflation (item 8b) and the strictest rules for quick-start balance groups (F-H2.5, O-4). Both are labeled.
+- F-P5.3 The app does not fill a missing input with a hidden default. The only pre-filled assumptions are inflation (item 8b) and the strictest rules for quick-start balance groups (F-H2.5, O-4). The only blank-input rules that change a result are a blank yield (counts as 0, F-W4.7) and a blank health-cost growth (grows with inflation, F-M13.3). All of these are labeled.
 
 **Acceptance criteria**
 - F-P5.AC1 A household with no essential spending sees year rows but no outcome strip, and a prompt to enter essential spending.
