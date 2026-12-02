@@ -81,7 +81,7 @@ Every L and O row gets the unsupported-case warning when the user's facts touch 
 | Roth ordering and both 5-year clocks | C | A11; R10 | F-S8 |
 | Other exceptions | U | User marks "exception applies" | F-S9 |
 | Rollover warnings | C | D6 | F-S10 |
-| Plan of a current employer before 59½: not available unless the user marks "allows in-service withdrawals" | C | Review finding 7, option A (December 1, 2026); hardship withdrawals and loans not modeled | F-W3, F-H4 |
+| Plan of a current employer, at any age: not available unless the user marks "allows in-service withdrawals" | C | Review finding 7, option A (December 1, 2026); review 2 P1-02, option B (December 1, 2026): also from 59½; hardship withdrawals and loans not modeled | F-W3, F-H4 |
 | SEPP / 72(t) | L | A12; synthesis §5.2 | F-S11 |
 
 ## Category 5: Healthcare
