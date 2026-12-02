@@ -154,7 +154,7 @@ Batch approved November 30, 2026 (F-I4 Reach changed to 0.5). F-I14 added by O-3
 <a id="f-i10"></a>
 ### F-I10 Pensions and annuities as income streams
 
-**Basis:** few private-sector workers have a pension; more public workers do. Reach is a guess.
+**Basis:** few private-sector workers have a pension; more public workers do. In March 2026, 14% of private industry workers and 86% of state and local government workers had access to a defined benefit plan ([BLS, Employee Benefits in the United States, March 2026](https://www.bls.gov/news.release/archives/ebs2_09252026.htm), released September 25, 2026, opened December 2, 2026). Reach for PathCaster users is a guess.
 **Links:** D9; D6.
 
 **Requirements**
