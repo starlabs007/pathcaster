@@ -79,11 +79,15 @@ The category tables hold values for 2026 and some for 2027. A projection runs fo
 1. **Indexed values** (price-indexed, wage-indexed or other index) grow from the last published value with the timeline's inflation rate (F-W4). The engine applies the value's rounding rule each year. Examples: bracket edges and the standard deduction (the law uses the chained CPI, [26 U.S.C. §1(f)(3)](https://www.law.cornell.edu/uscode/text/26/1)); the Social Security wage base (the law uses the national average wage index, [SSA](https://www.ssa.gov/oact/COLA/cbb.html)).
 2. **Values that are not indexed** stay at their value in law. Examples: NIIT thresholds (C2-P11), Social Security taxation base amounts (C2-P27), the SE tax minimum (C2-P31).
 3. **End dates in law** (§11.2) apply.
-4. Each projected value is labeled "projected" with the inflation rate used (F-P4). A published value always replaces a projected one at the next rule update (§11.5).
+4. Each projected value is labeled "projected" with the inflation rate used (F-P4). The label also names the index the law uses (price, wage, or program cost), so the user sees that the inflation rate stands in for that index and is not a forecast of it (review 2 P3-02). A published value always replaces a projected one at the next rule update (§11.5).
 
 The Part B standard premium (C5-P07) and the IRMAA amounts (C5-P10) are set each year from program costs, not by a price index. For years with no published value they grow with the timeline's health-cost growth (F-M13), not with general inflation. The IRMAA income thresholds (C5-P09) are price-indexed and follow rule 1.
 
-In today's dollars (approval 5b), an indexed limit stays flat. The law uses the chained CPI, and the inflation pre-fill is a CPI-W value (C7-P08). If the chained CPI grows more slowly than the CPI-W, projected limits grow slightly faster than the law makes them grow. This gap is an assumption: it is not yet measured from an opened source (F-P12 "reconsider when"). A separate projected index for each pattern is F-P12 (Later). The reference cases keep frozen 2026 values (rule 1A) as test fixtures only.
+In today's dollars (approval 5b), an indexed limit stays flat. The law uses the chained CPI, and the inflation pre-fill is a CPI-W value (C7-P08). If the chained CPI grows more slowly than the CPI-W, projected limits grow slightly faster than the law makes them grow. This gap is an assumption: it is not yet measured from an opened source (F-P12 "reconsider when"). A separate projected index for each pattern is F-P12 (Later).
+
+Wage-indexed values have the same kind of gap. The Social Security wage base (C6-P05) for year Y is the 1994 base times the ratio of the national average wage index for year Y − 2 to the 1992 index, rounded to a multiple of $300 ([SSA, Contribution and benefit base determination](https://www.ssa.gov/oact/COLA/cbbdet.html), opened December 1, 2026). Wages and prices can grow at different rates. If wages grow faster than the timeline's inflation, the projected wage base is too low, so the Social Security tax (F-X17) and self-employment tax (F-I2.3) on earnings above it are too low. This gap is not measured either (F-P12 "reconsider when").
+
+The reference cases keep frozen 2026 values (rule 1A) as test fixtures only.
 
 ## 11.5 Rule updates
 
