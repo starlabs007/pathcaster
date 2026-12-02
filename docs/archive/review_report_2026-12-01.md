@@ -1,5 +1,7 @@
 # PathCaster PRD Review — 2026-12-01
 
+> **Archived December 2, 2026.** Findings addressed in PR #29.
+
 ## Executive summary
 
 Reviewed the complete PRD file set indexed by `docs/prd/README.md` on branch `dev`: the index, all section files, the feature-area index, and all eight feature-area files (18 Markdown files in total).
