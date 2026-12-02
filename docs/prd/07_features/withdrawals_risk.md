@@ -8,7 +8,7 @@
 |---|---|---|---|---|---|---|---|
 | F-W1 | Essential and desired spending by year | Launch | 1.0 | 3 | 80% | D12, Approval 1 | No |
 | F-W2 | Withdrawal methods: fixed real amount, or % of the balance | Launch | 1.0 | 3 | 80% | D10 | No |
-| F-W3 | Account order chosen by the user and followed strictly; an extra cost is added and the year is marked | Launch | 1.0 | 2 | 80% | D10, Approval 4b | No |
+| F-W3 | Account order chosen by the user and followed strictly; an extra cost is added and the year is marked | Launch | 1.0 | 2 | 80% | D10, Approval 4b | **Yes** |
 | F-W4 | Return, inflation and fee assumptions for broad asset classes, chosen by the user | Launch | 1.0 | 3 | 80% | D15, Item 8b | **Yes** |
 | F-W5 | Named stress cases (fixed, not random): a bad early return sequence, an inflation shock. The changed years are shown | Launch | 0.75 | 3 | 80% | D12, D2 (C) | No |
 | F-W6 | Monte Carlo and historical backtests | Later | 0.5 | 1 | 50% | n/a | No |
@@ -69,6 +69,7 @@ Batch 8 approved December 1, 2026 (F-G1 Impact changed to 2). F-W10 approved in 
 - F-W3.1 The user sets the order in which account types pay the gap.
 - F-W3.2 The engine follows the order strictly. If the next account has an extra cost (for example the additional tax before 59½), it uses the account, adds the cost to the gap, and marks the year.
 - F-W3.3 The engine never skips an account or changes the order (D10, D15). A strategy note (F-G1) may say that other accounts exist; only the user changes the order.
+- F-W3.4 The note that other accounts exist is an F-G1 strategy card and follows all F-G1 controls: no amount, no saving, no "should", the F-P7 notice and the banned-words check ([§12](../12_advice_boundary.md)). Advice flag approved December 2, 2026 (review finding 10).
 
 **Acceptance criteria**
 - F-W3.AC1 Order "taxable → Traditional IRA → Roth", age 56, taxable empty: the IRA pays, the additional tax is added to the gap, and the year shows the mark.

@@ -23,6 +23,7 @@ These features have **Advice = Yes** in §7. To list them from the files: `grep 
 | [F-I6](07_features/income_work_timing.md#f-i6) Claim-age comparison | Launch | Users ask "when should I claim"; MaxiFi and Boldin use "best" wording | Only with dated SSA amounts; compare, never rank; banned-word check |
 | [F-X6](07_features/tax.md#f-x6) Roth conversion scenario | Launch | A conversion plan for a person is tax-strategy advice (Boldin Advisors flag) | User enters the amount; no "bracket room" suggestion (that is F-G4) |
 | [F-S2](07_features/accumulation_access.md#f-s2) Traditional or Roth contribution | Launch | A common "which is better" question | User-made fork; no "best" |
+| [F-W3](07_features/withdrawals_risk.md#f-w3) Account order and the 4b note | Launch | A note that other accounts exist, shown when the additional tax applies, is close to choosing the account source for the user (D15) | The note is an F-G1 card with F-G1 controls; the engine never changes the order (F-W3.3, F-W3.4) |
 | [F-W4](07_features/withdrawals_risk.md#f-w4) Return, inflation and fee assumptions | Launch | A pre-filled return looks like a forecast by the app (MaxiFi pre-fills) | Return blank; inflation from one labeled official source (item 8b) |
 | [F-W10](07_features/withdrawals_risk.md#f-w10) Return reference panel | Launch | Showing values can look like a suggestion | Several sources with dates; nothing pre-selected; no "use this" button |
 | [F-G1](07_features/withdrawals_risk.md#f-g1) Strategy surfacing | Launch | Highest risk: the app picks topics from personal facts | D15 card format (why, conditions met / not met / unknown, risks, sources); no amounts; wording reviewed before public launch |
@@ -38,11 +39,11 @@ These features have **Advice = Yes** in §7. To list them from the files: `grep 
 | [F-G5](07_features/withdrawals_risk.md#later-and-out-features) "Best strategy" ranking, auto-apply | Out | The app decides for the user | Excluded (D15) |
 | [F-L4](07_features/withdrawals_risk.md#later-and-out-features) Estate tax, legal documents, insurance products | Out | Legal and insurance advice | Excluded (D15) |
 
-Totals on December 1, 2026: 17 flagged features (8 Launch, 1 Later, 8 Out).
+Totals on December 2, 2026: 18 flagged features (9 Launch, 1 Later, 8 Out).
 
 ## 12.3 Banned words check
 
-For F-I6, F-S2, F-G1 and every strategy card, the TDD must include an automated text check that finds "best", "optimal", "recommended", "you should" and guaranteed-saving wording in user-facing strings. A match fails the build. The final word list is set with the D19 review.
+The TDD must include an automated text check that runs on **every user-facing string**: screens, labels, warnings, notes, strategy cards, education text and exports. It finds "best", "optimal", "recommended", "you should" and guaranteed-saving wording. A match fails the build. A string that must name a banned word (for example, a glossary entry that explains why the app never says "best") is on a reviewed allow list. The final word list and the allow list are set with the D19 review.
 
 ## 12.4 How to change this file
 
