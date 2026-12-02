@@ -135,11 +135,12 @@ Batch approved November 30, 2026 (F-I4 Reach changed to 0.5). F-I14 added by O-3
 **Requirements**
 - F-I8.1 The user can enter a spousal benefit amount and start month for the current spouse.
 - F-I8.2 The engine applies the month rules (F-I5.2) and taxes it like other benefits (F-X4).
-- F-I8.3 A warning shows when one spouse's own entered amount is less than half of the other spouse's full-retirement-age amount, because a spousal benefit is then likely (C6-P10).
+- F-I8.3 A warning shows when one spouse's own full-retirement-age (FRA) amount is less than half of the other spouse's FRA amount, because a spousal benefit is then likely (C6-P10). The spousal benefit is up to half of the worker's FRA amount ([SSA, Family benefits](https://www.ssa.gov/family/amount), opened December 2, 2026), so the test uses FRA amounts from the SSA statements, not the amount at the claim age the user picked. If an FRA amount is not entered for both spouses, the year shows "spousal check not done: FRA amount not entered" (F-P5).
 - F-I8.4 The engine does not calculate the spousal amount (F-I9).
 
 **Acceptance criteria**
-- F-I8.AC1 Spouse A FRA amount $3,000, spouse B own amount $1,200: the warning shows. With B at $1,600, it does not show.
+- F-I8.AC1 Spouse A FRA amount $3,000, spouse B FRA amount $1,200: the warning shows. With B's FRA amount at $1,600, it does not show.
+- F-I8.AC2 B entered only an age-62 amount: no warning, and the year shows "spousal check not done: FRA amount not entered".
 
 <a id="f-i10"></a>
 ### F-I10 Pensions and annuities as income streams
