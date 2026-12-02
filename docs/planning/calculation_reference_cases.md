@@ -1,6 +1,6 @@
 # Calculation reference cases
 
-Status: **Parts 1 and 2 complete.** Part 1: single-rule cases R01–R13 (R01-d, R07-d, R08–R11 added November 30, 2026; R12 added December 1, 2026; R13 added December 2, 2026). Part 2: household-year cases HY1–HY7, built from the Part 1 rules and the H1 test household.
+Status: **Parts 1 and 2 complete.** Part 1: single-rule cases R01–R14 (R01-d, R07-d, R08–R11 added November 30, 2026; R12 added December 1, 2026; R13 and R14 added December 2, 2026). Part 2: household-year cases HY1–HY7, built from the Part 1 rules and the H1 test household.
 Last updated: December 2, 2026.
 
 ## Purpose
@@ -307,6 +307,33 @@ Tests how the engine derives months from dates. Inputs are test data.
   3. Payment timing (C6-P22): benefits for July to November are paid in August to December; the December benefit is paid in January 2027.
 - **Expected:** Withheld **$0**. 2026 benefits paid **$7,500** (5 payments).
 
+## R14: Payroll tax on wages (2026, review finding 2)
+
+- **Inputs, common:** Wages are Form W-2 wages before pre-tax plan deferrals. One employer for each person.
+- **Parameters:** C2-P30, C2-P33, C2-P34, C2-P35, C6-P05.
+- **Notes:** Employer shares are not the employee's cost and are not in these cases. Withholding of the Additional Medicare tax is a payment, not a second cost.
+
+### R14-a: Wages with a pre-tax deferral
+
+- **Inputs:** Single. Wages $100,000; pre-tax 401(k) deferral 10% ($10,000).
+- **Steps:** Social Security tax = 6.2% × 100,000 = 6,200. Medicare tax = 1.45% × 100,000 = 1,450. The deferral lowers income-tax wages to 90,000 but not payroll-tax wages.
+- **Expected:** Payroll tax **$7,650**. Additional Medicare tax $0. Wages for income tax $90,000.
+
+### R14-b: Wages above the wage base and the threshold
+
+- **Inputs:** Single. Wages $210,000.
+- **Steps:** Social Security tax = 6.2% × 184,500 (C6-P05) = 11,439. Medicare tax = 1.45% × 210,000 = 3,045. Additional Medicare tax = 0.9% × (210,000 − 200,000) = 90.
+- **Expected:** Payroll tax **$14,484**. Additional Medicare tax **$90**. Total **$14,574**.
+
+### R14-c: Married couple, wages and self-employment
+
+- **Inputs:** Married filing jointly. A: wages $150,000. B: wages $90,000, and net self-employment earnings $40,000 (self-employment income 40,000 × 92.35% = 36,940).
+- **Steps:**
+  1. A: 6.2% × 150,000 = 9,300; 1.45% × 150,000 = 2,175. B: 6.2% × 90,000 = 5,580; 1.45% × 90,000 = 1,305.
+  2. Additional Medicare tax on wages: 240,000 is below 250,000, so 0.
+  3. Reduced threshold for self-employment income = 250,000 − 240,000 = 10,000. Additional Medicare tax = 0.9% × (36,940 − 10,000) = 242.46.
+- **Expected:** Payroll tax A **$11,475**, B **$6,885**. Additional Medicare tax **$242.46**. (B's self-employment tax follows R12.)
+
 ## Part 2: household-year cases
 
 Each case is **one calendar year** for the H1 test household from the [competitor walkthroughs](../research/competitor_walkthroughs.md) (or a stated variant). The cases combine the Part 1 rules in one year, as the D11 shared annual layer must do.
@@ -361,7 +388,7 @@ H1 taxable account basis ratio: $120,000 ÷ $200,000 = 60%. So a sale with proce
 
 ### HY1: staggered retirement year (2030)
 
-- **Inputs:** A (62) stopped work before 2030 and has no wages. B (59) works all year: Form W-2 wages $90,000; payroll tax and other payroll deductions $6,885 (input, not a parameter). Family coverage through B's employer: $6,000 employee premium, paid after tax (input). A's 401(k) withdrawal $20,000. No other withdrawals.
+- **Inputs:** A (62) stopped work before 2030 and has no wages. B (59) works all year: Form W-2 wages $90,000; payroll tax and other payroll deductions $6,885 (input; it equals B's payroll tax by the R14 rule, 7.65% × 90,000). Family coverage through B's employer: $6,000 employee premium, paid after tax (input). A's 401(k) withdrawal $20,000. No other withdrawals.
 - **Steps:**
   1. Ordinary income = 90,000 + 20,000 = 110,000. Both under 65: deduction 32,200.
   2. Taxable income 77,800. Tax = 2,480 + 12% × 53,000 = 8,840.
@@ -498,6 +525,7 @@ Opened for this document (values in the category tables):
 - 26 U.S.C. §408A(d), Roth IRA distribution rules (Cornell LII mirror; opened November 30, 2026, for A11): https://www.law.cornell.edu/uscode/text/26/408A
 - IRS Topic 558, Additional tax on early distributions from retirement plans other than IRAs (updated November 9, 2026; opened November 30, 2026, for A12): https://www.irs.gov/taxtopics/tc558
 - IRS, Schedule SE (Form 1040) 2026, Part I lines 4a–13 (opened December 1, 2026, for R12): https://www.irs.gov/pub/irs-pdf/f1040sse.pdf
+- IRS Topic 751, Topic 560 and Topic 424 (payroll tax rates, Additional Medicare tax, 401(k) deferrals; opened December 2, 2026, for R14): https://www.irs.gov/taxtopics/tc751, https://www.irs.gov/taxtopics/tc560, https://www.irs.gov/taxtopics/tc424
 - SSA, Receiving benefits while working (2026 limits and ratios; opened December 2, 2026, for R13): https://www.ssa.gov/benefits/retirement/planner/whileworking.html
 - SSA, Special earnings limit rule (2026 monthly limits; opened December 2, 2026, for R13): https://www.ssa.gov/benefits/retirement/planner/rule.html
 - IRS, Net Investment Income Tax (updated July 1, 2026) and Questions and Answers on the NIIT (updated September 14, 2026), opened November 30, 2026, for R11: https://www.irs.gov/individuals/net-investment-income-tax and https://www.irs.gov/newsroom/questions-and-answers-on-the-net-investment-income-tax

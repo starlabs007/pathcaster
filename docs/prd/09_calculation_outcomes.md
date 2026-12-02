@@ -16,7 +16,7 @@ Approval 4a (November 30, 2026) places each launch rule in a D11 stage.
 | 2. Income and contributions | Wages; contributions with limit check; Social Security (paid the month after it is due; earnings-test withholding before FRA); spousal amount (3d); pensions; annuities | F-I1, F-I2, F-I4, F-I5, F-I8, F-I10, F-S1, F-S3 |
 | 3. Coverage and health costs | Coverage per person per month; premiums (user); Part B + IRMAA from the MAGI two years earlier (first two projection years: user enters past MAGI); credit months end at Medicare eligibility (A9); HSA draw (3c) | F-M1, F-M2, F-M7, F-M9 |
 | 4. Access and required withdrawals | Age 59½ status, Rule of 55, 457(b), Roth clocks (A11, A12); RMDs: IRAs together, plans one by one, first-RMD delay option (A5, A10) | F-S5–F-S10, F-S12, F-S13 |
-| 5. Tax and income measures | AGI, taxable Social Security, standard / 65+ / senior deduction or itemized total (3b), ordinary + gains tax, NIIT (3a), additional tax before 59½; four MAGIs (credit, IRMAA, senior deduction, NIIT); credit by the Form 8962 method (A2); store IRMAA MAGI for year + 2 | F-X1–F-X9, F-M3 |
+| 5. Tax and income measures | AGI, taxable Social Security, standard / 65+ / senior deduction or itemized total (3b), ordinary + gains tax, NIIT (3a), additional tax before 59½, payroll tax and Additional Medicare tax; four MAGIs (credit, IRMAA, senior deduction, NIIT); credit by the Form 8962 method (A2); store IRMAA MAGI for year + 2 | F-X1–F-X9, F-X17, F-M3 |
 | 6. Withdrawals | Gross withdrawals by the user's withdrawal method and account order; Roth ordering | F-W2, F-W3, F-S8 |
 | 7. Loop | Repeat 5–6 until stable or the limit is reached; D11 non-convergence rules | F-E1, F-E2 |
 | 8. Post | Balances, returns, fees, outcomes (D12), calculation status. A cash surplus goes to the taxable account, with basis equal to the amount added (as in case HY6) | F-E4, F-E5, F-W4 |
@@ -40,7 +40,7 @@ Each calculation step writes a trace record (item 9b, December 1, 2026). The use
 
 ### 9.4 Reference cases
 
-The hand-checked cases R01–R13 (one rule each) and HY1–HY7 with HY2-S and HY5-b (one household year each) are in [calculation_reference_cases.md](../planning/calculation_reference_cases.md). They are the acceptance fixtures for the engine features. Their Part 2 step order is a test assumption, not the TDD order.
+The hand-checked cases R01–R14 (one rule each) and HY1–HY7 with HY2-S and HY5-b (one household year each) are in [calculation_reference_cases.md](../planning/calculation_reference_cases.md). They are the acceptance fixtures for the engine features. Their Part 2 step order is a test assumption, not the TDD order.
 
 ## 10. Outcome definitions
 

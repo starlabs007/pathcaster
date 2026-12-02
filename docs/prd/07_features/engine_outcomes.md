@@ -58,7 +58,7 @@
 **Links:** synthesis §5.1 #3; Approval 1; D12 (gross, taxable and after-tax kept apart); F-P3.
 
 **Requirements**
-- F-E3.1 For each timeline-year, the year detail shows wages, other income, spending (essential and desired), health costs, tax, withdrawals, contributions and balances as separate lines.
+- F-E3.1 For each timeline-year, the year detail shows wages, other income, spending (essential and desired), health costs, income tax, payroll and self-employment tax, withdrawals, contributions and balances as separate lines.
 - F-E3.2 Each income and withdrawal line shows gross, taxable and net amounts where they differ.
 - F-E3.3 Required distributions are shown apart from spending withdrawals (D10).
 - F-E3.4 The tax line is labeled "tax for this year, paid by next April" (4c).

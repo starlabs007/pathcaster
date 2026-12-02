@@ -193,6 +193,9 @@ Values as checked November 14, 2026. They are snapshots: reverify each value aga
 | C2-P30 | Share of net self-employment profit subject to SE tax | 92.35% | 2026 | [IRS Schedule SE (2026)](https://www.irs.gov/pub/irs-pdf/f1040sse.pdf) line 4a | Stable |
 | C2-P31 | Minimum for SE tax | No SE tax if net profit × 92.35% is less than $400 | 2026 | [IRS Schedule SE (2026)](https://www.irs.gov/pub/irs-pdf/f1040sse.pdf) line 4c | Stable |
 | C2-P32 | Deduction for one-half of SE tax | 50% of SE tax, an adjustment to income (Schedule 1, line 15), so it reduces AGI | 2026 | [IRS Schedule SE (2026)](https://www.irs.gov/pub/irs-pdf/f1040sse.pdf) line 13; IRS Topic 554 | Stable |
+| C2-P33 | Employee Social Security tax rate on wages | 6.2% of wages up to the wage base (C6-P05), for each person; the employer pays another 6.2% | 2026 | [IRS Topic 751](https://www.irs.gov/taxtopics/tc751) (opened December 2, 2026) | Stable |
+| C2-P34 | Employee Medicare tax rate on wages | 1.45% of all wages (no wage base); the employer pays another 1.45%. Pre-tax 401(k) deferrals are still wages for Social Security and Medicare tax ([IRS Topic 424](https://www.irs.gov/taxtopics/tc424)) | 2026 | [IRS Topic 751](https://www.irs.gov/taxtopics/tc751) (opened December 2, 2026) | Stable |
+| C2-P35 | Additional Medicare tax: rate and thresholds | 0.9% of Medicare wages and self-employment income above $250,000 (married filing jointly), $125,000 (married filing separately) or $200,000 (all others), not indexed. Wages are compared first; the threshold for self-employment income is reduced by the Medicare wages. Employers withhold above $200,000 of wages whatever the filing status | 2026 | [IRS Topic 560](https://www.irs.gov/taxtopics/tc560) (opened December 2, 2026) | Stable |
 
 ### Concept notes for these parameters
 
