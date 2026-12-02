@@ -11,7 +11,7 @@
 | F-M3 | Premium tax credit estimate by the Form 8962 method, only when all inputs are present. The missing inputs are shown | Launch | 0.5 | 2 | 80% | D8, A1, A2, A4, A9 | No |
 | F-M4 | Benchmark premium (SLCSP) entered by the user | Launch | 0.5 | 2 | 80% | A3, D8 | No |
 | F-M5 | Benchmark premium from CMS data | Later | 0.5 | 0.5 | 50% | n/a | No |
-| F-M6 | Medicare start months from the birth date | Launch | 1.0 | 2 | 80% | D8, A8 | No |
+| F-M6 | Medicare start months from the birth date; premium-free Part A status | Launch | 1.0 | 2 | 80% | D8, A8 | No |
 | F-M7 | Part B premium and IRMAA, from the MAGI two years earlier. In the first two years, the user enters the past MAGI | Launch | 1.0 | 2 | 80% | D8, Approval 4a | No |
 | F-M8 | Deadline warnings: Medicare enrollment, Part B special enrollment, Part D creditable-coverage gap, COBRA, Marketplace, and "the credit ends at Medicare" | Launch | 0.75 | 1 | 80% | D8, A9 | No |
 | F-M9 | HSA: the user sets the yearly qualified draw (tax-free); a non-qualified draw is separate; the premium rules are education | Launch | 0.1 | 1 | 80% | Approval 3c | No |
@@ -64,7 +64,10 @@ Batch approved December 1, 2026 (F-M9 Reach changed to 0.1). F-M3.7 and F-M12 ad
 - F-M3.1 The estimate runs only when all inputs are present: tax-family size, coverage months, location, plan premium, benchmark premium (F-M4), the employer-offer answer (F-M3.7) and credit MAGI (F-X5). Otherwise the app shows which inputs are missing and gives no credit (D8).
 - F-M3.2 The calculation follows the Form 8962 method, including its rounding (A2): % of the poverty line from the guidelines in effect at the start of the open enrollment before the coverage year (A1, C5-P21), the applicable percentage (C5-P17), and the required contribution rounded to whole dollars.
 - F-M3.3 Family size and household income use the tax family. The benchmark covers only the coverage family (A9).
-- F-M3.4 A person's credit months end at their first full month of Medicare eligibility, even if not enrolled. A warning shows if they keep the Marketplace plan (A9).
+- F-M3.4 A person's credit months end by their Medicare status (A9; corrected by review 2 P2-01, option A, approved December 1, 2026) ([26 CFR 1.36B-2(c)(2)(i)–(ii)](https://www.law.cornell.edu/cfr/text/26/1.36B-2) and its Example 3; [HealthCare.gov, Medicare and the Marketplace](https://www.healthcare.gov/medicare/); both opened December 1, 2026):
+  - (a) Enrolled in Part A or Part C (coverage timeline, F-M1): no credit from the first month of that coverage.
+  - (b) Eligible for premium-free Part A (F-M6.3 "yes") and not enrolled: credit months continue through the third full calendar month after the month of the eligibility event (turning 65, C5-P22). From the first day of the fourth calendar month, the person is treated as eligible for Medicare, and there is no credit. A warning shows if they keep the Marketplace plan.
+  - (c) Not eligible for premium-free Part A (F-M6.3 "no") and not enrolled in Part A or Part C: Medicare does not end the credit months.
 - F-M3.5 Simple model (approval 4c; wording per review 2 P2-03). The engine uses the projected final credit as the credit in the year's premium cash flow. It does not model monthly advance payments (APTC) or the Form 8962 reconciliation, so the projection never contains a repayment or a refund. A warning states this as a real-world risk, not a calculated amount: if the advance payments are higher than the final credit, the excess must be repaid with the tax return, with no repayment cap (C5-P19).
 - F-M3.6 Above the income ceiling (C5-P18), the credit is $0.
 - F-M3.7 Employer coverage offer (review finding 3, option A, approved December 1, 2026). A person cannot get the credit for a month in which they can get employer coverage that is affordable and gives minimum value, from their own job or a family member's job (IRS PTC Q&A, Q1, Q11–Q12). For each Marketplace person, the app asks for the months in which a person in the tax family has wages (F-I3): "Is there an offer of affordable, minimum-value employer coverage for this person?" The answer is yes, no or unknown. **Yes:** no credit for that person in those months, and the person is not in the coverage family for the benchmark (F-M3.3). **No:** the estimate runs. **Unknown or blank:** no credit estimate for the year, and the app names the missing input. Education text explains the test (C5-P16) with the source; the app does not decide whether an offer is affordable (F-M12, Later).
@@ -98,9 +101,12 @@ Batch approved December 1, 2026 (F-M9 Reach changed to 0.1). F-M3.7 and F-M12 ad
 **Requirements**
 - F-M6.1 The engine derives each person's Medicare eligibility month and default Part A / B start month from the birth date (C5-P22).
 - F-M6.2 The user can set a later Part B start (for example, still covered by current employment), and the deadline warnings apply (F-M8).
+- F-M6.3 Each person has the input "eligible for premium-free Part A: yes / no". The default is "yes", labeled "assumed". "No" is for a person who would have to pay a premium for Part A (for example, not enough years of work with Medicare tax). F-M3.4 uses it (review 2 P2-01).
+- F-M6.4 Medicare before 65 (through disability or ESRD) is not calculated. If the user enters Medicare coverage before 65 on the coverage timeline (F-M1), the credit ends by F-M3.4 (a), and an F-P6 warning says that the eligibility dates and enrollment rules for that path are not calculated.
 
 **Acceptance criteria**
 - F-M6.AC1 Case R09 gives its expected Medicare start month.
+- F-M6.AC2 A person who turns 65 in June 2027 (Medicare eligibility from June 1, 2027), keeps the Marketplace plan and does not enroll: with premium-free Part A "yes", the credit continues for July, August and September and ends on October 1, 2027, with the warning; with "no", the credit continues for all of 2027.
 
 <a id="f-m7"></a>
 ### F-M7 Part B premium and IRMAA
@@ -125,7 +131,7 @@ Batch approved December 1, 2026 (F-M9 Reach changed to 0.1). F-M3.7 and F-M12 ad
 
 **Requirements**
 - F-M8.1 The timeline warns before these windows: Medicare initial enrollment (C5-P02), Part B special enrollment after current employment ends (C5-P03), COBRA election (C5-P11), Marketplace special enrollment after loss of job coverage (C5-P14), and a gap in Part D or other creditable drug coverage after Medicare eligibility (C5-P05), which can cause a late-enrollment penalty.
-- F-M8.2 The timeline warns when a person with Marketplace coverage becomes eligible for Medicare: "the credit ends at Medicare" (A9).
+- F-M8.2 The timeline warns before the month in which Medicare ends a person's credit by F-M3.4 (a) or (b): "the credit ends at Medicare" (A9).
 - F-M8.3 Warnings explain the rule with a source link. They do not tell the user which plan to pick.
 
 **Acceptance criteria**
