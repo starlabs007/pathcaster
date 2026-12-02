@@ -23,8 +23,9 @@
 | F-X15 | Married filing separately | Out | 0.1 | 0.5 | 50% | n/a | No |
 | F-X16 | Self-employment deductions and plans: QBI deduction, self-employed health insurance deduction, SEP and solo 401(k) contributions | Later | 0.25 | 1 | 50% | n/a | No |
 | F-X17 | Payroll tax on wages: Social Security and Medicare tax for each person, and the Additional Medicare tax on wages and self-employment income | Launch | 0.75 | 2 | 80% | Review finding 2 | No |
+| F-X18 | Alternative Minimum Tax (AMT), calculated | Later | 0.1 | 1 | 50% | Review 2 P2-04 | No |
 
-Batch approved December 1, 2026. F-X14 and F-X15 added by O-1 (option A, December 1, 2026). F-X16 added by O-2 (option C, December 1, 2026). F-X17 added by review finding 2 (option A, December 1, 2026).
+Batch approved December 1, 2026. F-X14 and F-X15 added by O-1 (option A, December 1, 2026). F-X16 added by O-2 (option C, December 1, 2026). F-X17 added by review finding 2 (option A, December 1, 2026). F-X18 added by review 2 P2-04 (option A, December 1, 2026).
 
 **Common rule for all tax features:** tax estimates are not tax-return preparation, filing advice or a tax opinion (D7). Each rule uses the parameter version for its tax year (F-P1). Senior deduction parameters C2-P04, C2-P05 and C2-P28 are "Sunset 2028" and must have end dates ([§11](../11_rule_data.md#112-rules-with-high-change-risk)).
 
@@ -39,9 +40,11 @@ Batch approved December 1, 2026. F-X14 and F-X15 added by O-1 (option A, Decembe
 **Requirements**
 - F-X1.1 Ordinary taxable income is taxed by the brackets for the filing status (C2-P25).
 - F-X1.2 Long-term gains and qualified dividends stack on top of ordinary income and are taxed at the preferential bands (C2-P12).
+- F-X1.3 The tax view and each year detail say "Regular income tax only. The Alternative Minimum Tax (AMT) is not calculated" (F-X18, Later). AMT is a separate tax that is added to the regular tax when it applies ([Instructions for Form 6251](https://www.irs.gov/instructions/i6251), opened December 1, 2026). The app never presents the regular tax plus NIIT and payroll tax as the complete federal tax for every household (review 2 P2-04, option A, approved December 1, 2026).
 
 **Acceptance criteria**
 - F-X1.AC1 Cases R01-a, R01-b, R01-c, R02-a and R02-b give their expected tax.
+- F-X1.AC2 Every year detail with federal income tax shows the F-X1.3 label.
 
 <a id="f-x2"></a>
 ### F-X2 Realized gains from the aggregate basis
@@ -195,3 +198,4 @@ Batch approved December 1, 2026. F-X14 and F-X15 added by O-1 (option A, Decembe
 | [F-X14](#summary) Head of household | Single and married filing jointly only (F-H1.5) | Unsupported-case warning (F-P6) | Single parents or caregivers who support a parent are a large share in research. Needs head-of-household rule data (brackets are not in C2-P25 yet) and a filing status for each year, because the status can end when a dependent leaves |
 | [F-X15](#summary) Married filing separately | Married filing jointly only | Unsupported-case warning (F-P6) | Research shows a user need. IRS: "Most couples save money by filing jointly"; many special limits apply ([IRS Pub 501](https://www.irs.gov/publications/p501)) |
 | [F-X16](#summary) Self-employment deductions and plans | Self-employment tax and the half deduction (F-I2.3, F-I2.4) | Warning: these deductions and plans are not modeled, so tax can be too high | Self-employed users are a large share in research. The health insurance deduction interacts with the premium tax credit (F-M) |
+| [F-X18](#summary) Alternative Minimum Tax | Regular tax only | "Regular income tax only. AMT is not calculated" (F-X1.3) | Research or tests show users with AMT items (for example incentive stock options, private activity bond interest) or income near the AMT exemption phase-out (Form 6251) |

@@ -47,7 +47,7 @@ session_handoff.md       Compact continuity document
 | Persona / market validation | Preliminary hypotheses; formal target-user interviews deferred to a later phase by D17 |
 | Competitor landscape | Initial scan complete; D17 walkthroughs (desk review of 8 products, 3 hands-on runs) in `research/competitor_walkthroughs.md` (November 29, 2026) |
 | PRD discovery / decision pass | Archived November 24, 2026; drafted November 21, 2026. Decision status is in the [decision log](planning/decisions_and_hypotheses.md); accepted validation work pending |
-| PRD | Approved December 1, 2026 (PR #28 merged to `dev`): D17 approvals 1–5, 118 scored features, open items O-1 to O-9 and review findings 1–19 closed. Effort and RICE rank are done in Phase 3 |
+| PRD | Approved December 1, 2026 (PR #28 merged to `dev`): D17 approvals 1–5, 119 scored features, open items O-1 to O-9 and review findings 1–19 closed. Effort and RICE rank are done in Phase 3 |
 
 The eight category catalogs contain **76 strategy entries**. Catalog inclusion does not imply first-release calculation support.
 
