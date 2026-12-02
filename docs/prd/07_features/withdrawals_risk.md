@@ -85,10 +85,11 @@ Batch 8 approved December 1, 2026 (F-G1 Impact changed to 2). F-W10 approved in 
 - F-W4.3 Inflation starts pre-filled with one named official long-run value, with its value, year and source shown (C7-P08). The user can change it.
 - F-W4.4 COLA (F-I7) follows inflation unless the user changes it.
 - F-W4.5 The app never selects securities or a personal allocation (D15; F-W9).
+- F-W4.6 While the return field is blank (O-7, option B, approved December 1, 2026), the engine runs stages 1–5 ([§9.1](../09_calculation_outcomes.md#91-stage-map)) for every year without withdrawals. Each year shows a cash-flow view: income, spending, health costs, tax on that income, and the "gap to fund from savings". Withdrawals, balances, RMDs and the outcome strip (F-E4) are not shown. The app never uses a return that the user did not enter.
 
 **Acceptance criteria**
 - F-W4.AC1 A new household shows a blank return field, the panel, and inflation filled with the C7-P08 value and its source.
-- F-W4.AC2 While the return field is blank, every result that depends on it shows "return not entered" (F-P5). What the engine projects in that state is open item [O-7](../14_release_open_items.md#15-open-questions-and-deferred-items).
+- F-W4.AC2 While the return field is blank, every year shows the cash-flow view with "return not entered" (F-P5), and no balances or outcome strip. When the user enters a return, the full projection runs without other changes.
 
 <a id="f-w5"></a>
 ### F-W5 Named stress cases
