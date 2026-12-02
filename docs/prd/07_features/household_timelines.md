@@ -57,7 +57,7 @@
 - F-H2.2 A field the user has not filled shows "not entered". The engine does not put in a hidden default.
 - F-H2.3 The return assumption starts blank; inflation starts with the pre-filled official value (item 8b, F-W4).
 - F-H2.4 The user can add detail later (account types, basis, plan types, pension terms) without starting again.
-- F-H2.5 A balance group with no account type uses the strictest launch rule, so tax and additional tax can be too high but not too low (O-4, option A, approved December 1, 2026). Each rule is labeled "assumed" on the results that use it, with a prompt to add the detail (F-P5):
+- F-H2.5 A balance group with no account type uses the strictest launch rule, so tax and additional tax can be too high but not too low (O-4, option A, approved December 1, 2026). One exception: from 59½ the Roth group assumes the 5-year period is met, so tax can be too low if the first Roth contribution was less than 5 years earlier ([IRS Pub 590-B](https://www.irs.gov/publications/p590b): earnings in a distribution that is not qualified may be taxable). This exception is kept so that the quick start does not tax whole Roth withdrawals; the label shows it (review finding 6, option B, approved December 2, 2026). Each rule is labeled "assumed" on the results that use it, with a prompt to add the detail (F-P5):
   - Cash: a cash account.
   - Taxable: a taxable account with basis 0, so every sale is all gain (F-X2). Label: "basis not entered".
   - Tax-deferred: a Traditional IRA with no IRA basis. The additional tax applies before 59½ (F-S5). The Rule of 55 and the governmental 457(b) exception do not apply. RMDs follow the IRA rules (F-S12). Label: "IRA rules assumed".
