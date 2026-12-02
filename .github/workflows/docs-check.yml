@@ -1,0 +1,23 @@
+name: docs-check
+
+# Traceability check: IDs, feature rows, the §12 list, layer rules and links.
+# Rules: docs/README.md, section "Traceability". Script: tools/docs_check.py.
+on:
+  pull_request:
+  push:
+    branches: [dev, main]
+
+permissions:
+  contents: read
+
+jobs:
+  check:
+    runs-on: ubuntu-latest
+    timeout-minutes: 5
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+      - name: Check docs traceability
+        run: python3 tools/docs_check.py check

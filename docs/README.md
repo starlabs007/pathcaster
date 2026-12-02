@@ -65,6 +65,37 @@ The eight category catalogs contain **76 strategy entries**. Catalog inclusion d
 - Say when the experts disagree (e.g., safe withdrawal rates) instead of choosing one answer.
 - Mark anything likely to change soon (pending legislation, annual adjustments).
 
+## Traceability
+
+Approved December 2, 2026 (docs reorganization, Decision 3, option D). These rules keep research, PRD, TDD, design, code and tests aligned with few doc changes per pull request.
+
+**Rule: cite upstream, never downstream.** A document names the IDs it uses from the layers above it. It never lists the documents below it. So a new TDD section or screen changes no PRD file, and `trace` finds what a PRD change affects.
+
+```text
+foundation (D, Q, A, Cn-Pnn, R, HY)  →  PRD (F-, NF-, G-, O-)  →  TDD (TD-) / design (SC-)  →  code and tests
+```
+
+| Where | Citation line | Example |
+|---|---|---|
+| PRD feature section | `Links:` | `D7; C2-P25; cases R01, R02` |
+| TDD section | `Implements:` and `Uses:` | `Implements: F-X1, F-X2.4` / `Uses: C2-P25, R01` |
+| Screen file | `Serves:` | `Serves: F-T2, F-E3` |
+| Test | ID in the test name or docstring | `test_R01_a_mfj_under_65`, `F-X1.AC1` |
+
+A TDD, design, code or test file cites a Later feature only in a section whose heading (or line) says "deferred", and never cites an Out feature.
+
+**Tool:** [`tools/docs_check.py`](../tools/docs_check.py) (Python 3.9+, standard library only). Run from the repository root:
+
+```sh
+python3 tools/docs_check.py check                  # all checks; CI runs this on every pull request
+python3 tools/docs_check.py trace F-X1             # where an ID is defined and every place that cites it, by layer
+python3 tools/docs_check.py matrix --tier Launch   # feature table: decisions, parameters, cases, TDD / design / code / test counts
+```
+
+`check` gives an **error** for: an ID that is not defined; an ID defined twice; a feature without exactly one summary row, or a Launch feature without its anchor and heading; an Out (or not deferred Later) feature cited below the PRD; a mismatch between the §12.2 list and the §7 advice flags or tiers; a broken link or anchor. It gives a **warning** when a layer cites an ID from a layer below it. `docs/archive/` is history: only its links are checked. The matrix is printed, not committed.
+
+**Coverage gates** (off now; turned on in `GATES` in the script when the phase ends): Phase 3, every Launch feature has a TDD `Implements:` line; Phase 4, every Launch feature is cited in `design/`; Phase 5, every reference case has a test.
+
 ## Scope and disclaimer
 
 The research assumes the U.S. retirement and tax system. It is product research, not tax, legal, investment, or financial advice. Regulatory boundaries require qualified legal review.

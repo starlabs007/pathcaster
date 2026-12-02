@@ -100,6 +100,8 @@ grep -rnw "C2-P11" docs/
 grep -rnw "D15" docs/prd/
 ```
 
+To see where an ID is defined and every place that cites it, grouped by layer, run `python3 tools/docs_check.py trace F-X1`. Before a pull request, run `python3 tools/docs_check.py check` (CI runs it too). See [Traceability](../README.md#traceability).
+
 A heading section ends at the next `<a id=` line, so `-A 40` may show part of the next feature. To read one feature in full, open its file at the anchor, for example [07_features/tax.md#f-x1](07_features/tax.md#f-x1).
 
 ## Rules for keeping the PRD current
