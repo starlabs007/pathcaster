@@ -12,6 +12,7 @@ The TDD sits below the PRD: it cites PRD and foundation IDs and never lists the 
 | `adr/TD-nnn-<slug>.md` | Tech decisions (ADRs), one file each |
 | `areas/<area>.md` | How the features of one PRD §7 area are built. Same file names as [`prd/07_features/`](../prd/07_features/README.md#area-files), so a code change touches one PRD area file and one TDD area file at most |
 | Shared files (for example the data model, the rule data store, the test plan, the privacy and security design) | Design that more than one area uses. Each file is added when its first section is written |
+| [`data_model.md`](data_model.md) | Data model: what a plan file holds, value shapes, the timeline tree, and the class of every input |
 
 An area or shared file starts each section with its citation lines:
 
