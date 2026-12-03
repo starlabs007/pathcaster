@@ -9,7 +9,7 @@ This repository contains the working product definition, U.S. retirement-domain 
 | Know the current status and the next step | [`session_handoff.md`](session_handoff.md) |
 | Find a feature | `python3 tools/docs_check.py trace F-X1`, or `grep -rn "^| F-" docs/prd/07_features/` ([more grep commands](prd/README.md#find-a-feature-with-grep)) |
 | Find a rule value (limit, threshold, age, rate) | The category file, section `## Parameters (United States)`, by its `Cn-Pnn` ID ([category index](foundation/research/strategy_catalog_index.md)) |
-| Know why something was decided | [Decision log](foundation/planning/decisions_and_hypotheses.md) (`Dn`); tech decisions in `tdd/adr/` (`TD-nnn`, Phase 3) |
+| Know why something was decided | [Decision log](foundation/planning/decisions_and_hypotheses.md) (`Dn`); tech decisions in [`tdd/adr/`](tdd/README.md#tech-decisions) (`TD-nnn`) |
 | Find an open question | [Open questions](foundation/planning/open_questions.md) (`Qn`) |
 | Find the expected result of a calculation | [Reference cases](foundation/planning/calculation_reference_cases.md) (`Rnn`, `HYn`) |
 | Understand a finance term | [Glossary](foundation/research/glossary.md) |
@@ -47,6 +47,8 @@ foundation/              Inputs to the PRD: they change only when facts or decis
   planning/              Integration reference, decisions, open questions, calculation reference cases
 prd/                     PRD: index, product, journeys, support matrix, calculation, rules, advice, gates
   07_features/           Features by area (one file per area; one grep-able row per feature)
+tdd/                     Technical design: index, area files, shared files
+  adr/                   Tech decisions (TD-nnn), one file each
 archive/                 History: original handoff, PRD discovery pass, PRD-readiness review, implementation priorities
 session_handoff.md       Compact continuity document
 workflow.md              Feature-change workflow and rule-update steps
@@ -58,7 +60,7 @@ workflow.md              Feature-change workflow and rule-update steps
 |---|---|
 | Phase 1 — Domain research | Closed by D18 (November 23, 2026); persona and competitor validation carried forward |
 | Phase 2 — App refinement and PRD | Closed December 1, 2026: PRD approved and merged to `dev` (PR #28) in [`prd/`](prd/README.md); product decisions are in the [decision log](foundation/planning/decisions_and_hypotheses.md) |
-| Phase 3 — Tech stack and TAD / TDD | Not started; starts with the tech stack decision, then the Phase 3 handoff list in [PRD §14](prd/14_release_open_items.md) |
+| Phase 3 — Tech stack and TAD / TDD | In progress: tech stack decision ([TDD index](tdd/README.md)), then the Phase 3 handoff list in [PRD §14](prd/14_release_open_items.md) |
 | Category 1 — Accumulation and savings optimization | Working pass complete |
 | Category 2 — Tax optimization | Working pass complete |
 | Category 3 — Retirement timing and transition | Working pass complete |
@@ -119,7 +121,7 @@ foundation (D, Q, A, Cn-Pnn, R, HY)  →  PRD (F-, NF-, G-, O-)  →  TDD (TD-) 
 | `Cn-Pnn` | Rule parameter: value, year, source, change risk | Category file `n`, `## Parameters (United States)` ([index](foundation/research/strategy_catalog_index.md)) |
 | `Rnn`, `Rnn-x` | Single-rule reference case | [Reference cases, Part 1](foundation/planning/calculation_reference_cases.md) |
 | `HYn` | Household-year reference case | [Reference cases, Part 2](foundation/planning/calculation_reference_cases.md#part-2-household-year-cases) |
-| `TD-nnn` | Tech decision (ADR) | `tdd/adr/TD-nnn-<slug>.md` (Phase 3) |
+| `TD-nnn` | Tech decision (ADR) | `tdd/adr/TD-nnn-<slug>.md` ([TDD index](tdd/README.md)) |
 | `SC-nn` | Screen | `design/screens/SC-nn-<slug>.md` (Phase 4) |
 
 Named approvals (Approval 1–5, batches, review findings) are listed in the [PRD approval record](prd/approvals.md).
