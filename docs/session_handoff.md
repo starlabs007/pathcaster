@@ -2,7 +2,7 @@
 
 **Project:** PathCaster
 **Last updated:** December 1, 2026
-**Current phase:** Phase 3 — tech stack decision, then TAD / TDD (not started). Phase 2 closed: the PRD was approved and merged to `dev` on December 1, 2026 (PR #28). Phase 1 closed by D18
+**Current phase:** Phase 3 — tech stack decision (in progress; TD-001 architecture accepted December 2, 2026, see `docs/tdd/README.md`), then TAD / TDD. Phase 2 closed: the PRD was approved and merged to `dev` on December 1, 2026 (PR #28). Phase 1 closed by D18
 **Working scope:** United States retirement and tax system
 
 ## Current status
