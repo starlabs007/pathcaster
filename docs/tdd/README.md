@@ -30,6 +30,7 @@ Uses: D11
 | [TD-003](adr/TD-003-number-type.md) | Number type: rust_decimal, with explicit rounding | Accepted December 2, 2026 |
 | [TD-004](adr/TD-004-frontend.md) | Frontend: React, React Aria Components and the React Compiler | Accepted December 2, 2026 |
 | [TD-005](adr/TD-005-charts-and-tree.md) | Charts and timeline tree: Recharts, visx, and an SVG tree with d3-hierarchy | Accepted December 3, 2026 |
+| [TD-006](adr/TD-006-backend.md) | Backend: none at launch | Accepted December 3, 2026 |
 
 ## ADR format
 
