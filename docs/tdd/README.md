@@ -26,6 +26,7 @@ Uses: D11
 | ID | Decision | Status |
 |---|---|---|
 | [TD-001](adr/TD-001-architecture.md) | Architecture: local-first static web app, with a Tauri 2 desktop route | Accepted December 2, 2026 |
+| [TD-002](adr/TD-002-engine-language.md) | Engine language: Rust, compiled to WebAssembly | Accepted December 2, 2026 |
 
 ## ADR format
 
