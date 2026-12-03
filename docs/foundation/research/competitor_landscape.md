@@ -1,8 +1,8 @@
 # Initial competitor landscape
 
-> Feature and pricing snapshot checked November 14, 2026; prices and the FIRECalc rows rechecked November 29, 2026. Recheck before using it for a business-model or positioning decision. The D17 task-based walkthroughs are in [`competitor_walkthroughs.md`](competitor_walkthroughs.md).
+> Feature and pricing snapshot checked November 14, 2026; prices and the FIRECalc rows rechecked November 29, 2026. Recheck before using it for a business-model or positioning decision. The D17 task-based walkthroughs are in [`competitor_walkthroughs.md`](competitor_walkthroughs.md); for newer evidence on a competitor, use that file.
 
-| Competitor / category | Current visible strengths | Strategic read |
+| Competitor / category | Strengths seen in the dated snapshot | Strategic read |
 |---|---|---|
 | **Boldin (formerly NewRetirement)** | Broad DIY financial planning; scenarios and side-by-side comparisons; tax projections; Roth conversion explorer; Monte Carlo; account aggregation; AI features. The current pricing page lists PlannerPlus at $168/year. | A broad, approachable retirement-planning benchmark. The product already covers much of the proposed what-if and educational territory. |
 | **ProjectionLab** | Highly flexible modeling; free and paid tiers; Monte Carlo and historical backtesting; cash-flow projections, tax optimization, withdrawal strategies, ACA subsidies, Roth conversions, what-if scenarios, and compare mode. Premium listed at $129/year. | A strong benchmark for visual, flexible, scenario-centric planning; especially relevant to FIRE and power users. |

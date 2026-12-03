@@ -9,7 +9,7 @@ The personas below are hypotheses for research, not finalized segmentation:
 5. **The analytical DIY optimizer:** wants transparency, detailed annual cash flows, editable assumptions, scenario comparisons, and the ability to inspect calculation logic.
 6. **The couple with different ages or work plans:** must coordinate two Social Security records, survivor benefits, staggered retirement, health coverage, account ownership, and household spending.
 
-A 2026 Federal Reserve report on 2025 household finances found that 73% of adults aged 55–64 had tax-preferred retirement savings accounts, but only 35% of non-retirees overall said their retirement savings were on track. This suggests both significant existing account participation and substantial perceived planning gaps. It does not by itself prove demand for a new app.
+A 2026 Federal Reserve report on 2025 household finances found that 73% of adults aged 55–64 had tax-preferred retirement savings accounts, but only 35% of non-retirees overall said their retirement savings were on track. "On track" is the respondents' own view, not an objective measure of readiness. This suggests both significant existing account participation and substantial perceived planning gaps. It does not by itself prove demand for a new app.
 
 **Source (checked November 14, 2026):**
 
