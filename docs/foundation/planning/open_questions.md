@@ -1,6 +1,6 @@
 # Open questions
 
-Questions 1–40 were carried forward from the November 14, 2026 handoff; questions 41–52 were added November 21, 2026. Question numbers are permanent: other documents refer to them.
+Questions 1–40 were carried forward from the November 14, 2026 handoff; questions 41–52 were added November 21, 2026; question 53 was added December 2, 2026 (external foundation review, F-13). Question numbers are permanent: other documents refer to them.
 
 The canonical decision text is in [`decisions_and_hypotheses.md`](decisions_and_hypotheses.md). Status tags here name the decision and do not restate it. A question has one of these statuses:
 
@@ -51,6 +51,7 @@ The canonical decision text is in [`decisions_and_hypotheses.md`](decisions_and_
 - **Q49. Rule validation and QA:** What primary-source hierarchy, last-verified policy, test-case library, regression cadence and expert review are required before a dated rule can drive a user-facing result? *(Owner: product / domain QA; PRD and TAD/TDD.)* — *Partly open.* D17 accepts formula / boundary validation and regression tests. Still open: source hierarchy, last-verified policy and review process.
 - **Q50. Data privacy / retention:** What data is stored, for how long, where, and with what export / deletion controls, encryption, access controls and third-party integration policy? Includes merged Q16. *(Owner: product / security / privacy; PRD and TAD/TDD.)* — *Partly open.* Data minimization and mandatory gates set by D14. Still open: technical controls, retention periods, vendors and threat model.
 - **Q51. Persona validation:** Which two primary personas and initial user journeys will be supported first, and what interview / usability evidence is sufficient to validate the strategy-discovery hypothesis? Includes merged Q10. *(Owner: product research; before PRD approval.)* — *Partly open.* Cohorts set by D1, journeys by D2, validation work by D17. Still open: the deferred formal interviews and the evidence threshold.
+- **Q53. Effective-year regression fixtures:** The reference cases use frozen 2026 values (rule 1A) as fixtures. Should the test suite also have a separate set that uses each year's published values (first 2027: brackets and deductions, payroll and earnings-test thresholds, Medicare premiums and IRMAA, contribution limits, Marketplace applicable percentages), labeled "effective-year" apart from "frozen-rule", so that stale rule data cannot pass the tests unseen? *(Owner: calculation design / QA; Phase 3 TDD test design.)* — *Open.* Related: Q49.
 
 ## Closed questions
 
