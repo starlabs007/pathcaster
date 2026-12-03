@@ -5,11 +5,11 @@
 
 ## Context
 
-- Solo build. The owner prefers no hosting if possible, and there is no business model yet (D16).
+- Constraints: one developer; no hosting if possible; no business model yet (D16).
 - D14 and NF-1 to NF-3: a responsive web app with a desktop planning canvas; phone and tablet show and review.
 - NF-12 and NF-13: the what-if loop updates in real time or near real time.
 - G-3 (NF-4 to NF-11, F-P8): privacy and security controls must be defined and tested before any real household data is used, including a beta (D14, D19).
-- The owner wants a viable route to a desktop app later, decided now.
+- Requirement: a viable route to a desktop app later, decided now.
 
 ## Options
 
