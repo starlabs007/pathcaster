@@ -13,7 +13,7 @@
 | F-P5 | Completeness: missing inputs show next to every result; no outcome strip until essential spending and a return are entered | Launch | 1.0 | 2 | 80% | Approval 1, walkthroughs | No |
 | F-P6 | Unsupported cases: a clear warning when an input is outside the supported scope (for example, rental income and NIIT) | Launch | 0.5 | 2 | 80% | D17 | No |
 | F-P7 | Notices on results and strategy cards: "hypothetical, for education, not advice" | Launch | 1.0 | 0.5 | 80% | D15 | **Yes** |
-| F-P8 | Privacy controls: data export, account deletion, retention, encryption | Launch | 1.0 | 0.5 | 80% | D14, D17 | No |
+| F-P8 | Privacy controls: data export, data deletion, retention, encryption | Launch | 1.0 | 0.5 | 80% | D14, D17 | No |
 | F-P9 | Printable or PDF plan report | Later | 0.5 | 1 | 50% | n/a | No |
 | F-P10 | Calculation trace (text): for one timeline-year, every engine step in stage order, with rule / parameter ID, source, labeled inputs and output; every pass of the stage 7 loop; export as Markdown or CSV. "Why this number" opens it | Launch | 0.5 | 1 | 80% | Item 9b | No |
 | F-P11 | Calculation trace flowchart: graph of values for one year, from one result back to what feeds it; stages fold; the tax loop shows as one "repeated N times" box | Later | 0.25 | 0.5 | 50% | n/a | No |
@@ -124,18 +124,18 @@ Batch 9 approved December 1, 2026 (F-P9 Impact changed to 1). F-P10 and F-P11 ad
 <a id="f-p8"></a>
 ### F-P8 Privacy controls
 
-**Basis:** a gate before real household data is used.
+**Basis:** a gate before real household data is used. F-P8.2 and F-P8.AC1 changed for the local-first architecture with no user accounts, approved December 2, 2026 (#53).
 **Links:** D14; D17; Q50; [§13](../13_nonfunctional.md).
 
 **Requirements**
 - F-P8.1 The user can export all their data in an open format.
-- F-P8.2 The user can delete their account and data.
+- F-P8.2 The user can delete all their PathCaster data on the device in one step.
 - F-P8.3 Data has a stated retention period, and is encrypted in transit and at rest.
 - F-P8.4 The app does not collect account credentials, full account numbers, beneficiary tax IDs, or diagnoses and health records (D14).
 - F-P8.5 These controls must pass tests before any real household data is used, including in a beta (D14, D19).
 
 **Acceptance criteria**
-- F-P8.AC1 Export then delete: the export holds all households, timelines and inputs; after delete, the account cannot sign in and its data is gone, except what the stated retention rule keeps.
+- F-P8.AC1 Export then delete: the export holds all households, timelines and inputs; after delete, the app shows no saved data on that device, and its stored data is gone, except what the stated retention rule keeps.
 
 <a id="f-p10"></a>
 ### F-P10 Calculation trace (text)
