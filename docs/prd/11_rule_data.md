@@ -31,7 +31,6 @@ These parameters are "Pending" or "Sunset" in the category tables on December 1,
 | C2-P04, C2-P05, C2-P28 | Enhanced senior deduction: amount, phaseout start, phaseout rate | Sunset 2028 (C2-P28: recheck the final 2026 form) | F-X3 |
 | C2-P24 | Conversion of after-tax IRA money (backdoor Roth) | Pending | F-S4 |
 | C5-P18 | Premium tax credit income ceiling | Pending | F-M3 |
-| C5-P19 | Repayment cap on excess advance credit | Pending | F-M3 |
 | C7-P01 | RMD applicable age (1959 birth year per proposed regulations) | Pending | F-S12 |
 
 Also watch (not Pending, but with an open review): C7-P07 Uniform Lifetime Table (a review is expected by about 2030, A6); C2-P11 NIIT thresholds are not indexed, so more households reach them each year (3a).

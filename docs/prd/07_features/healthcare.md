@@ -57,7 +57,7 @@ Batch approved December 1, 2026 (F-M9 Reach changed to 0.1). F-M3.7 and F-M12 ad
 <a id="f-m3"></a>
 ### F-M3 Premium tax credit estimate
 
-**Basis:** users who leave work before 65 without employer coverage. The credit income ceiling (C5-P18) is a cliff. C5-P18 and C5-P19 are Pending: high change risk ([§11.2](../11_rule_data.md#112-rules-with-high-change-risk)).
+**Basis:** users who leave work before 65 without employer coverage. The credit income ceiling (C5-P18) is a cliff. C5-P18 is Pending: high change risk ([§11.2](../11_rule_data.md#112-rules-with-high-change-risk)).
 **Links:** D8; A1, A2, A4, A9; C5-P16, C5-P17, C5-P18, C5-P19, C5-P21; cases R05, R08, HY2, HY2-S, HY4, HY7; [IRS PTC Q&A](https://www.irs.gov/affordable-care-act/individuals-and-families/questions-and-answers-on-the-premium-tax-credit), Q1 and Q11–Q12 (opened December 1, 2026); Q5, Q15 and Q18 (opened December 2, 2026).
 
 **Requirements**
