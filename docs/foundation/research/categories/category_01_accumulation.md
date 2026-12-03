@@ -57,7 +57,7 @@ Retain the following 12 strategies in the broad catalog. This is catalog coverag
 
 7. **Mega backdoor Roth:** Treat this as plan-feature-dependent. Required plan questions include whether after-tax employee contributions are permitted and whether in-plan Roth conversions or in-service distributions are allowed. Respect annual additions limits and potential taxation of earnings before conversion.
 
-8. **HSA accumulation:** Check HSA-qualified coverage and eligibility by month, coverage tier (C1-P06, C1-P07), employer contributions, age-based catch-up eligibility, and Medicare enrollment. Cross-link to Category 5 (Healthcare planning), especially for future medical spending and the Medicare transition.
+8. **HSA accumulation:** Check HSA-qualified coverage and eligibility by month, coverage tier (C1-P06, C1-P07), employer contributions, age-based catch-up eligibility (C1-P09), and Medicare enrollment. For months beginning after December 31, 2025, a bronze or catastrophic plan available as individual coverage through an Exchange counts as a high-deductible health plan, and a direct primary care service arrangement within the statutory monthly fee limit is not disqualifying other coverage ([26 U.S.C. 223(c)(2)(H) and (c)(1)(E)](https://uscode.house.gov/us/usc/119-121/t26/s223/), added by P.L. 119-21 §§71307–71308; [IRS Notice 2026-5](https://www.irs.gov/pub/irs-drop/n-26-05.pdf)). This matters for early retirees on Marketplace coverage. Cross-link to Category 5 (Healthcare planning), especially for future medical spending and the Medicare transition.
 
 9. **Self-employed plans:** Compare Solo 401(k), SEP IRA, and SIMPLE IRA options, while accounting for business structure, net self-employment earnings/compensation, employees, plan eligibility, contribution calculations, deadlines, and administrative requirements. Contribution calculations should not be reduced to a simplistic percentage of gross business revenue.
 
@@ -118,6 +118,7 @@ Values as checked November 14, 2026. They are snapshots: reverify each value aga
 | C1-P06 | HSA contribution limit — self-only coverage | $4,400 (2026); $4,500 (2027) | 2026, 2027 | [IRS Rev. Proc. 2025-19](https://www.irs.gov/pub/irs-irbs/irb25-21.pdf); [IRS Rev. Proc. 2026-24](https://www.irs.gov/irb/2026-25_irb) | Annual |
 | C1-P07 | HSA contribution limit — family coverage | $8,750 (2026); $9,000 (2027) | 2026, 2027 | [IRS Rev. Proc. 2025-19](https://www.irs.gov/pub/irs-irbs/irb25-21.pdf); [IRS Rev. Proc. 2026-24](https://www.irs.gov/irb/2026-25_irb) | Annual |
 | C1-P08 | Roth catch-up prior-year FICA-wage threshold | $150,000 for 2026 (based on 2025 wages); $155,000 for 2027 (based on 2026 wages) | 2026, 2027 | [IRS Notice 2025-67](https://www.irs.gov/pub/irs-drop/n-25-67.pdf); [IRS Notice 2026-66](https://www.irs.gov/pub/irs-drop/n-26-66.pdf) | Annual |
+| C1-P09 | HSA additional (catch-up) contribution, age 55 or older by the end of the tax year | $1,000 (fixed in law since 2009; not indexed) | 2026 onward | [26 U.S.C. 223(b)(3)](https://uscode.house.gov/us/usc/119-121/t26/s223/) (opened December 2, 2026) | Stable |
 
 ### Concept notes for these parameters
 
@@ -136,6 +137,8 @@ Values as checked November 14, 2026. They are snapshots: reverify each value aga
 - IRS, Notice 2025-67 (2026 retirement-plan and IRA limits; includes 2026 age-60–63 catch-up and Roth catch-up wage threshold): https://www.irs.gov/pub/irs-drop/n-25-67.pdf
 - IRS, 2026 HSA limits, Revenue Procedure 2025-19: https://www.irs.gov/pub/irs-irbs/irb25-21.pdf
 - IRS, 2027 HSA limits, Revenue Procedure 2026-24: https://www.irs.gov/irb/2026-25_irb
+- 26 U.S.C. 223 (health savings accounts; catch-up in (b)(3), Medicare rule in (b)(7), bronze / catastrophic plans in (c)(2)(H), direct primary care in (c)(1)(E); text through P.L. 119-21, opened December 2, 2026): https://uscode.house.gov/us/usc/119-121/t26/s223/
+- IRS, Notice 2026-5 (HSA provisions of P.L. 119-21: telehealth, bronze and catastrophic plans, direct primary care; opened December 2, 2026): https://www.irs.gov/pub/irs-drop/n-26-05.pdf
 - IRS, Instructions for Form 8606 (nondeductible IRA contributions, IRA basis, conversions, and distributions): https://www.irs.gov/instructions/i8606
 - IRS, Publication 560 (retirement plans for small business): https://www.irs.gov/publications/p560
 - IRS, Publication 590-A, IRA contributions and Roth IRA eligibility: https://www.irs.gov/publications/p590a
