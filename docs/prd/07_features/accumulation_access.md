@@ -60,10 +60,10 @@ Batch approved December 1, 2026 (F-S2 and F-S4 Impact changed to 2; F-S7 split b
 ### F-S3 Contribution limit check
 
 **Basis:** stops a projection that uses contributions the law does not allow.
-**Links:** C1-P01–C1-P08.
+**Links:** C1-P01–C1-P09.
 
 **Requirements**
-- F-S3.1 The engine checks each year's contributions against the limits for that year and person (C1-P01 to C1-P07), including catch-up limits by age.
+- F-S3.1 The engine checks each year's contributions against the limits for that year and person (C1-P01 to C1-P07, C1-P09), including catch-up limits by age.
 - F-S3.2 Above a limit, the year shows a warning. The engine does not change the user's amount.
 - F-S3.3 The Roth catch-up wage rule (C1-P08) shows as a warning when it may apply.
 
